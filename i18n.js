@@ -185,6 +185,7 @@
     'search.ph.kini': ['気になるお店からさがす', 'Search your saved shops', '찜한 가게 중에서 찾기', '在已收藏的店家中搜尋'],
     'kini.added': ['「気になる」に入れました。\n「気になるお店を表示」で、いつでも見られます。', 'Saved. Turn on “Saved shops” to see them anytime.', '찜했습니다. “찜한 가게”를 켜면 언제든지 볼 수 있습니다.', '已收藏。開啟「已收藏的店家」即可隨時查看。'],
     'kini.addedTmp': ['「気になる」に入れました（この画面を閉じると消えます）。', 'Saved for now (it will be cleared when you close this page).', '찜했습니다 (이 화면을 닫으면 사라집니다).', '已收藏（關閉此頁面後會消失）。'],
+    'kini.where': ['この端末のブラウザに残ります。\nプライベートモードでは、閉じると消えます。', 'Saved in this browser on this device (in private browsing, they disappear when you close the window).', '이 기기의 브라우저에 남습니다 (시크릿 모드에서는 창을 닫으면 사라집니다).', '會保留在這台裝置的瀏覽器中（使用無痕模式時，關閉視窗後就會消失）。'],
     'kini.removed': ['「気になる」から外しました。', 'Removed from saved shops.', '찜을 해제했습니다.', '已取消收藏。'],
     'kini.empty': ['まだ「気になる」をつけたお店はありません。お店のカードにある、しおりの形の印を押すと、ここに集まります。この端末に残るので、次に来たときにも見られます。', 'No saved shops yet. Tap the bookmark mark on a shop’s card to save it here. Saved shops stay on this device for your next visit.', '아직 찜한 가게가 없습니다. 가게 카드의 책갈피 표시를 누르면 여기에 모입니다. 이 기기에 남아 있어 다음에 와도 볼 수 있습니다.', '目前還沒有收藏的店家。點選店家卡片上的書籤標記，就會收在這裡。收藏會保留在這台裝置上，下次來也看得到。'],
     'kini.emptyF': ['この組み合わせの中には、「気になる」をつけたお店はありません。', 'None of your saved shops match this combination.', '이 조건 중에는 찜한 가게가 없습니다.', '此條件中沒有已收藏的店家。'],

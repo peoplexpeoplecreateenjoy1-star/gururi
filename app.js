@@ -632,13 +632,22 @@
   }
   // 押したことを、短い文で知らせる（画面の下にそっと出て消える。読み上げにも伝わる）
   var kiniToastEl = null, kiniToastT = null;
-  function kiniToast(msg) {
+  // msgs：1つ、または順に出す文の並び（2026-12-03・G：初めてのときは2回に分けて、ぽん、ぽんと出す）
+  var kiniToastT2 = null;
+  function kiniToast(msgs) {
     if (!kiniToastEl) {
       kiniToastEl = document.createElement('div'); kiniToastEl.className = 'kini-toast'; kiniToastEl.setAttribute('role', 'status');
       document.body.appendChild(kiniToastEl);
     }
-    kiniToastEl.textContent = msg; kiniToastEl.classList.add('is-on');
-    clearTimeout(kiniToastT); kiniToastT = setTimeout(function () { kiniToastEl.classList.remove('is-on'); }, 2600);
+    msgs = [].concat(msgs);
+    clearTimeout(kiniToastT); clearTimeout(kiniToastT2);
+    (function step(i) {
+      kiniToastEl.textContent = msgs[i]; kiniToastEl.classList.add('is-on');
+      kiniToastT = setTimeout(function () {
+        kiniToastEl.classList.remove('is-on');
+        if (i + 1 < msgs.length) kiniToastT2 = setTimeout(function () { step(i + 1); }, 260);
+      }, i ? 3400 : 2600);
+    })(0);
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-kini]'); if (!b) return;
@@ -652,7 +661,11 @@
     document.querySelectorAll('[data-kini="' + b.getAttribute('data-kini') + '"]').forEach(function (x) { x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     if (on) { b.classList.remove('is-pop'); void b.offsetWidth; b.classList.add('is-pop'); }
     kiniChip();
-    kiniToast(T(on ? (saved ? 'kini.added' : 'kini.addedTmp') : 'kini.removed'));
+    // この端末で初めて入れたときだけ、どこに残るかを1文そえる（2026-12-03・G：プライベートモードでは閉じると消えるため）
+    var first = false;
+    if (on && saved) { try { first = !localStorage.getItem('gururi_kininaru_hint'); if (first) localStorage.setItem('gururi_kininaru_hint', '1'); } catch (e3) {} }
+    var msg = T(on ? (saved ? 'kini.added' : 'kini.addedTmp') : 'kini.removed');
+    kiniToast(first ? [msg, T('kini.where')] : msg);
     try { if (typeof gtag === 'function') gtag('event', 'kininaru', { shop_name: s.name, on: on ? 1 : 0 }); } catch (e2) {}
     kiniSend(s.name, on);
   }, true);
@@ -700,6 +713,9 @@
     kiniPaint(name);
     kiniFetch('a=' + (on ? 'add' : 'remove') + '&shop=' + encodeURIComponent(String(name).slice(0, 80)), function (d) {
       if (typeof d.n === 'number') { kiniCounts[name] = d.n; kiniPaint(name); }
+      // 上限で数えられなかったとき（受け口 v3・2026-12-03）：この端末の分は「まだ数えていない」に戻す
+      //   （外したときに、数えていない分まで引かないように。「気になる」の保存そのものは、そのまま残る）
+      if (d.capped) kiniWrite(KINI_SENT, kiniRead(KINI_SENT).filter(function (x) { return x !== name; }));
     });
   }
   kiniLoad();
