@@ -161,6 +161,7 @@
     'share.copied': ['リンクをコピーしました。LINEやメールに貼り付けて送れます', 'Link copied. Paste it into a message to share.', '링크를 복사했습니다. 메시지에 붙여 넣어 보내세요.', '已複製連結，可以貼到訊息中分享。'],
     'share.copyThis': ['このリンクをコピーして送ってください', 'Copy this link to share', '이 링크를 복사해 보내세요', '請複製這個連結分享'],
     'coupon.btn': ['ぐるりクーポン', 'GURURI coupon', '구루리 쿠폰', 'GURURI 優惠券'],
+    'coupon.tag': ['クーポンあり', 'Coupon', '쿠폰 있음', '有優惠券'],
     'coupon.title': ['クーポン', 'COUPON', '쿠폰', '優惠券'],
     'coupon.today': ['今日の日付', 'Today', '오늘 날짜', '今天日期'],
     'coupon.until': ['有効期限', 'Valid until', '유효기간', '有效期限'],

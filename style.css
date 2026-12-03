@@ -270,11 +270,18 @@ html[lang="zh-Hant"]{--maru:'PingFang TC','Noto Sans TC','Microsoft JhengHei',sa
 
 
 /* ぐるりクーポン */
-.coupon-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:4px;padding:10px 16px;border:2px solid var(--terra);border-radius:14px;background:#FDF5EF;color:var(--terra-dk);font-family:inherit;text-align:left;cursor:pointer}
-.coupon-btn svg{width:24px;height:24px;flex:none}
-.coupon-btn span{font-weight:700;font-size:14px;letter-spacing:.06em;white-space:nowrap}
-.coupon-btn small{flex:1;min-width:0;font-size:13px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.coupon-btn:hover{background:#FBE9DD}
+.coupon-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin-top:4px;padding:12px 14px 12px 16px;border:2px solid var(--terra);border-radius:14px;background:var(--terra);color:#fff;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 2px 0 var(--terra-dk)}
+.coupon-btn svg{width:26px;height:26px;flex:none}
+.coupon-btn .cp-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.coupon-btn .cp-t b{font-family:var(--maru);font-weight:700;font-size:15px;letter-spacing:.08em}
+.coupon-btn .cp-t small{font-size:13px;font-weight:500;line-height:1.6;color:#fff;overflow-wrap:anywhere}
+.coupon-btn .cp-go{width:20px;height:20px}
+.coupon-btn:hover{background:var(--terra-dk);border-color:var(--terra-dk)}
+/* 写真の左下の「クーポンあり」の札 */
+.cp-tag{position:absolute;left:12px;bottom:12px;z-index:4;display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 10px;border-radius:999px;background:var(--terra);color:#fff;font-size:13px;font-weight:700;letter-spacing:.06em;line-height:1.5;box-shadow:0 1px 4px rgba(58,42,36,.25);pointer-events:none}
+.cp-tag svg{width:18px;height:18px;flex:none}
+/* 札があるときは、写真の何枚目かの点を右に寄せて、札と重ならないように */
+.card-pic:has(.cp-tag) .ph-dots{justify-content:flex-end;padding-right:16px}
 .coupon-btn:focus-visible{outline:3px solid rgba(94,154,78,.5);outline-offset:2px}
 html.cp-lock,html.cp-lock body{overflow:hidden}
 .cp-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto;background:rgba(58,42,36,.6)}

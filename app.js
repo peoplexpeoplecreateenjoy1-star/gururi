@@ -522,6 +522,8 @@
       }).join('');
     }
     var badge = isFresh(s) ? '<span class="fresh fresh-' + s.fresh + '">' + esc(T('fresh.' + s.fresh)) + '</span>' : '';
+    // クーポンのあるお店は、写真の左下に「クーポンあり」の札（2026-12-03・G：スクロール中に写真でひと目で分かるように）
+    if (s.coupon) badge += '<span class="cp-tag">' + TICKET + '<span>' + esc(T('coupon.tag')) + '</span></span>';
     var ctrl = '';
     if (s.photos.length > 1) {
       // 前後の写真ボタンと、何枚目かの点（2026-11-20・ラテさんの意見：見逃した写真をすぐ見返せるように）
@@ -556,8 +558,10 @@
     }
     if (s.tag) h += '<span class="tag">' + esc(W(s.tag)) + '</span>';
     if (s.coupon) {
+      // 2026-12-03・G：テラコッタの地に白い文字（反転）。特典の文は2行目に全部出す
       h += '<button type="button" class="coupon-btn" data-coupon="' + shops.indexOf(s) + '">' + TICKET +
-        '<span>' + esc(T('coupon.btn')) + '</span><small>' + esc(loc(s, 'couponGift')) + '</small></button>';
+        '<span class="cp-t"><b>' + esc(T('coupon.btn')) + '</b><small>' + esc(loc(s, 'couponGift')) + '</small></span>' +
+        '<svg class="cp-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
     }
     if (s.links.length) {
       h += '<div class="links">' + s.links.map(function (l) {
