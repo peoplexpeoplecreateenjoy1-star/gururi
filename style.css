@@ -839,3 +839,10 @@ a.spt-in:hover{border-color:var(--terra);color:var(--ink)}
 /* 押したときの短いお知らせ（画面の下） */
 .kini-toast{white-space:pre-line;position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:160;width:max-content;max-width:min(440px,calc(100% - 32px));text-align:center;padding:12px 16px;border-radius:14px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;line-height:1.6;box-shadow:0 4px 16px rgba(58,42,36,.25);transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .kini-toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* スマホ：「ぐるりのコンセプトを読む」と「ぐるりクーポン」の間を詰める（2026-12-03・G：B案。104px → 52px） */
+@media (max-width:720px){
+  .intro{padding-bottom:12px}
+  .wave{height:28px}
+  .shops{padding-top:12px}
+}
