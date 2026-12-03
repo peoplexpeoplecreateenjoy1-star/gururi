@@ -72,7 +72,7 @@
     'jn.g1.h': ["ひばりヶ丘と<wbr>その周りにあるお店", "Shops in and around Hibarigaoka", "히바리가오카와 그 주변의 가게", "位於雲雀丘及周邊的店家"],
     'jn.g1.p': ["西東京市・東久留米市・<br>新座市など、ひばりヶ丘の近くに、<br>実際に訪れることのできる<br>お店や教室があること。", "A shop or class near Hibarigaoka—in Nishitokyo, Higashikurume, Niiza and nearby—that people can actually visit.", "니시토쿄시·히가시쿠루메시·니자시 등 히바리가오카 근처에 실제로 방문할 수 있는 가게나 교실이 있을 것.", "在西東京市、東久留米市、新座市等雲雀丘附近，有可實際造訪的店舖或教室。"],
     'jn.g2.h': ["地域で営んでいる、<wbr>顔の見えるお店", "Local shops with a familiar face", "지역에서 운영하는, 얼굴이 보이는 가게", "在地經營、看得見店主的店"],
-    'jn.g2.p': ["店主やお店の方の顔が見える、<br>地域に根ざしたお店。<br>全国や広い地域に展開している<br>チェーン店は、掲載していません。", "Shops rooted in the neighborhood, where you can see the people behind them. We do not feature national or large regional chains.", "가게 주인과 직원의 얼굴이 보이는, 지역에 뿌리내린 가게. 전국이나 넓은 지역에 전개하는 체인점은 게재 대상이 아닙니다.", "看得見店主與店員、扎根在地的店家。全國或大範圍展店的連鎖店不在刊登範圍內。"],
+    'jn.g2.p': ["店主やお店の方の顔が見える、<br>地域に根ざしたお店。", "Shops rooted in the neighborhood, where you can see the people behind them.", "가게 주인과 직원의 얼굴이 보이는, 지역에 뿌리내린 가게.", "看得見店主與店員、扎根在地的店家。"],
     'jn.g3.h': ["ふらりと立ち寄れる・<wbr>体験できるお店", "Places to drop by or try something", "가볍게 들를 수 있고 체험할 수 있는 가게", "可以順道走走、體驗的店"],
     'jn.g3.p': ["カフェや食事、パン・お菓子、<br>雑貨、習い事や体験の教室、<br>暮らしのお店などです。", "Cafés and restaurants, bakeries and sweets, goods, lessons and hands-on classes, everyday shops—places that are a pleasure to visit.", "카페와 식사, 빵·과자, 잡화, 배움과 체험 교실, 생활 가게 등 방문해서 즐길 수 있는 곳.", "咖啡廳與餐飲、麵包甜點、雜貨、才藝與體驗教室、生活用品店等，造訪起來令人愉快的地方。"],
     'jn.g.ask': ["当てはまるか分からないときは、<br class=\"sp-br\">お気軽にご相談ください。<br class=\"sp-br\">運営から、一店ずつお話をうかがいます。", "Not sure if this fits you? Please feel free to ask—we talk with each shop individually.", "해당되는지 잘 모르시겠다면 편하게 상담해 주세요. 운영진이 한 곳씩 이야기를 듣겠습니다.", "不確定是否符合時，歡迎隨時洽詢，我們會逐一與店家聊聊。"],
