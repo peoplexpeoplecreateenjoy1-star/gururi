@@ -802,3 +802,32 @@ a.spt-in:hover{border-color:var(--terra);color:var(--ink)}
 .ft-ig:hover span,.ft-ig:focus-visible span{text-decoration:underline}
 @media (min-width:721px){.ft-in{align-items:center}.ft-ig{order:3}}
 @media (max-width:720px){.ft-ig{margin-top:-4px}}
+
+/* 気になる（2026-12-03・G、v3＝A案）：いちばん上の行に、左にお店の名前、右にしおりの印・押した人の数・「送る」。
+   押すと、しおりがぐるりの色（テラコッタ）で塗られ、中に白いチェック。写真の右上は季節の飾りと重なるので使わない */
+.card-head{display:flex;align-items:flex-start;gap:4px}
+.card-head h3{flex:1;min-width:0;padding-top:6px}
+.card-act{flex:none;display:flex;align-items:center;margin:0 -12px 0 0}
+.card-act .share-ic{position:static}
+.card-body .meta{padding-right:0}
+.kini-wrap{display:inline-flex;align-items:center;gap:2px}
+.kini-btn{width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.kini-btn svg{width:28px;height:28px;overflow:visible}
+.kini-btn .bm{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:fill .18s,stroke .18s}
+.kini-btn .bm-ck{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .18s}
+.kini-btn[aria-pressed="true"] .bm{fill:var(--terra);stroke:var(--terra)}
+.kini-btn[aria-pressed="true"] .bm-ck{opacity:1}
+.kini-btn:hover{background:var(--kinari)}
+.kini-btn:focus-visible{outline:3px solid rgba(94,154,78,.6);outline-offset:1px}
+.kini-btn.is-pop svg{animation:kini-pop .32s ease}
+@keyframes kini-pop{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.kini-btn.is-pop svg{animation:none}}
+.kini-c{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1}
+.kini-c[hidden]{display:none}
+/* 「気になるお店を表示」のスイッチ（クーポンのスイッチと同じ形） */
+.chip-kini svg{width:20px;height:20px}
+.chip-kini .kini-n{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--terra);color:#fff;font-style:normal;font-size:12px;line-height:1}
+.chip-kini[aria-checked="true"] .kini-n{background:#fff;color:var(--terra-dk)}
+/* 押したときの短いお知らせ（画面の下） */
+.kini-toast{white-space:pre-line;position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:160;width:max-content;max-width:min(440px,calc(100% - 32px));text-align:center;padding:12px 16px;border-radius:14px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;line-height:1.6;box-shadow:0 4px 16px rgba(58,42,36,.25);transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.kini-toast.is-on{opacity:1;transform:translate(-50%,0)}

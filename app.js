@@ -330,7 +330,7 @@
   };
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
-  var state = { genre: 'all', area: 'all', q: '', coupon: false };
+  var state = { genre: 'all', area: 'all', q: '', coupon: false, kini: false };
 
   // キーワード検索（2026-11-27 作り直し）：くわしいしくみは search.js。
   // ひらがな・カタカナ・漢字・英語・カタカナ英語・ローマ字のどれでも、店名・紹介文・くわしい情報・訳の文から探す
@@ -491,6 +491,8 @@
   }, true);
 
   var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l7 7-7 7v-4.2c-5.2 0-8.4 1.6-11 5.2 1-5.4 4-10.3 11-11.3V4z"/></svg>';
+  // 気になるの印（しおり）。押したときは、中が塗られて白いチェックが出る（CSS の .kini-btn[aria-pressed="true"]）
+  var BOOKMARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bm" d="M6.5 3.5h11a1 1 0 0 1 1 1v16.2l-6.5-4.6-6.5 4.6V4.5a1 1 0 0 1 1-1z"/><path class="bm-ck" d="M9 9.8l2.1 2.1 4-4.2"/></svg>';
   var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
 
   // いまの言語の訳があれば使い、なければ日本語
@@ -533,12 +535,18 @@
     var place = s.city
       ? '<a class="map-link" href="' + esc(mapUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(T('map.aria', { name: s.name, city: W(s.city) })) + '">' + PIN + esc(W(s.city)) + '</a>'
       : '';
-    // このお店を家族や友だちに送る（2026-11-20・ラテさんの提案：「あの人と行きたいな」で誘いやすく）。カードの右上に矢印のマーク
-    h += '<button type="button" class="share-ic" data-share="' + shops.indexOf(s) + '" aria-label="' + esc(T('share.aria', { name: shownName })) + '">' + SHARE + '</button>';
-    h += '<p class="meta">' + esc(kind || W(s.genre)) + (place ? '｜' + place : '') + '</p>';
-    h += '<h3>' + esc(shownName) + '</h3>';
+    // このお店を家族や友だちに送る（2026-11-20・ラテさんの提案：「あの人と行きたいな」で誘いやすく）。矢印のマーク
+    // 気になる（2026-12-03・G）：しおりの印と、押した人の数（Instagramの「いいね」の数のように。0のときは数を出さない）。右に「送る」
+    //   写真の右上は、季節の飾り（12月のリボンなど）と重なるので使わない
+    var kOn = kiniHas(s.name);
+    var act = '<div class="card-act"><span class="kini-wrap"><button type="button" class="kini-btn" data-kini="' + shops.indexOf(s) + '" aria-pressed="' + (kOn ? 'true' : 'false') + '" aria-label="' + esc(T('kini.aria', { name: shownName })) + '">' + BOOKMARK + '</button>' +
+      kiniCountHtml(s.name) + '</span>' +
+      '<button type="button" class="share-ic" data-share="' + shops.indexOf(s) + '" aria-label="' + esc(T('share.aria', { name: shownName })) + '">' + SHARE + '</button></div>';
+    // いちばん上はお店の名前。そのとなり（右）に、気になるの印・数・送る（2026-12-03 v3・G：A案）。その下にジャンル・まち
+    h += '<div class="card-head"><h3>' + esc(shownName) + '</h3>' + act + '</div>';
     if (nameTr && nameTr !== s.name) h += '<p class="origname" lang="ja">' + esc(s.name) + '</p>';
     if (sub) h += '<p class="subname">' + esc(sub) + '</p>';
+    h += '<p class="meta">' + esc(kind || W(s.genre)) + (place ? '｜' + place : '') + '</p>';
     if (text) h += '<p class="text">' + esc(text) + '</p>';
     if (info.length) h += '<ul class="info">' + info.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
     // お客様対応の備考は、日本語以外のときだけ出す（「歓迎」などの表示はしない）
@@ -577,8 +585,6 @@
     if (bn) bn.hidden = !show;
     if (!el) return;
     el.hidden = !show;
-    document.getElementById('area-chips').classList.toggle('chips-last', !show);
-    el.classList.toggle('chips-last', show);
     if (!show) { el.innerHTML = ''; return; }
     // オン・オフがひと目で分かるスイッチの形（2026-11-27）。オンのときは色が付き「オン」、オフのときは白で「オフ」
     el.innerHTML = '<button type="button" class="chip chip-coupon" role="switch" aria-checked="' + (state.coupon ? 'true' : 'false') + '">' +
@@ -587,7 +593,7 @@
   }
   // 上の「ぐるりクーポン」ボタン：クーポンありだけにして、お店のカードのところまでスクロールする
   function showCouponShops(smooth) {
-    state.coupon = true; state.genre = 'all'; state.area = 'all';
+    state.coupon = true; state.kini = false; state.genre = 'all'; state.area = 'all';
     if (qIn && qIn.value) { qIn.value = ''; state.q = ''; if (qX) qX.hidden = true; }
     render();
     var target = document.getElementById('coupon-chips');
@@ -596,6 +602,103 @@
     target.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' });
     try { grid.focus({ preventScroll: true }); } catch (e) {}
   }
+
+
+  /* ===== 気になる（2026-12-03・G） =====
+     ・カードの上の行の、しおりの印を押すと「気になる」に入る。この端末（ブラウザ）の中だけに残り、次に来たときも見られる。名前や連絡先は使わない
+     ・お店をさがすの「気になるお店を表示」（オン／オフ）で、気になるをつけたお店だけを出す。ジャンル・まち・クーポン・検索と組み合わせられる
+     ・印のとなりに、そのお店に「気になる」をつけている人の数（config の kininaruCountUrl があるとき。2026-12-03 v2・G：Instagramのいいねの数のように）
+       ひとつの端末は、ひとつのお店に1つまで（入れたら+1、外したら-1）。数でお店を並べ替えることはしない */
+  var KINI_KEY = 'gururi_kininaru', KINI_SENT = 'gururi_kininaru_sent';
+  var BOOKMARK_S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16.2l-6.5-4.6-6.5 4.6V4.5a1 1 0 0 1 1-1z"/></svg>';
+  function kiniRead(k) { try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function kiniWrite(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  var kiniList = kiniRead(KINI_KEY);   // 店名の一覧（入れた順）
+  function kiniHas(name) { return kiniList.indexOf(name) >= 0; }
+  function kiniCount() { return shops.filter(function (s) { return shownInLang(s) && kiniHas(s.name); }).length; }
+  function kiniChip() {
+    var el = document.getElementById('kini-chips'); if (!el) return;
+    var n = kiniCount();
+    el.innerHTML = '<button type="button" class="chip chip-coupon chip-kini" role="switch" aria-checked="' + (state.kini ? 'true' : 'false') + '">' +
+      BOOKMARK_S + '<span>' + esc(T('kini.only')) + (n ? '<em class="kini-n">' + n + '</em>' : '') + '</span><span class="sw" aria-hidden="true"><i></i><b>' + esc(T(state.kini ? 'sw.on' : 'sw.off')) + '</b></span></button>';
+    el.firstChild.addEventListener('click', function () {
+      state.kini = !state.kini; widened = null; render();
+      try { if (typeof gtag === 'function') gtag('event', 'kininaru_filter', { on: state.kini ? 1 : 0, saved: kiniCount() }); } catch (e) {}
+    });
+  }
+  // 押したことを、短い文で知らせる（画面の下にそっと出て消える。読み上げにも伝わる）
+  var kiniToastEl = null, kiniToastT = null;
+  function kiniToast(msg) {
+    if (!kiniToastEl) {
+      kiniToastEl = document.createElement('div'); kiniToastEl.className = 'kini-toast'; kiniToastEl.setAttribute('role', 'status');
+      document.body.appendChild(kiniToastEl);
+    }
+    kiniToastEl.textContent = msg; kiniToastEl.classList.add('is-on');
+    clearTimeout(kiniToastT); kiniToastT = setTimeout(function () { kiniToastEl.classList.remove('is-on'); }, 2600);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-kini]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var s = shops[Number(b.getAttribute('data-kini'))]; if (!s) return;
+    var on = !kiniHas(s.name);
+    kiniList = kiniRead(KINI_KEY);   // ほかのタブで変えていたときのため、読み直してから
+    if (on) { if (!kiniHas(s.name)) kiniList.push(s.name); } else kiniList = kiniList.filter(function (x) { return x !== s.name; });
+    var saved = kiniWrite(KINI_KEY, kiniList);
+    // 同じお店のカードが2枚あっても、そろえる。いまの一覧から消すのは、次に条件を変えたとき（押した手もとでカードが消えないように）
+    document.querySelectorAll('[data-kini="' + b.getAttribute('data-kini') + '"]').forEach(function (x) { x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if (on) { b.classList.remove('is-pop'); void b.offsetWidth; b.classList.add('is-pop'); }
+    kiniChip();
+    kiniToast(T(on ? (saved ? 'kini.added' : 'kini.addedTmp') : 'kini.removed'));
+    try { if (typeof gtag === 'function') gtag('event', 'kininaru', { shop_name: s.name, on: on ? 1 : 0 }); } catch (e2) {}
+    kiniSend(s.name, on);
+  }, true);
+  // ほかのタブで気になるを変えたら、こちらにも映す
+  window.addEventListener('storage', function (e) { if (e.key === KINI_KEY) { kiniList = kiniRead(KINI_KEY); if (shops.length) render(); } });
+
+  // 気になるの数（お店ごと。押した人の数）。config の kininaruCountUrl があるときだけ出す
+  //   ひとつの端末は、ひとつのお店に1つだけ（入れたら+1、外したら-1。何度押しても、その端末の分は1つまで）
+  var kiniCounts = {};
+  function kiniUrl() { var u = (window.GURURI_CONFIG || {}).kininaruCountUrl; return /^https:\/\//.test(u || '') ? u : ''; }
+  function kiniNum(n) { return Number(n).toLocaleString('en-US'); }
+  function kiniCountHtml(name) {
+    var n = kiniCounts[name] || 0;
+    return '<span class="kini-c" data-kc="' + esc(name) + '"' + (n ? '' : ' hidden') + '><span class="sr-only">' + esc(T('kini.count')) + '</span>' + (n ? kiniNum(n) : '') + '</span>';
+  }
+  function kiniPaint(name) {
+    var n = kiniCounts[name] || 0;
+    document.querySelectorAll('.kini-c').forEach(function (el) {
+      if (el.getAttribute('data-kc') !== name) return;
+      el.hidden = !n;
+      el.innerHTML = '<span class="sr-only">' + esc(T('kini.count')) + '</span>' + (n ? kiniNum(n) : '');
+    });
+  }
+  function kiniFetch(qs, cb) {
+    var u = kiniUrl(); if (!u || !window.fetch) return;
+    fetch(u + (u.indexOf('?') < 0 ? '?' : '&') + qs, { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d) cb(d); })
+      .catch(function () {});
+  }
+  function kiniLoad() {
+    kiniFetch('a=get', function (d) {
+      if (!d.counts) return;
+      kiniCounts = d.counts;
+      Object.keys(kiniCounts).forEach(kiniPaint);
+    });
+  }
+  function kiniSend(name, on) {
+    if (!kiniUrl()) return;
+    var sent = kiniRead(KINI_SENT), had = sent.indexOf(name) >= 0;
+    if (on === had) return;   // この端末の分は、もう数えてある（またはもう引いてある）
+    if (on) sent.push(name); else sent = sent.filter(function (x) { return x !== name; });
+    kiniWrite(KINI_SENT, sent);
+    kiniCounts[name] = Math.max(0, (kiniCounts[name] || 0) + (on ? 1 : -1));
+    kiniPaint(name);
+    kiniFetch('a=' + (on ? 'add' : 'remove') + '&shop=' + encodeURIComponent(String(name).slice(0, 80)), function (d) {
+      if (typeof d.n === 'number') { kiniCounts[name] = d.n; kiniPaint(name); }
+    });
+  }
+  kiniLoad();
 
   var BATCH = 12, FIRST_BATCHES = 2, STEP_BATCHES = 2, batches = FIRST_BATCHES, batchKey = '', shownCount = 0; // 最初も「もっと見る」も2まとまり（24枚）ずつ
   // 12枚のまとまりごとに、協賛カードを1枚（6軒目のあと）。協賛があるまとまりは、お店11軒＋協賛1枚
@@ -650,30 +753,32 @@
     var anyCoupon = vis.some(function (s) { return s.coupon; });
     if (!anyCoupon) state.coupon = false;
     couponChip(anyCoupon);
+    kiniChip();
     var ws = words(state.q);
     // 条件（クーポン・ジャンル・まち）で0軒になったときは、条件を外して、すべてのお店から出す（2026-11-27・お客様が「出てこない」で離れないように）
-    if (ws.length && !noWiden[state.q.trim()] && (state.genre !== 'all' || state.area !== 'all' || state.coupon)) {
+    if (ws.length && !noWiden[state.q.trim()] && (state.genre !== 'all' || state.area !== 'all' || state.coupon || state.kini)) {
       var inF = searchShops(vis.filter(inFilter), state.q).list.length;
       if (!inF && searchShops(vis, state.q).list.length) {
-        widened = { q: state.q.trim(), genre: state.genre, area: state.area, coupon: state.coupon, label: scopeLabel() };
-        state.genre = 'all'; state.area = 'all'; state.coupon = false;
+        widened = { q: state.q.trim(), genre: state.genre, area: state.area, coupon: state.coupon, kini: state.kini, label: scopeLabel() };
+        state.genre = 'all'; state.area = 'all'; state.coupon = false; state.kini = false;
         chips(document.getElementById('genre-chips'), genres, 'genre', T('chip.all'), W);
         chips(document.getElementById('area-chips'), cities, 'area', T('chip.allArea'), W);
         couponChip(anyCoupon);
+        kiniChip();
       }
     }
-    if (widened && (!ws.length || widened.q !== state.q.trim() || state.genre !== 'all' || state.area !== 'all' || state.coupon)) widened = null;
+    if (widened && (!ws.length || widened.q !== state.q.trim() || state.genre !== 'all' || state.area !== 'all' || state.coupon || state.kini)) widened = null;
     var filtered = vis.filter(function (s) {
-      return (state.genre === 'all' || s.genre === state.genre) && (state.area === 'all' || s.city === state.area) && (!state.coupon || s.coupon);
+      return inFilter(s);
     });
     var res = searchShops(filtered, state.q);
     var list = orderShops(res.list);
     // しぼり込みの中に見つからないとき、すべてのお店では何軒あるか
-    var wider = 0, narrowed = state.genre !== 'all' || state.area !== 'all' || state.coupon;
+    var wider = 0, narrowed = state.genre !== 'all' || state.area !== 'all' || state.coupon || state.kini;
     if (ws.length && !list.length && narrowed) wider = searchShops(vis, state.q).list.length;
     lastScope = narrowed ? scopeLabel() : '';
     // 「もっと見る」：24枚ずつ。絞り込み・検索・言語が変わったら、最初の24枚に戻す
-    var key = [I18N.lang, state.genre, state.area, state.coupon, state.q].join('|');
+    var key = [I18N.lang, state.genre, state.area, state.coupon, state.kini, state.q].join('|');
     if (key !== batchKey) { batchKey = key; batches = FIRST_BATCHES; }
     var tiles = layoutTiles(list, batches);
     grid.innerHTML = tiles.html;
@@ -702,9 +807,10 @@
 
   // いまの条件（クーポン・ジャンル・まち）を、言葉にする
   var widened = null, noWiden = {}, lastScope = '';
-  function inFilter(s) { return (state.genre === 'all' || s.genre === state.genre) && (state.area === 'all' || s.city === state.area) && (!state.coupon || s.coupon); }
+  function inFilter(s) { return (state.genre === 'all' || s.genre === state.genre) && (state.area === 'all' || s.city === state.area) && (!state.coupon || s.coupon) && (!state.kini || kiniHas(s.name)); }
   function scopeLabel() {
     var f = [];
+    if (state.kini) f.push(T('scope.kini'));
     if (state.coupon) f.push(T('scope.coupon'));
     if (state.genre !== 'all') f.push(W(state.genre));
     if (state.area !== 'all') f.push(W(state.area));
@@ -723,17 +829,17 @@
         return;
       }
       el.hidden = !label;
-      if (label) el.innerHTML = '<span class="scope-t">' + (state.coupon ? TICKET : '') + '<span>' + esc(T('scope.now', { f: label })) + (more ? '<br><small>' + esc(T('scope.more', { q: state.q.trim(), n: more })) + '</small>' : '') + '</span></span><button type="button" class="scope-x" data-scope-clear="1">' + esc(T('scope.clear')) + '</button>';
+      if (label) el.innerHTML = '<span class="scope-t">' + (state.kini ? BOOKMARK_S : state.coupon ? TICKET : '') + '<span>' + esc(T('scope.now', { f: label })) + (more ? '<br><small>' + esc(T('scope.more', { q: state.q.trim(), n: more })) + '</small>' : '') + '</span></span><button type="button" class="scope-x" data-scope-clear="1">' + esc(T('scope.clear')) + '</button>';
     });
-    if (qIn) qIn.placeholder = state.coupon ? T('search.ph.coupon') : T('search.ph');
+    if (qIn) qIn.placeholder = state.kini ? T('search.ph.kini') : state.coupon ? T('search.ph.coupon') : T('search.ph');
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-scope-clear],.near-back');
     if (!t) return;
     if (t.classList.contains('near-back') && widened) {
       noWiden[widened.q] = 1;
-      state.genre = widened.genre; state.area = widened.area; state.coupon = widened.coupon; widened = null;
-    } else { state.genre = 'all'; state.area = 'all'; state.coupon = false; widened = null; }
+      state.genre = widened.genre; state.area = widened.area; state.coupon = widened.coupon; state.kini = !!widened.kini; widened = null;
+    } else { state.genre = 'all'; state.area = 'all'; state.coupon = false; state.kini = false; widened = null; }
     render();
   });
 
@@ -749,7 +855,7 @@
     var lines = function (t) { return t.split(/(?<=。)/).map(esc).join('<br>'); };
     var html = q && wider
       ? '<p class="empty-msg">' + lines(T('search.wider', { f: lastScope, q: q, n: wider })) + '</p><button type="button" class="empty-all" data-all="1">' + esc(T('search.all')) + '</button>'
-      : '<p class="empty-msg">' + lines(q ? T('empty.q', { q: q }) : T('empty')) + '</p>';
+      : '<p class="empty-msg">' + lines(q ? T('empty.q', { q: q }) : (state.kini && !kiniCount() ? T('kini.empty') : state.kini ? T('kini.emptyF') : T('empty'))) + '</p>';
     var cand = (SUGGEST[I18N.lang] || SUGGEST.ja).filter(function (w) { return w !== q && searchShops(vis, w).list.length; }).slice(0, 8);
     if (q && cand.length) {
       html += '<p class="empty-try">' + esc(T('search.try')) + '</p><div class="empty-sug">' +
@@ -760,9 +866,9 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('#shop-empty button');
     if (!b) return;
-    if (b.getAttribute('data-all')) { state.genre = 'all'; state.area = 'all'; state.coupon = false; widened = null; render(); return; }
+    if (b.getAttribute('data-all')) { state.genre = 'all'; state.area = 'all'; state.coupon = false; state.kini = false; widened = null; render(); return; }
     var w = b.getAttribute('data-q');
-    if (w && qIn) { qIn.value = w; state.q = w; state.genre = 'all'; state.area = 'all'; state.coupon = false; if (qX) qX.hidden = false; render(); try { if (typeof gtag === 'function') gtag('event', 'search_suggest', { search_term: w }); } catch (e2) {} }
+    if (w && qIn) { qIn.value = w; state.q = w; state.genre = 'all'; state.area = 'all'; state.coupon = false; state.kini = false; if (qX) qX.hidden = false; render(); try { if (typeof gtag === 'function') gtag('event', 'search_suggest', { search_term: w }); } catch (e2) {} }
   });
 
   // GA4：どんな言葉で探されたか（見つかった数・近い言葉で出したか）。打ち終わって少し待ってから1回だけ
@@ -1241,7 +1347,7 @@
     var i = shops.findIndex(function (s) { return s.name === name || nk(s.name) === nk(name); });
     try { var q = new URLSearchParams(location.search); q.delete('shop'); var rest = q.toString(); history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) {}
     if (i < 0) return;
-    state.genre = 'all'; state.area = 'all'; state.coupon = false;
+    state.genre = 'all'; state.area = 'all'; state.coupon = false; state.kini = false;
     if (qIn && qIn.value) { qIn.value = ''; state.q = ''; if (qX) qX.hidden = true; }
     render();
     var el = revealShop(i); if (!el) return;

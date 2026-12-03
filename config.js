@@ -53,6 +53,9 @@ window.GURURI_CONFIG = {
   // 書き方の例（行の頭の // を外すと有効になります）：
   //   { name: "〇〇不動産 ひばりヶ丘店", category: "不動産", text: "ひばりヶ丘の暮らしを、これからも一緒に。", cardText: "ひばりヶ丘で40年。このまちの住まいのご相談にのってきました。", url: "https://example.com", start: "2026-12-01", end: "2027-02-28" },
   sponsorCardMax: "auto",
+  // 気になる（2026-12-03）：カードのしおりの印のとなりに出す「気になる」の数の受け口（Apps Script「ぐるり 気になるの数」のウェブアプリのURL）。
+  //   空のあいだは、数は出ません（カードの「気になる」と「気になるお店を表示」は、空でも使えます）。
+  kininaruCountUrl: "https://script.google.com/macros/s/AKfycbzTPzrUuqIeEY2d9MdQxQ7d2isQMpdaiBZChbnVQAt1-mUSUCNKkmWbz4_thg8eL7O4/exec",
   // 季節の飾り（2026-11-23）。"auto"＝予定表（seasons.csv）どおり（ふだんはこれ）／"off"＝飾りを止める／"december" など＝その飾りに固定
   season: "auto",
   sponsors: [
