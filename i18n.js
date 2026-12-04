@@ -12,6 +12,12 @@
   ];
 
   var D = {
+    // ページの説明文（検索結果に出る文）。?lang=en などのページで使う（2026-12-04）
+    'desc.index': ["ひばりヶ丘（ひばりが丘）駅のまわりと西東京市・新座市の、カフェ・パン屋・焼き菓子・コーヒー・雑貨・ギフト・教室・美容室など、暮らしのそばにあるお店を、お店の方の言葉で紹介する地域メディア「ぐるり ひばりヶ丘」。クーポンのあるお店もさがせます。", "GURURI Hibarigaoka is a local media introducing cafés, bakeries, sweets, coffee, gifts, classes, hair salons and other everyday shops around Hibarigaoka Station, Nishitokyo and Niiza, in the words of the people who run them. You can also find shops with coupons.", "구루리 히바리가오카는 히바리가오카역 주변과 니시도쿄시·니자시의 카페, 빵집, 과자, 커피, 잡화, 선물, 교실, 미용실 등 생활 가까이에 있는 가게를 가게 분들의 말로 소개하는 지역 미디어입니다. 쿠폰이 있는 가게도 찾을 수 있습니다.", "GURURI 雲雀丘是介紹雲雀丘車站周邊與西東京市・新座市的咖啡館、麵包店、甜點、咖啡、雜貨、禮品、教室、美髮店等生活周遭店家的地方媒體，以店家自己的話語介紹每一家店。也能找到有優惠券的店家。"],
+    'desc.concept': ["毎日通る道にも、まだ扉を開けたことのないお店があります。ぐるりは、そんなお店をひとつずつ紹介しているメディアです。", "Even along the streets you walk every day, there are shops whose doors you have yet to open. GURURI is a local media that introduces those shops, one by one.", "매일 지나는 길에도 아직 문을 열어 보지 않은 가게가 있습니다. 구루리는 그런 가게를 하나씩 소개하는 미디어입니다.", "即使是每天走過的路上，也有還沒推開過門的店。GURURI 是一家一家介紹這些店的媒體。"],
+    'desc.join': ["ぐるり ひばりヶ丘は、ひばりヶ丘とその周りのお店に寄り添う、地域密着・伴走型のメディアです。ウェブ・SNS・ポスターの3つで、お店の魅力を地域の方に届けます。", "GURURI Hibarigaoka is a local media that walks alongside the shops in and around Hibarigaoka. Through our website, social media and posters, we share each shop's charm with people in the area.", "구루리 히바리가오카는 히바리가오카와 그 주변 가게에 함께하는 지역 밀착형 미디어입니다. 웹사이트, SNS, 포스터를 통해 가게의 매력을 지역 분들께 전합니다.", "GURURI 雲雀丘是陪伴雲雀丘及周邊店家的在地媒體。透過網站、社群媒體與海報，將店家的魅力傳達給地方上的人們。"],
+    'desc.contact': ["ぐるり ひばりヶ丘へのお問い合わせの窓口です。掲載のこと、協賛のこと、そのほかのことも、お気軽にお寄せください。", "Contact GURURI Hibarigaoka about listings, sponsorship or anything else. Please feel free to get in touch.", "구루리 히바리가오카 문의 창구입니다. 게재, 협찬, 그 밖의 일도 편하게 문의해 주세요.", "GURURI 雲雀丘的聯絡窗口。關於刊登、贊助或其他事情，都歡迎與我們聯繫。"],
+    'desc.privacy': ["ぐるり ひばりヶ丘のプライバシーポリシーです。", "Privacy policy of GURURI Hibarigaoka.", "구루리 히바리가오카의 개인정보 처리방침입니다.", "GURURI 雲雀丘的隱私權政策。"],
     'title.index': ['ぐるり ひばりヶ丘｜ひばりヶ丘・西東京市・新座市のお店さがし（カフェ・パン屋・雑貨・教室）', 'GURURI Hibarigaoka | Cafés, bakeries & local shops in Hibarigaoka, Nishitokyo and Niiza', '구루리 히바리가오카 | 히바리가오카·니시도쿄시·니자시의 카페·빵집·가게', 'GURURI 雲雀丘｜雲雀丘・西東京市・新座市的咖啡館・麵包店・在地店家'],
     'title.privacy': ['プライバシーポリシー｜ぐるり ひばりヶ丘', 'Privacy Policy | GURURI Hibarigaoka', '개인정보 처리방침 | GURURI Hibarigaoka', '隱私權政策｜GURURI Hibarigaoka'],
     'nav.privacy': ['プライバシーポリシー', 'Privacy Policy', '개인정보 처리방침', '隱私權政策'],
@@ -319,6 +325,8 @@
   function pickInitial() {
     var q = (location.search.match(/[?&]lang=(ja|en|ko|zh)/) || [])[1];
     if (q) return q;
+    // 検索エンジンの読み取り（ボット）には、?lang のないページを日本語で見せる（2026-12-04・言語ごとのページを検索に知らせるため）
+    if (/bot|crawler|spider|crawling|Google-InspectionTool/i.test(navigator.userAgent || '')) return 'ja';
     try { var s = localStorage.getItem(KEY); if (s && IDX[s] !== undefined) return s; } catch (e) {}
     var n = (navigator.language || 'ja').toLowerCase();
     if (n.indexOf('ja') === 0) return 'ja';
@@ -350,6 +358,18 @@
     document.documentElement.lang = meta.html;
     var page = document.body.getAttribute('data-page');
     if (page) document.title = t('title.' + page);
+    // 言語ごとのページ（?lang=en など）では、説明文と canonical をその言語のページに合わせる（2026-12-04）
+    var md = document.querySelector('meta[name="description"]');
+    if (md) {
+      if (!md.getAttribute('data-ja')) md.setAttribute('data-ja', md.getAttribute('content'));
+      md.setAttribute('content', lang !== 'ja' && D['desc.' + page] ? t('desc.' + page) : md.getAttribute('data-ja'));
+    }
+    var cn = document.querySelector('link[rel="canonical"]');
+    if (cn) {
+      if (!cn.getAttribute('data-ja')) cn.setAttribute('data-ja', cn.getAttribute('href'));
+      var ql = (location.search.match(/[?&]lang=(en|ko|zh)(&|$)/) || [])[1];
+      cn.setAttribute('href', ql && ql === lang ? cn.getAttribute('data-ja') + '?lang=' + ql : cn.getAttribute('data-ja'));
+    }
     document.querySelectorAll('[data-i18n]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
@@ -367,6 +387,13 @@
     if (IDX[code] === undefined) return;
     lang = code;
     try { localStorage.setItem(KEY, code); } catch (e) {}
+    // 言語を選び直したら、URL にも ?lang を付ける（そのまま共有しても同じ言語で開くように）。日本語では外す
+    try {
+      var up = new URLSearchParams(location.search);
+      if (code === 'ja') up.delete('lang'); else up.set('lang', code);
+      var rest = up.toString();
+      history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+    } catch (e) {}
     apply();
   }
 

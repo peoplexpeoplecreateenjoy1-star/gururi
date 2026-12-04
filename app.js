@@ -984,6 +984,33 @@
   /* 検索エンジン向け（2026-11-28）：
      1) フッターの「掲載中のお店」を、いまのお店の一覧に入れかえる（新しいお店も自動で入る）
      2) お店の一覧を、構造化データ（schema.org の ItemList）としてページに入れる */
+  // 構造化データでの、お店の細かい種類（2026-12-04）。「種類」の言葉から決める。迷うものは LocalBusiness（お店）のまま
+  var BIZ_TYPES = [
+    [/焙煎|豆/, 'Store'],
+    [/パン|ベーカリー|ブーランジェリー/, 'Bakery'],
+    [/カフェ|珈琲|コーヒー|喫茶/, 'CafeOrCoffeeShop'],
+    [/美容室|ヘアサロン|理容|床屋/, 'HairSalon'],
+    [/レンタカー/, 'AutoRental'],
+    [/空手|道場|ヨガ|ジム|ダンス/, 'SportsActivityLocation'],
+    [/レストラン|食堂|定食|ラーメン|そば|うどん|寿司|居酒屋/, 'Restaurant'],
+    [/飲食|お菓子|焼き菓子|洋菓子|和菓子|スイーツ|テイクアウト/, 'FoodEstablishment'],
+    [/雑貨|ギフト|小売|かばん|ショップ|販売|書店|花屋|生花/, 'Store']
+  ];
+  function bizType(s) {
+    var k = String(s.kind || '');
+    for (var i = 0; i < BIZ_TYPES.length; i++) if (BIZ_TYPES[i][0].test(k)) return BIZ_TYPES[i][1];
+    return 'LocalBusiness';
+  }
+  // sameAs に入れるのは、お店そのものを指すページ（公式サイト・SNS）だけ。予約フォーム・地図・短縮リンク・ぐるり／TORIMICH のページは入れない
+  function isSameAs(u) {
+    var h = (String(u || '').match(/^https?:\/\/([^\/?#]+)/i) || [])[1];
+    if (!h) return false;
+    h = h.toLowerCase();
+    if (/(^|\.)(google\.[a-z.]+|goo\.gl|forms\.gle|maps\.app\.goo\.gl|s\.gy|bit\.ly|short\.io|lin\.ee|torimich\.com|tabelog\.com|hotpepper\.jp)$/.test(h)) return false;
+    if (/^(docs|sites|forms|maps)\./.test(h)) return false;
+    return true;
+  }
+
   function seoAfterLoad() {
     var all = shops.filter(function (s) { return s.name; });
     if (!all.length) return;
@@ -1000,10 +1027,12 @@
         numberOfItems: all.length,
         itemListElement: all.map(function (s, i) {
           var n = s.name.replace(/\s*\n\s*/g, ' ');
-          var item = { '@type': 'LocalBusiness', name: n, url: base + 'index.html?shop=' + encodeURIComponent(n), description: String(s.text || '').replace(/\s+/g, ' ').slice(0, 160) };
+          var item = { '@type': bizType(s), name: n, url: base + 'index.html?shop=' + encodeURIComponent(n), description: String(s.text || '').replace(/\s+/g, ' ').slice(0, 160) };
           var addr = (s.info || []).filter(function (l) { return /[都道府県市区町村]/.test(l) && /\d/.test(l) && !/営業|定休|時間/.test(l); })[0];
           item.address = { '@type': 'PostalAddress', addressLocality: s.city || '', addressRegion: /新座/.test(s.city) ? '埼玉県' : '東京都', addressCountry: 'JP' };
           if (addr) item.address.streetAddress = addr.replace(/^〒?\s*\d{3}-?\d{4}\s*/, '');
+          var same = (s.links || []).map(function (l) { return l.url; }).filter(isSameAs);
+          if (same.length) item.sameAs = same;
           if (s.photos && s.photos[0]) { var ps = photoSrc(s.photos[0]); item.image = /^https?:/.test(ps) ? ps : base + ps; }
           return { '@type': 'ListItem', position: i + 1, item: item };
         })
