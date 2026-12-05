@@ -880,6 +880,7 @@ a.spt-in:hover{border-color:var(--terra);color:var(--ink)}
   .hills{height:72px}
   .values{padding-top:64px;padding-bottom:56px}
   .view{padding-top:56px;padding-bottom:64px}
+  html[lang="ja"] .view-tx,html[lang="ja"] .view h2{height:400px}   /* 縦書きの「目指している景色」：文の長さに合わせて、下の空きを詰める */
   .next{padding-top:56px;padding-bottom:48px}
   .team{padding-bottom:56px}
   .cta{padding-bottom:48px}
