@@ -525,12 +525,14 @@ html.sh-open{overflow:hidden}
 .jb h3{font-size:18px;line-height:1.6;letter-spacing:.06em;margin-bottom:6px}
 .jb p{font-size:16px;line-height:1.9}
 /* 特典 */
-.jp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.jp{display:flex;flex-direction:column;gap:10px;padding:28px 24px;border-radius:24px;background:#fff;border:2px solid #F0CDB8}
-.jp-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#FBEDE4;color:var(--terra-dk)}
-.jp-ic svg{width:28px;height:28px}
-.jp h3{font-size:19px;letter-spacing:.06em}
-.jp p{font-size:16px;line-height:1.9}
+.jp2{list-style:none;margin:0 auto;padding:6px 32px;max-width:880px;background:#fff;border:2px solid #F0CDB8;border-radius:24px}
+.jp2-i{display:grid;grid-template-columns:44px 15em 1fr;column-gap:16px;align-items:start;padding:18px 0;border-top:1px dashed var(--line)}
+.jp2-i:first-child{border-top:0}
+.jp2-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#FBEDE4;color:var(--terra-dk)}
+.jp2-ic svg{width:24px;height:24px}
+.jp2-i h3{font-size:17px;letter-spacing:.05em;line-height:1.5;padding-top:9px}
+.jp2-b p{margin:0;font-size:15px;line-height:1.8;color:var(--sub);padding-top:8px}
+.jp2-b p.jp2-links{display:flex;flex-wrap:wrap;gap:2px 16px;padding-top:4px;font-size:14px}
 /* 流れと費用 */
 .jf-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:none}
 .jf-list li{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 14px;border-radius:22px;background:#fff;text-align:center}
@@ -552,7 +554,12 @@ html.sh-open{overflow:hidden}
 /* 改行は文の切れ目で */
 html[lang="ja"] .jn h1,html[lang="ja"] .jn h2,html[lang="ja"] .jn h3,html[lang="ja"] .jn p,html[lang="ja"] .js-grid span{word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:860px){
-  .jw-list,.jc-grid,.jp-grid{grid-template-columns:1fr}
+  .jw-list,.jc-grid{grid-template-columns:1fr}
+  .jp2{padding:4px 16px;border-radius:20px}
+  .jp2-i{grid-template-columns:36px 1fr;column-gap:12px;padding:12px 0}
+  .jp2-ic{width:36px;height:36px;grid-row:1/3}.jp2-ic svg{width:20px;height:20px}
+  .jp2-i h3{font-size:15px;padding-top:4px}
+  .jp2-b{grid-column:2}.jp2-b p{font-size:13px;line-height:1.7;padding-top:2px}.jp2-b p.jp2-links{font-size:12.5px}
   .jb-list{grid-template-columns:1fr}
   .js-grid{grid-template-columns:repeat(2,1fr)}
   .jf-list{grid-template-columns:1fr}
@@ -570,7 +577,7 @@ html[lang="ja"] .jn h1,html[lang="ja"] .jn h2,html[lang="ja"] .jn h3,html[lang="
   .jw-big h3{font-size:20px}
   .jw-big .jw-ic{width:60px;height:60px}
   .jw{padding:22px 20px}
-  .jc,.jp{padding:24px 20px}
+  .jc{padding:24px 20px}
   .jb{padding:20px 18px}
   .jc-close,.jb-lead{font-size:16px;text-align:left}
   .js-grid b{font-size:28px}
