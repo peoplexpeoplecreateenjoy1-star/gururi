@@ -158,3 +158,6 @@
   55%,100%{transform:translate(calc(-1 * (100vw + 260px)),0)}}
 .season-december .x-sky-hero .x-sleigh.is-still{left:auto;right:3%;bottom:0;animation:none}
 
+
+/* パソコン：12月の木の帯の上の余白を詰める（2026-12-05）。木の高さ86pxぶんは残す */
+@media (min-width:721px){.season-december .band-ig,.season-december .jn-band{padding-bottom:92px}}

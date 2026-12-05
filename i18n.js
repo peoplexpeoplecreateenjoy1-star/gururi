@@ -261,7 +261,7 @@
 
     'c.hero': ['いつもの道に、<br>寄り道をひとつ。', 'One small detour<br>on your everyday path.', '늘 다니던 길에,<br>잠깐 들를 곳 하나.', '在熟悉的路上，<br>多一個順道的去處。'],
     'c.lead1': ['毎日通る道にも、<wbr>まだ扉を開けたことのない<wbr>お店があります。', 'Even on the streets you walk every day, there are shops whose doors you have never opened.', '매일 지나는 길에도 아직 문을 열어 본 적 없는 가게가 있습니다.', '即使是每天經過的路上，也有還沒推開門走進去過的店。'],
-    'c.lead2': ['<span class=\"nw\">ぐるり ひばりヶ丘は、</span><wbr>そんなお店を<wbr>ひとつずつ<wbr>紹介している<wbr>ページです。', 'GURURI Hibarigaoka introduces those shops, one at a time.', '구루리 히바리가오카는 그런 가게를 하나씩 소개하는 페이지입니다.', 'GURURI Hibarigaoka 就是一間一間介紹這些店家的頁面。'],
+    'c.lead2': ['<span class=\"nw\">ぐるり ひばりヶ丘は、</span><wbr>そんなお店を<wbr>ひとつずつ<wbr>紹介している<wbr>メディアです。', 'GURURI Hibarigaoka introduces those shops, one at a time.', '구루리 히바리가오카는 그런 가게를 하나씩 소개하는 미디어입니다.', 'GURURI Hibarigaoka 就是一間一間介紹這些店家的媒體。'],
     'c.values': ['ぐるりが<wbr>大切にしていること', 'What GURURI values', '구루리가 소중히 여기는 것', 'GURURI 重視的事'],
     'v1.h': ['お店の方の言葉で', 'In the shop’s own words', '가게 분들의 말 그대로', '用店家自己的話'],
     'v1.p': ['紹介文は、<wbr>お店の方からいただいた<wbr>言葉をそのまま<wbr>載せています。<wbr>店先で<wbr>少しお話を<wbr>聞くような<wbr>気持ちで、<wbr>読んでみてください。', 'We publish each introduction just as the shop wrote it. Read it as if you were chatting for a moment at the shop front.', '소개 글은 가게 분들께 받은 말을 그대로 싣고 있습니다. 가게 앞에서 잠깐 이야기를 듣는 기분으로 읽어 주세요.', '介紹文字直接刊登店家提供的話語。請用在店門口稍微聊上幾句的心情來閱讀。'],

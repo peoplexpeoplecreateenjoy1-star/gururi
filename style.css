@@ -872,3 +872,20 @@ a.spt-in:hover{border-color:var(--terra);color:var(--ink)}
 /* 2軒・3軒のとき：札を上に1つ、その下にお店ごとの行と吹き出し */
 .rec-many .rec-lbl-top{display:inline-block;margin:0 0 4px}
 .rec-item + .rec-item{margin-top:10px}
+
+/* パソコンで見たときの、節と節の間を詰める（2026-12-05・G：パソコンだと間が空いて見える）。スマホ（720px以下）は変えない */
+@media (min-width:721px){
+  .intro{padding-bottom:40px}
+  .c-hero-in{padding-top:72px;padding-bottom:0}
+  .hills{height:72px}
+  .values{padding-top:64px;padding-bottom:56px}
+  .view{padding-top:56px;padding-bottom:64px}
+  .next{padding-top:56px;padding-bottom:48px}
+  .team{padding-bottom:56px}
+  .cta{padding-bottom:48px}
+  .join{padding-top:40px;padding-bottom:48px}
+  .band-ig{padding-bottom:56px}
+  .jn-hero{padding-bottom:48px}
+  .jn-sec{padding-top:52px;padding-bottom:52px}
+  .jn-band > .jn-sec{padding-bottom:28px}
+}
