@@ -498,8 +498,8 @@
   }, true);
 
   var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l7 7-7 7v-4.2c-5.2 0-8.4 1.6-11 5.2 1-5.4 4-10.3 11-11.3V4z"/></svg>';
-  // 気になるの印（しおり）。押したときは、中が塗られて白いチェックが出る（CSS の .kini-btn[aria-pressed="true"]）
-  var BOOKMARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bm" d="M6.5 3.5h11a1 1 0 0 1 1 1v16.2l-6.5-4.6-6.5 4.6V4.5a1 1 0 0 1 1-1z"/><path class="bm-ck" d="M9 9.8l2.1 2.1 4-4.2"/></svg>';
+  // 気になるの印（ハート。2026-12-05 しおりから変更）。押したときは、ぐるりのオレンジで塗られる（CSS の .kini-btn[aria-pressed="true"]）
+  var BOOKMARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bm" d="M12 20.3c-.3 0-7.6-4.5-9.3-9.4C1.5 7.4 3.7 4 7.3 4c2 0 3.6 1.1 4.7 2.8C13.1 5.1 14.7 4 16.7 4c3.6 0 5.8 3.4 4.6 6.9-1.7 4.9-9 9.4-9.3 9.4z"/></svg>';
   var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
 
   // いまの言語の訳があれば使い、なければ日本語
@@ -693,7 +693,7 @@
      ・印のとなりに、そのお店に「気になる」をつけている人の数（config の kininaruCountUrl があるとき。2026-12-03 v2・G：Instagramのいいねの数のように）
        ひとつの端末は、ひとつのお店に1つまで（入れたら+1、外したら-1）。数でお店を並べ替えることはしない */
   var KINI_KEY = 'gururi_kininaru', KINI_SENT = 'gururi_kininaru_sent';
-  var BOOKMARK_S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16.2l-6.5-4.6-6.5 4.6V4.5a1 1 0 0 1 1-1z"/></svg>';
+  var BOOKMARK_S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3c-.3 0-7.6-4.5-9.3-9.4C1.5 7.4 3.7 4 7.3 4c2 0 3.6 1.1 4.7 2.8C13.1 5.1 14.7 4 16.7 4c3.6 0 5.8 3.4 4.6 6.9-1.7 4.9-9 9.4-9.3 9.4z"/></svg>';
   function kiniRead(k) { try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function kiniWrite(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   var kiniList = kiniRead(KINI_KEY);   // 店名の一覧（入れた順）

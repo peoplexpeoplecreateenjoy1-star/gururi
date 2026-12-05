@@ -829,9 +829,7 @@ a.spt-in:hover{border-color:var(--terra);color:var(--ink)}
 .kini-btn{width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
 .kini-btn svg{width:28px;height:28px;overflow:visible}
 .kini-btn .bm{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:fill .18s,stroke .18s}
-.kini-btn .bm-ck{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .18s}
-.kini-btn[aria-pressed="true"] .bm{fill:var(--terra);stroke:var(--terra)}
-.kini-btn[aria-pressed="true"] .bm-ck{opacity:1}
+.kini-btn[aria-pressed="true"] .bm{fill:var(--orange);stroke:var(--orange)}   /* 押したら、ぐるりのロゴのオレンジ（あざやか）で塗る */
 .kini-btn:hover{background:var(--kinari)}
 .kini-btn:focus-visible{outline:3px solid rgba(94,154,78,.6);outline-offset:1px}
 .kini-btn.is-pop svg{animation:kini-pop .32s ease}
