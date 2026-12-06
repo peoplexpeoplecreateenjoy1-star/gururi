@@ -86,7 +86,7 @@
     'jn.p1.h': ["ウェブページへの掲載", "Your page on our website", "웹페이지 게재", "網頁刊登"],
     'jn.p1.p': ["お店のページを、<wbr>日本語・英語・韓国語・<wbr>繁体字中国語の<wbr>4つの言葉で。<wbr>内容は月1回まで<wbr>更新できます。", "A page for your shop in four languages: Japanese, English, Korean and Traditional Chinese. You can update it up to once a month.", "가게 페이지를 일본어·영어·한국어·번체 중국어의 4개 언어로. 내용은 월 1회까지 업데이트할 수 있습니다.", "以日文、英文、韓文、繁體中文四種語言呈現店家頁面。內容每月可更新一次。"],
     'jn.p2.h': ["Instagramでのご紹介", "Introduction on Instagram", "Instagram 소개", "Instagram 介紹"],
-    'jn.p2.p': ["ぐるりのInstagram<wbr>（@gururi_hibarigaoka）で、<wbr>お店をご紹介します。", "We introduce your shop on GURURI's Instagram (@gururi_hibarigaoka).", "구루리 Instagram(@gururi_hibarigaoka)에서 가게를 소개합니다.", "在 GURURI 的 Instagram（@gururi_hibarigaoka）介紹您的店。"],
+    'jn.p2.p': ["ぐるりのInstagram<br>（@gururi_hibarigaoka）で、<wbr>お店をご紹介します。", "We introduce your shop on GURURI's Instagram (@gururi_hibarigaoka).", "구루리 Instagram(@gururi_hibarigaoka)에서 가게를 소개합니다.", "在 GURURI 的 Instagram（@gururi_hibarigaoka）介紹您的店。"],
     'jn.p3.h': ["ポスター・フライヤー", "Posters and flyers", "포스터·전단지", "海報・傳單"],
     'jn.p3.p': ["地域のお店や学校などに、<wbr>ぐるりのポスター・<wbr>フライヤーを<wbr>掲示します。", "We put up GURURI posters and flyers at local shops, schools and other places.", "지역 가게나 학교 등에 구루리 포스터·전단지를 게시합니다.", "在地方上的店家、學校等處張貼 GURURI 的海報與傳單。"],
     'jn.p4.h': ["ぐるりクーポン", "GURURI coupons", "구루리 쿠폰", "GURURI 優惠券"],
