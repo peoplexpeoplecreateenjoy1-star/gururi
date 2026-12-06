@@ -1,0 +1,242 @@
+/* 寄り道おみくじ（2026-12-06・G決定）
+   原点：たらいの水の原理とお客様第一主義。見る人が、まだ知らなかったお店にふと出会えるように。
+   - 入り口：上のメニューの2段目（横にスライドできる帯。項目は下の STRIP に足す）と、右上のメニュー（≡）の中。
+   - 開き方：まん中の窓。押すと、筒を振る → ひっくり返す → トントン → くじの棒が出る → 紙が開く（約4.5秒）。
+   - 1日1回（端末ごと・日本時間の0時で切りかえ）。localStorage「gururi_omikuji」に { d: 日付, name: 店名 } を残す。
+   - 出し方：毎回まったくのランダム。おみくじに出るお店すべてが同じ確率（プランで出やすさを変えることはしない）。
+   - シートの「おみくじ」列：空欄＝参加。「出さない」と書いたお店は出ない。
+   - 出たあと：お店のカードへ／気になる（カードのハートと同じ仕組み）／画像で保存。
+   - お店の一覧があるのはトップ（index.html）だけ。ほかのページの入り口は index.html#omikuji へ移って開く。 */
+(function () {
+  var I18N = window.GURURI_I18N;
+  if (!I18N) return;
+  function T(k, v) { return I18N.t(k, v); }
+  var KEY = 'gururi_omikuji';
+  var onIndex = document.body.getAttribute('data-page') === 'index';
+  function ga(name, p) { try { if (typeof gtag === 'function') gtag('event', name, p || {}); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function jstDay() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+  function saved() { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && v.d === jstDay() ? v : null; } catch (e) { return null; } }
+  function reduceMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+  var ICON = '<svg class="omk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.5v6"/><path d="M6.5 8.5 12 7l5.5 1.5V20q-5.5 2-11 0z"/><path d="M9.5 12h5"/></svg>';
+  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bm" d="M12 20.3c-.3 0-7.6-4.5-9.3-9.4C1.5 7.4 3.7 4 7.3 4c2 0 3.6 1.1 4.7 2.8C13.1 5.1 14.7 4 16.7 4c3.6 0 5.8 3.4 4.6 6.9-1.7 4.9-9 9.4-9.3 9.4z"/></svg>';
+  var DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>';
+  function tube() {
+    var tag = T('omk.tube').split('');
+    return '<svg class="omk-tube" viewBox="0 0 110 150" aria-hidden="true">' +
+      '<path d="M24 44 L55 36 L86 44 L86 136 Q55 146 24 136 Z" fill="#D46A3C"/><path d="M24 44 L55 52 L86 44 L55 36 Z" fill="#B85C38"/>' +
+      '<ellipse cx="55" cy="44" rx="7" ry="3" fill="#3A2A24" opacity=".55"/><path d="M55 52 L55 141" stroke="#B85C38" stroke-width="1.2"/>' +
+      '<rect x="33" y="64" width="44" height="60" rx="4" fill="#FFF8F0"/>' +
+      tag.slice(0, 3).map(function (ch, i) { return '<text x="55" y="' + (80 + i * 17) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#3A2A24" font-family="Zen Maru Gothic, sans-serif">' + esc(ch) + '</text>'; }).join('') +
+      '<circle cx="40" cy="70" r="2" fill="#5E9A4E"/><circle cx="70" cy="118" r="2" fill="#D46A3C"/></svg>';
+  }
+
+  // ===== 入り口：上のメニューの2段目（横にスライドできる帯） =====
+  // 項目が増えたら、ここに足す（例：パズル、オンラインショップ）。押したときの動きは attr で決める
+  var STRIP = [
+    { key: 'omikuji', label: 'omk.name', icon: ICON, attr: 'data-omk-open' }
+  ];
+  var nav = document.querySelector('.hd-in .nav'), row = null;
+  function edge() {
+    if (!row) return;
+    row.classList.toggle('has-more', row.scrollWidth - row.clientWidth - row.scrollLeft > 4);
+    row.classList.toggle('has-less', row.scrollLeft > 4);
+  }
+  function drawStrip() {
+    if (!row) return;
+    row.setAttribute('aria-label', T('omk.strip'));
+    row.innerHTML = STRIP.map(function (it) {
+      return '<button type="button" ' + it.attr + ' data-strip="' + it.key + '">' + it.icon + '<span>' + esc(T(it.label)) + '</span></button>';
+    }).join('');
+    edge();
+  }
+  if (nav) {
+    row = document.createElement('div'); row.className = 'omk-nav2'; row.setAttribute('role', 'group');
+    nav.appendChild(row);
+    row.addEventListener('scroll', edge, { passive: true }); window.addEventListener('resize', edge);
+    drawStrip();
+  }
+
+  // ===== 窓 =====
+  var box = document.createElement('div'); box.className = 'omk'; box.hidden = true;
+  document.body.appendChild(box);
+  function frame() {
+    box.innerHTML = '<div class="omk-back" data-omk-close></div><div class="omk-box" role="dialog" aria-modal="true" aria-label="' + esc(T('omk.name')) + '">' +
+      '<button type="button" class="omk-x" data-omk-close aria-label="' + esc(T('omk.close')) + '"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="omk-in"></div></div>';
+    return box.querySelector('.omk-in');
+  }
+  var inner = null, cur = null, busy = false, lastFocus = null;
+
+  function api() { return window.GURURI_SHOPS || null; }
+  function pool() { var a = api(); return a ? a.omikuji() : []; }
+  function byName(n) { var l = pool(); for (var i = 0; i < l.length; i++) if (l[i].name === n) return l[i]; return null; }
+
+  function showReady() {
+    inner.innerHTML = '<p class="omk-ttl">' + esc(T('omk.name')) + '</p><p class="omk-lead">' + T('omk.lead') + '</p>' +
+      '<div class="omk-stage">' + tube() + '</div>' +
+      '<button type="button" class="omk-btn" data-omk-draw>' + esc(T('omk.draw')) + '</button><p class="omk-note">' + esc(T('omk.note')) + '</p>';
+  }
+  function showNone() {
+    inner.innerHTML = '<p class="omk-ttl">' + esc(T('omk.name')) + '</p><p class="omk-lead">' + esc(T('omk.none')) + '</p>';
+  }
+  function showResult(o, again, unfold) {
+    cur = o;
+    inner.innerHTML = '<p class="omk-ttl">' + esc(T('omk.name')) + '</p>' +
+      '<div class="omk-paper' + (unfold ? ' is-unfold' : '') + '"><span class="omk-tag">' + esc(T('omk.tag')) + '</span>' +
+      '<div class="omk-pic">' + (o.photo ? '<img src="' + esc(o.photo) + '" alt="' + esc(T('photo.alt', { name: o.orig })) + '">' : '<img class="omk-nopic" src="assets/logo.svg" alt="">') + '</div>' +
+      '<p class="omk-lbl">' + esc(T(again ? 'omk.lblAgain' : 'omk.lbl')) + '</p>' +
+      '<p class="omk-name">' + esc(o.name) + '</p>' + (o.name !== o.orig ? '<p class="omk-orig" lang="ja">' + esc(o.orig) + '</p>' : '') +
+      '<p class="omk-meta">' + esc(o.meta) + '</p>' +
+      '<p class="omk-msg">' + esc(T('omk.msg')) + '</p>' +
+      '<button type="button" class="omk-btn" data-omk-go>' + esc(T('omk.card')) + '</button>' +
+      '<div class="omk-sub"><button type="button" class="omk-kini" data-kini="' + o.i + '" data-omk-kini aria-pressed="' + (api().isKini(o.orig) ? 'true' : 'false') + '">' + HEART + '<span>' + esc(T('omk.kini')) + '</span></button>' +
+      '<button type="button" class="omk-save" data-omk-save>' + DL + '<span>' + esc(T('omk.save')) + '</span></button></div>' +
+      '<p class="omk-again">' + esc(T(again ? 'omk.nextAgain' : 'omk.next')) + '</p></div>';
+  }
+
+  function open() {
+    if (!onIndex) { location.href = 'index.html#omikuji'; return; }
+    if (!api()) { pendingOpen = true; return; }
+    lastFocus = document.activeElement;
+    inner = frame();
+    var v = saved(), o = v && byName(v.name);
+    if (o) showResult(o, true); else if (pool().length) showReady(); else showNone();
+    box.hidden = false;
+    requestAnimationFrame(function () { box.classList.add('is-on'); var b = box.querySelector('[data-omk-draw],[data-omk-go],.omk-x'); if (b) b.focus(); });
+    document.documentElement.classList.add('omk-open');
+    ga('omikuji_open', { again: o ? 1 : 0 });
+  }
+  function close() {
+    if (box.hidden) return;
+    box.classList.remove('is-on'); document.documentElement.classList.remove('omk-open');
+    setTimeout(function () { box.hidden = true; box.innerHTML = ''; busy = false; }, 250);
+    if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {}
+  }
+
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function anim(el, kf, opt) { var a = el.animate(kf, Object.assign({ fill: 'forwards' }, opt)); return a.finished.catch(function () {}); }
+  function draw() {
+    if (busy) return;
+    var l = pool(); if (!l.length) return;
+    busy = true;
+    var o = l[Math.floor(Math.random() * l.length)];   // 全店が同じ確率
+    try { localStorage.setItem(KEY, JSON.stringify({ d: jstDay(), name: o.orig })); } catch (e) {}
+    ga('omikuji_draw', { shop_name: o.orig });
+    var b = inner.querySelector('[data-omk-draw]'); if (b) b.disabled = true;
+    var lead = inner.querySelector('.omk-lead'); if (lead) lead.textContent = T('omk.shaking');
+    var stage = inner.querySelector('.omk-stage'), tb = stage && stage.querySelector('.omk-tube');
+    if (reduceMotion() || !tb || !tb.animate) { showResult(o, false, false); busy = false; return; }
+    tb.style.transformOrigin = '50% 50%'; tb.style.position = 'relative'; tb.style.zIndex = '2';
+    var fall = document.createElement('div'); fall.className = 'omk-fall'; stage.insertBefore(fall, tb);
+    var glow = document.createElement('div'); glow.className = 'omk-glow'; stage.insertBefore(glow, stage.firstChild);
+    var R = function (deg, y) { return { transform: 'translateY(' + (y || 0) + 'px) rotate(' + deg + 'deg)' }; };
+    // 1. 振る（だんだん大きく）
+    anim(tb, [R(0), R(-16, -4), R(16, -8), R(-22, -10), R(22, -12), R(-26, -14), R(24, -12), R(-18, -8), R(0, -6)], { duration: 1300, easing: 'ease-in-out' })
+      .then(function () { if (lead) lead.textContent = ''; return anim(tb, [R(0, -6), R(200, -40), R(180, -34)], { duration: 650, easing: 'cubic-bezier(.3,.7,.4,1)' }); })   // 2. ひっくり返す
+      .then(function () { return anim(tb, [R(180, -34), R(180, -46), R(180, -30), R(180, -46), R(180, -34)], { duration: 520, easing: 'ease-in-out' }); })   // 3. トントン
+      .then(function () {   // 4. くじの棒が出る
+        return anim(fall, [{ opacity: 1, transform: 'translateY(-70px)' }, { opacity: 1, transform: 'translateY(10px) rotate(2deg)', offset: .6 }, { opacity: 1, transform: 'translateY(24px) rotate(-4deg)', offset: .8 }, { opacity: 1, transform: 'translateY(18px) rotate(0)' }], { duration: 750, easing: 'cubic-bezier(.4,1.4,.6,1)' });
+      })
+      .then(function () {   // 5. 筒が消え、棒がまん中で光る
+        anim(tb, [R(180, -34), { transform: 'translateY(-70px) rotate(180deg) scale(.8)', opacity: 0 }], { duration: 420, easing: 'ease-in' });
+        anim(glow, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1.1)' }], { duration: 500, easing: 'ease-out' });
+        return anim(fall, [{ opacity: 1, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0) rotate(90deg) scale(1.3)' }], { duration: 520, easing: 'cubic-bezier(.3,.8,.3,1)' });
+      })
+      .then(function () { return wait(180); })
+      .then(function () { if (!box.hidden) showResult(o, false, true); busy = false; });   // 6. 紙が開く（CSS）
+  }
+
+  // ===== 画像で保存 =====
+  function loadImg(src) { return new Promise(function (ok) { if (!src) return ok(null); var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = src; }); }
+  function wrap(ctx, text, maxW) { var out = [], line = ''; Array.from(text).forEach(function (ch) { if (ctx.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; }); if (line) out.push(line); return out; }
+  function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function dateText() {
+    var loc = { ja: 'ja-JP', en: 'en-US', ko: 'ko-KR', zh: 'zh-TW' }[I18N.lang] || 'ja-JP';
+    try { return new Intl.DateTimeFormat(loc, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Tokyo' }).format(new Date()); } catch (e) { return jstDay(); }
+  }
+  function makeImage(o) {
+    var W = 1080, H = 1440, c = document.createElement('canvas'); c.width = W; c.height = H;
+    var ctx = c.getContext('2d'), F = '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif';
+    var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('900 60px "Zen Maru Gothic"'), document.fonts.load('700 30px "Zen Maru Gothic"')]).catch(function () {}) : Promise.resolve();
+    return fonts.then(function () { return Promise.all([loadImg(o.photo), loadImg('assets/' + (I18N.lang === 'ja' ? 'logo' : 'logo-en') + '.svg')]); })
+      .then(function (r) {
+        var ph = r[0], logo = r[1];
+        ctx.fillStyle = '#F7F2EA'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#FFFFFF'; rr(ctx, 60, 60, W - 120, H - 120, 44); ctx.fill();
+        ctx.strokeStyle = '#EAD9C8'; ctx.lineWidth = 4; ctx.stroke();
+        ctx.setLineDash([10, 10]); ctx.beginPath(); ctx.moveTo(110, 112); ctx.lineTo(W - 110, 112); ctx.stroke(); ctx.setLineDash([]);
+        ctx.textAlign = 'center'; ctx.fillStyle = '#3A2A24'; ctx.font = '900 52px ' + F; ctx.fillText(T('omk.name'), W / 2, 196);
+        ctx.fillStyle = '#7A6A60'; ctx.font = '700 30px ' + F; ctx.fillText(dateText(), W / 2, 246);
+        var px = 150, py = 290, ps = W - 300;
+        ctx.save(); rr(ctx, px, py, ps, ps, 36); ctx.clip();
+        if (ph) { var m = Math.min(ph.width, ph.height); ctx.drawImage(ph, (ph.width - m) / 2, (ph.height - m) / 2, m, m, px, py, ps, ps); }
+        else { ctx.fillStyle = '#EFE3D0'; ctx.fillRect(px, py, ps, ps); }
+        ctx.restore();
+        ctx.fillStyle = '#3A2A24'; ctx.font = '900 60px ' + F;
+        var lines = wrap(ctx, o.name, W - 240).slice(0, 2), y = py + ps + 92;
+        lines.forEach(function (l, i) { ctx.fillText(l, W / 2, y + i * 74); });
+        y += (lines.length - 1) * 74 + 58;
+        ctx.fillStyle = '#7A6A60'; ctx.font = '700 32px ' + F; ctx.fillText(o.meta, W / 2, y);
+        var by = H - 130, url = 'gururi.torimich.com';
+        ctx.font = '700 28px ' + F; var tw = ctx.measureText(url).width;
+        var lh = 54, lw = logo && logo.width && logo.height ? lh * logo.width / logo.height : 0, gap = lw ? 18 : 0, x0 = (W - (lw + gap + tw)) / 2;
+        if (logo) ctx.drawImage(logo, x0, by - lh + 10, lw, lh);
+        ctx.textAlign = 'left'; ctx.fillStyle = '#9C4A2A'; ctx.fillText(url, x0 + lw + gap, by);
+        return c;
+      });
+  }
+  function saveImage(o) {
+    makeImage(o).then(function (c) {
+      var name = 'gururi_omikuji_' + jstDay() + '.png';
+      c.toBlob(function (blob) {
+        var file = null; try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {   // スマホ：共有の画面から「画像を保存」
+          navigator.share({ files: [file] }).then(function () { ga('omikuji_save', { shop_name: o.orig, method: 'share' }); }).catch(function (e) { if (!e || e.name !== 'AbortError') preview(c, name, o); });
+        } else preview(c, name, o);
+      }, 'image/png');
+    });
+  }
+  function preview(c, name, o) {   // 共有が使えないとき：画像を大きく見せて、長押し・右クリック・「保存する」で残してもらう
+    var url = c.toDataURL('image/png');
+    var pv = document.createElement('div'); pv.className = 'omk-pv';
+    pv.innerHTML = '<div class="omk-pv-in" role="dialog" aria-modal="true"><img src="' + url + '" alt="' + esc(T('omk.name') + ' ' + o.name) + '"><p>' + esc(T('omk.pvHelp')) + '</p>' +
+      '<a class="omk-btn" href="' + url + '" download="' + esc(name) + '" data-omk-dl>' + esc(T('omk.pvSave')) + '</a><button type="button" class="omk-pv-x">' + esc(T('omk.close')) + '</button></div>';
+    document.body.appendChild(pv);
+    pv.addEventListener('click', function (e) {
+      if (e.target.closest('[data-omk-dl]')) ga('omikuji_save', { shop_name: o.orig, method: 'download' });
+      if (e.target === pv || e.target.closest('.omk-pv-x')) pv.remove();
+    });
+    ga('omikuji_save', { shop_name: o.orig, method: 'preview' });
+  }
+
+  // ===== 操作 =====
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    var op = t.closest('[data-omk-open], a[href$="#omikuji"]');
+    if (op) { if (onIndex || op.hasAttribute('data-omk-open')) { e.preventDefault(); open(); } return; }
+    if (box.hidden) return;
+    if (t.closest('[data-omk-close]')) { close(); return; }
+    if (t.closest('[data-omk-draw]')) { draw(); return; }
+    if (t.closest('[data-omk-save]') && cur) { saveImage(cur); return; }
+    if (t.closest('[data-omk-kini]') && cur) { ga('omikuji_kininaru', { shop_name: cur.orig }); return; }   // 気になるの切りかえは app.js の仕組みで
+    if (t.closest('[data-omk-go]') && cur) {
+      var i = cur.i; ga('omikuji_card', { shop_name: cur.orig }); close();
+      setTimeout(function () { api().go(i); }, 260);
+    }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
+  document.addEventListener('gururi:lang', function () {
+    drawStrip();
+    if (!box.hidden && cur && !busy) { var a = byName(cur.orig); if (a) showResult(a, !!saved()); }
+  });
+  // トップで、お店を読み込んだあと：index.html#omikuji で来たときは開く
+  var pendingOpen = false;
+  document.addEventListener('gururi:shops', function () {
+    if (pendingOpen || location.hash === '#omikuji') {
+      pendingOpen = false;
+      try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+      open();
+    }
+  });
+})();

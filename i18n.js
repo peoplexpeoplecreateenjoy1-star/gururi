@@ -12,6 +12,27 @@
   ];
 
   var D = {
+    // 寄り道おみくじ（omikuji.js・2026-12-06）
+    'omk.name': ["寄り道おみくじ", "Detour Omikuji", "들르기 오미쿠지", "順路御神籤"],
+    'omk.strip': ["たのしむ", "Fun", "즐기기", "玩一玩"],
+    'omk.tube': ["寄り道", "寄り道", "寄り道", "寄り道"],
+    'omk.lead': ["ぐるりに載っているお店から、<br>1軒が出ます。", "One shop listed on GURURI<br>will be drawn for you.", "구루리에 실린 가게 중에서<br>한 곳이 나옵니다.", "從 GURURI 刊登的店家中，<br>抽出一家。"],
+    'omk.shaking': ["筒を振っています…", "Shaking the box…", "통을 흔드는 중…", "正在搖籤筒…"],
+    'omk.draw': ["おみくじをひく", "Draw", "뽑기", "抽籤"],
+    'omk.note': ["1日1回ひけます。どのお店も、同じように出ます。", "You can draw once a day. Every shop has the same chance.", "하루에 한 번 뽑을 수 있습니다. 어느 가게나 똑같이 나옵니다.", "每天可以抽一次。每家店被抽到的機會都一樣。"],
+    'omk.none': ["いまは、おみくじに出るお店がありません。", "No shops are available right now.", "지금은 나올 수 있는 가게가 없습니다.", "目前沒有可抽的店家。"],
+    'omk.tag': ["寄り道", "Detour", "들르기", "順路"],
+    'omk.lbl': ["出たのは", "You drew", "나온 가게는", "抽到的是"],
+    'omk.lblAgain': ["きょう出たのは", "Today you drew", "오늘 나온 가게는", "今天抽到的是"],
+    'omk.msg': ["このお店が出ました。", "This shop came up for you.", "이 가게가 나왔습니다.", "抽到了這家店。"],
+    'omk.card': ["お店のカードを見る ›", "See the shop card ›", "가게 카드 보기 ›", "查看店家卡片 ›"],
+    'omk.kini': ["気になる", "Save", "찜", "收藏"],
+    'omk.save': ["画像で保存", "Save image", "이미지로 저장", "存成圖片"],
+    'omk.next': ["次は明日ひけます。", "You can draw again tomorrow.", "내일 다시 뽑을 수 있습니다.", "明天可以再抽。"],
+    'omk.nextAgain': ["おみくじは1日1回です。次は明日ひけます。", "Omikuji is once a day. You can draw again tomorrow.", "오미쿠지는 하루에 한 번입니다. 내일 다시 뽑을 수 있습니다.", "御神籤每天一次。明天可以再抽。"],
+    'omk.close': ["閉じる", "Close", "닫기", "關閉"],
+    'omk.pvHelp': ["画像を長押し（パソコンは右クリック）して保存してください。", "Press and hold the image (or right-click on a computer) to save it.", "이미지를 길게 눌러(컴퓨터는 오른쪽 클릭) 저장해 주세요.", "請長按圖片（電腦請按右鍵）儲存。"],
+    'omk.pvSave': ["保存する", "Save", "저장", "儲存"],
     // ページの説明文（検索結果に出る文）。?lang=en などのページで使う（2026-12-04）
     'desc.index': ["ひばりヶ丘（ひばりが丘）駅のまわりと西東京市・新座市の、カフェ・パン屋・焼き菓子・コーヒー・雑貨・ギフト・教室・美容室など、暮らしのそばにあるお店を、お店の方の言葉で紹介する地域メディア「ぐるり ひばりヶ丘」。クーポンのあるお店もさがせます。", "GURURI Hibarigaoka is a local media introducing cafés, bakeries, sweets, coffee, gifts, classes, hair salons and other everyday shops around Hibarigaoka Station, Nishitokyo and Niiza, in the words of the people who run them. You can also find shops with coupons.", "구루리 히바리가오카는 히바리가오카역 주변과 니시도쿄시·니자시의 카페, 빵집, 과자, 커피, 잡화, 선물, 교실, 미용실 등 생활 가까이에 있는 가게를 가게 분들의 말로 소개하는 지역 미디어입니다. 쿠폰이 있는 가게도 찾을 수 있습니다.", "GURURI 雲雀丘是介紹雲雀丘車站周邊與西東京市・新座市的咖啡館、麵包店、甜點、咖啡、雜貨、禮品、教室、美髮店等生活周遭店家的地方媒體，以店家自己的話語介紹每一家店。也能找到有優惠券的店家。"],
     'desc.concept': ["毎日通る道にも、まだ扉を開けたことのないお店があります。ぐるりは、そんなお店をひとつずつ紹介しているメディアです。", "Even along the streets you walk every day, there are shops whose doors you have yet to open. GURURI is a local media that introduces those shops, one by one.", "매일 지나는 길에도 아직 문을 열어 보지 않은 가게가 있습니다. 구루리는 그런 가게를 하나씩 소개하는 미디어입니다.", "即使是每天走過的路上，也有還沒推開過門的店。GURURI 是一家一家介紹這些店的媒體。"],
