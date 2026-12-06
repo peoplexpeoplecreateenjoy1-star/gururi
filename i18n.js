@@ -210,7 +210,7 @@
     // クーポンの使い方（2026-12-06）
     'coupon.how': ["使い方", "How to use", "사용 방법", "使用方法"],
     'coupon.whenH': ["いつ", "When", "언제", "何時"],
-    'coupon.when': ["お会計の前に。ご予約やお問い合わせをするお店では、そのときに「ぐるりのクーポンを見た」とお伝えください", "Before you pay. If you book or contact the shop first, please mention that you saw the GURURI coupon at that time.", "계산하기 전에. 예약이나 문의를 하는 가게라면, 그때 \"구루리 쿠폰을 보았다\"고 말씀해 주세요.", "結帳前。若需事先預約或洽詢的店家，請於當時告知「看到了 GURURI 的優惠券」。"],
+    'coupon.when': ["お会計の前に。\nご予約やお問い合わせをするお店では、そのときに「ぐるりのクーポンを見た」とお伝えください", "Before you pay.\nIf you book or contact the shop first, please mention that you saw the GURURI coupon at that time.", "계산하기 전에.\n예약이나 문의를 하는 가게라면, 그때 \"구루리 쿠폰을 보았다\"고 말씀해 주세요.", "結帳前。\n若需事先預約或洽詢的店家，請於當時告知「看到了 GURURI 的優惠券」。"],
     'coupon.wayH': ["どうやって", "How", "어떻게", "如何"],
     'coupon.way': ["次のどれかを、お店の方に見せてください", "Show any one of these to the staff", "다음 중 하나를 가게 직원에게 보여 주세요", "請向店家出示以下任一項"],
     'coupon.w1': ["この画面", "This screen", "이 화면", "此畫面"],
