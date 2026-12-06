@@ -1319,6 +1319,12 @@
         '</dl>' +
         '<p class="cp-show">' + esc(T('coupon.show')) + '</p>' +
       '</div>' +
+      // 使い方（いつ・どうやって）2026-12-06：ラテさんの意見。スクショ・ぐるりのInstagramのストーリーでもOK。予約のあるお店もないお店も同じ書き方。予約のあるお店もないお店も同じ書き方
+      '<div class="cp-how"><h3>' + esc(T('coupon.how')) + '</h3><ol>' +
+        '<li><b>' + esc(T('coupon.whenH')) + '</b><span>' + esc(T('coupon.when')) + '</span></li>' +
+        '<li><b>' + esc(T('coupon.wayH')) + '</b><span>' + esc(T('coupon.way')) + '</span>' +
+          '<ul class="cp-ways"><li>' + esc(T('coupon.w1')) + '</li><li>' + esc(T('coupon.w2')) + '</li><li>' + esc(T('coupon.w3')) + '</li></ul></li>' +
+      '</ol></div>' +
       '<div class="cp-cond"><h3>' + esc(T('coupon.cond')) + '</h3><ul>' +
         own.map(function (l) { return '<li class="cp-own">' + esc(l) + '</li>'; }).join('') +
         common.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') +
