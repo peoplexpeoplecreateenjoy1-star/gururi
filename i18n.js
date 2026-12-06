@@ -233,7 +233,7 @@
     'coupon.close': ['閉じる', 'Close', '닫기', '關閉'],
     'search.label': ['キーワードでさがす', 'Search by keyword', '키워드로 찾기', '以關鍵字搜尋'],
     'search.ph': ['店名やキーワードでさがす', 'Search by name or keyword', '가게 이름이나 키워드로 찾기', '以店名或關鍵字搜尋'],
-    'search.hint': ['例：パン、はな、コーヒー、書道（ひらがな・カタカナ・漢字でも）', 'e.g. bread, flower, coffee, calligraphy', '예: 빵, 꽃, 커피, 서예', '例：麵包、花、咖啡、書法'],
+    'search.hint': ['例：パン、はな、コーヒー、書道<br>（ひらがな・カタカナ・漢字でも）', 'e.g. bread, flower, coffee, calligraphy', '예: 빵, 꽃, 커피, 서예', '例：麵包、花、咖啡、書法'],
     'coupon.only': ['クーポンのあるお店を表示', 'Shops with coupons', '쿠폰 있는 가게', '有優惠券的店家'],
     'sw.on': ['オン', 'ON', '켜짐', '開'],
     'sw.off': ['オフ', 'OFF', '꺼짐', '關'],

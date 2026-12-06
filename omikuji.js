@@ -80,13 +80,15 @@
   function showNone() {
     inner.innerHTML = '<p class="omk-ttl">' + esc(T('omk.name')) + '</p><p class="omk-lead">' + esc(T('omk.none')) + '</p>';
   }
+  // 店名は、空白のところで折り返す（「米粉パンの店 コイガクボ保谷店」が途中で切れないように）
+  function nameHtml(n) { return String(n).split(/[\s\u3000]+/).filter(Boolean).map(function (w) { return '<span class="nw">' + esc(w) + '</span>'; }).join(' '); }
   function showResult(o, again, unfold) {
     cur = o;
     inner.innerHTML = '<p class="omk-ttl">' + esc(T('omk.name')) + '</p>' +
-      '<div class="omk-paper' + (unfold ? ' is-unfold' : '') + '"><span class="omk-tag">' + esc(T('omk.tag')) + '</span>' +
+      '<div class="omk-paper' + (unfold ? ' is-unfold' : '') + '">' +
       '<div class="omk-pic">' + (o.photo ? '<img src="' + esc(o.photo) + '" alt="' + esc(T('photo.alt', { name: o.orig })) + '">' : '<img class="omk-nopic" src="assets/logo.svg" alt="">') + '</div>' +
       '<p class="omk-lbl">' + esc(T(again ? 'omk.lblAgain' : 'omk.lbl')) + '</p>' +
-      '<p class="omk-name">' + esc(o.name) + '</p>' + (o.name !== o.orig ? '<p class="omk-orig" lang="ja">' + esc(o.orig) + '</p>' : '') +
+      '<p class="omk-name">' + nameHtml(o.name) + '</p>' + (o.name !== o.orig ? '<p class="omk-orig" lang="ja">' + esc(o.orig) + '</p>' : '') +
       '<p class="omk-meta">' + esc(o.meta) + '</p>' +
       '<p class="omk-msg">' + esc(T('omk.msg')) + '</p>' +
       '<button type="button" class="omk-btn" data-omk-go>' + esc(T('omk.card')) + '</button>' +
