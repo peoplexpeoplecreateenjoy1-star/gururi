@@ -157,30 +157,52 @@
     var loc = { ja: 'ja-JP', en: 'en-US', ko: 'ko-KR', zh: 'zh-TW' }[I18N.lang] || 'ja-JP';
     try { return new Intl.DateTimeFormat(loc, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Tokyo' }).format(new Date()); } catch (e) { return jstDay(); }
   }
+  // 店名を、空白のところを優先して折り返す（長い語は文字で折り返す）
+  function wrapName(ctx, text, maxW) {
+    var out = [], line = '';
+    String(text).split(/([\s　]+)/).forEach(function (part) {
+      if (!part) return;
+      if (/^[\s　]+$/.test(part)) { if (line) line += ' '; return; }
+      if (ctx.measureText(line + part).width <= maxW) { line += part; return; }
+      if (line.trim()) { out.push(line.trim()); line = ''; }
+      if (ctx.measureText(part).width <= maxW) { line = part; return; }
+      wrap(ctx, part, maxW).forEach(function (l, i, arr) { if (i < arr.length - 1) out.push(l); else line = l; });
+    });
+    if (line.trim()) out.push(line.trim());
+    return out;
+  }
   function makeImage(o) {
-    var W = 1080, H = 1440, c = document.createElement('canvas'); c.width = W; c.height = H;
-    var ctx = c.getContext('2d'), F = '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif';
+    var W = 1080, F = '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif';
     var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('900 60px "Zen Maru Gothic"'), document.fonts.load('700 30px "Zen Maru Gothic"')]).catch(function () {}) : Promise.resolve();
     return fonts.then(function () { return Promise.all([loadImg(o.photo), loadImg('assets/' + (I18N.lang === 'ja' ? 'logo' : 'logo-en') + '.svg')]); })
       .then(function (r) {
         var ph = r[0], logo = r[1];
+        // 先に店名の行数を測って、画像の高さを決める（店名が長くても、下のロゴと重ならないように）
+        var c = document.createElement('canvas'), ctx = c.getContext('2d');
+        ctx.font = '900 60px ' + F;
+        var lines = wrapName(ctx, o.name, W - 240).slice(0, 3);
+        var px = 150, py = 290, ps = W - 300;
+        var nameY = py + ps + 92, LH = 74;
+        var metaY = nameY + (lines.length - 1) * LH + 62;
+        var by = metaY + 110;                 // ロゴとアドレスの行
+        var H = Math.max(1440, by + 130);
+        c.width = W; c.height = H; ctx = c.getContext('2d');
         ctx.fillStyle = '#F7F2EA'; ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = '#FFFFFF'; rr(ctx, 60, 60, W - 120, H - 120, 44); ctx.fill();
         ctx.strokeStyle = '#EAD9C8'; ctx.lineWidth = 4; ctx.stroke();
         ctx.setLineDash([10, 10]); ctx.beginPath(); ctx.moveTo(110, 112); ctx.lineTo(W - 110, 112); ctx.stroke(); ctx.setLineDash([]);
         ctx.textAlign = 'center'; ctx.fillStyle = '#3A2A24'; ctx.font = '900 52px ' + F; ctx.fillText(T('omk.name'), W / 2, 196);
         ctx.fillStyle = '#7A6A60'; ctx.font = '700 30px ' + F; ctx.fillText(dateText(), W / 2, 246);
-        var px = 150, py = 290, ps = W - 300;
         ctx.save(); rr(ctx, px, py, ps, ps, 36); ctx.clip();
         if (ph) { var m = Math.min(ph.width, ph.height); ctx.drawImage(ph, (ph.width - m) / 2, (ph.height - m) / 2, m, m, px, py, ps, ps); }
         else { ctx.fillStyle = '#EFE3D0'; ctx.fillRect(px, py, ps, ps); }
         ctx.restore();
         ctx.fillStyle = '#3A2A24'; ctx.font = '900 60px ' + F;
-        var lines = wrap(ctx, o.name, W - 240).slice(0, 2), y = py + ps + 92;
-        lines.forEach(function (l, i) { ctx.fillText(l, W / 2, y + i * 74); });
-        y += (lines.length - 1) * 74 + 58;
-        ctx.fillStyle = '#7A6A60'; ctx.font = '700 32px ' + F; ctx.fillText(o.meta, W / 2, y);
-        var by = H - 130, url = 'gururi.torimich.com';
+        lines.forEach(function (l, i) { ctx.fillText(l, W / 2, nameY + i * LH); });
+        ctx.fillStyle = '#7A6A60'; ctx.font = '700 32px ' + F; ctx.fillText(o.meta, W / 2, metaY);
+        // 区切りの点線
+        ctx.strokeStyle = '#EAD9C8'; ctx.lineWidth = 3; ctx.setLineDash([8, 10]); ctx.beginPath(); ctx.moveTo(260, by - 62); ctx.lineTo(W - 260, by - 62); ctx.stroke(); ctx.setLineDash([]);
+        var url = 'gururi.torimich.com';
         ctx.font = '700 28px ' + F; var tw = ctx.measureText(url).width;
         var lh = 54, lw = logo && logo.width && logo.height ? lh * logo.width / logo.height : 0, gap = lw ? 18 : 0, x0 = (W - (lw + gap + tw)) / 2;
         if (logo) ctx.drawImage(logo, x0, by - lh + 10, lw, lh);
