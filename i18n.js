@@ -67,7 +67,7 @@
     'desc.join': ["ぐるり ひばりヶ丘は、ひばりヶ丘とその周りのお店に寄り添う、地域密着・伴走型のメディアです。ウェブ・SNS・ポスターの3つで、お店の魅力を地域の方に届けます。", "GURURI Hibarigaoka is a local media that walks alongside the shops in and around Hibarigaoka. Through our website, social media and posters, we share each shop's charm with people in the area.", "구루리 히바리가오카는 히바리가오카와 그 주변 가게에 함께하는 지역 밀착형 미디어입니다. 웹사이트, SNS, 포스터를 통해 가게의 매력을 지역 분들께 전합니다.", "GURURI 雲雀丘是陪伴雲雀丘及周邊店家的在地媒體。透過網站、社群媒體與海報，將店家的魅力傳達給地方上的人們。"],
     'desc.contact': ["ぐるり ひばりヶ丘へのお問い合わせの窓口です。掲載のこと、協賛のこと、そのほかのことも、お気軽にお寄せください。", "Contact GURURI Hibarigaoka about listings, sponsorship or anything else. Please feel free to get in touch.", "구루리 히바리가오카 문의 창구입니다. 게재, 협찬, 그 밖의 일도 편하게 문의해 주세요.", "GURURI 雲雀丘的聯絡窗口。關於刊登、贊助或其他事情，都歡迎與我們聯繫。"],
     'desc.privacy': ["ぐるり ひばりヶ丘のプライバシーポリシーです。", "Privacy policy of GURURI Hibarigaoka.", "구루리 히바리가오카의 개인정보 처리방침입니다.", "GURURI 雲雀丘的隱私權政策。"],
-    'title.index': ['ぐるり ひばりヶ丘｜ひばりヶ丘・西東京市・新座市のお店さがし（カフェ・パン屋・雑貨・教室）', 'GURURI Hibarigaoka | Cafés, bakeries & local shops in Hibarigaoka, Nishitokyo and Niiza', '구루리 히바리가오카 | 히바리가오카·니시도쿄시·니자시의 카페·빵집·가게', 'GURURI 雲雀丘｜雲雀丘・西東京市・新座市的咖啡館・麵包店・在地店家'],
+    'title.index': ['ぐるり ひばりヶ丘｜ひばりヶ丘・西東京市・新座市のお店さがし', 'GURURI Hibarigaoka | Cafés, bakeries & local shops in Hibarigaoka, Nishitokyo and Niiza', '구루리 히바리가오카 | 히바리가오카·니시도쿄시·니자시의 카페·빵집·가게', 'GURURI 雲雀丘｜雲雀丘・西東京市・新座市的咖啡館・麵包店・在地店家'],
     'title.privacy': ['プライバシーポリシー｜ぐるり ひばりヶ丘', 'Privacy Policy | GURURI Hibarigaoka', '개인정보 처리방침 | GURURI Hibarigaoka', '隱私權政策｜GURURI Hibarigaoka'],
     'nav.privacy': ['プライバシーポリシー', 'Privacy Policy', '개인정보 처리방침', '隱私權政策'],
     'pp.note': ['', '', '이 개인정보 처리방침은 일본어판과 영어판만 있습니다. 아래는 영어판입니다. 일본어판과 영어판의 의미가 다를 경우 일본어판이 우선합니다.', '本隱私權政策僅提供日文版與英文版。以下為英文版。日文版與英文版內容有出入時，以日文版為準。'],
