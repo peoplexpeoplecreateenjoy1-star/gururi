@@ -1076,14 +1076,14 @@ html.omk-open .kini-toast{z-index:230}
 @media (max-width:430px){.omk-nav2{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-padding-left:16px;flex-basis:calc(100% + 32px)}}
 
 /* 2段目の帯の色（2026-12-07・G「B案」）：クーポンはいちばん強く（テラコッタに白い文字）、
-   おみくじは淡い金、スライドパズルは淡い緑。どれも下に薄い影をつけて「押せるボタン」に */
+   おみくじは淡い蜂蜜色、スライドパズルは淡い緑（どちらも黄み・鮮やかさを抑えて、生成りと素焼きの淡色になじむ強さに。同日G確認）。どれも下に薄い影をつけて「押せるボタン」に */
 .omk-nav2 button{box-shadow:0 2px 0 rgba(58,42,36,.12);transition:transform .12s,box-shadow .12s,background .18s}
 .omk-nav2 button:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(58,42,36,.12)}
 .omk-nav2 [data-strip="coupon"]{background:#B85C38;border-color:#B85C38;color:#fff;box-shadow:0 2px 0 #9C4A2A}
 .omk-nav2 [data-strip="coupon"]:hover{background:#A9522F;border-color:#A9522F}
 .omk-nav2 [data-strip="coupon"]:active{box-shadow:0 1px 0 #9C4A2A}
-.omk-nav2 [data-strip="omikuji"]{background:#FCEBC4;border-color:#EDC36A;color:#7A4A12}
-.omk-nav2 [data-strip="omikuji"]:hover{background:#F9E1A8}
-.omk-nav2 [data-strip="puzzle"]{background:#E2F0DA;border-color:#9CC48A;color:#3E6B32}
-.omk-nav2 [data-strip="puzzle"]:hover{background:#D3E8C7}
+.omk-nav2 [data-strip="omikuji"]{background:#FAE8CC;border-color:#E3C08A;color:#7A4A12}
+.omk-nav2 [data-strip="omikuji"]:hover{background:#F6DFBC}
+.omk-nav2 [data-strip="puzzle"]{background:#E4EEDB;border-color:#A8C99A;color:#3E6B32}
+.omk-nav2 [data-strip="puzzle"]:hover{background:#D8E7CC}
 @media (prefers-reduced-motion:reduce){.omk-nav2 button{transition:none}.omk-nav2 button:active{transform:none}}
