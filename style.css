@@ -981,3 +981,82 @@ html.omk-open .kini-toast{z-index:230}
 .cp-how b{font-family:var(--maru);color:var(--terra-dk);white-space:nowrap}
 .cp-how ol>li>span{white-space:pre-line}
 .cp-ways{grid-column:2;margin:4px 0 0;padding-left:1.2em;font-size:13.5px;line-height:1.8}
+
+/* 結果のあとの3つのボタン（おみくじ・パズル共通。2026-12-07・G）：気になる／画像で保存／共有する を同じ大きさで1列に */
+.gr-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:10px auto 0}
+.gr-act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:56px;padding:8px 4px 7px;border-radius:16px;border:1.5px solid #E2D0BC;background:#fff;color:var(--terra-dk);font:700 12px var(--maru);letter-spacing:.02em;line-height:1.3;cursor:pointer;transition:background .18s,border-color .18s}
+.gr-act svg{width:20px;height:20px;flex:none;overflow:visible}
+.gr-act:hover{background:#FFF8F2}
+.gr-act:focus-visible{outline:3px solid rgba(94,154,78,.6);outline-offset:2px}
+.gr-act .bm{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:fill .18s,stroke .18s}
+.gr-act[aria-pressed="true"]{background:#FFF1E8;border-color:var(--orange);color:#B8532C}
+.gr-act[aria-pressed="true"] .bm{fill:var(--orange);stroke:var(--orange)}
+.gr-act.is-pop svg{animation:kini-pop .32s ease}
+.gr-toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,12px);max-width:calc(100% - 32px);background:rgba(58,42,36,.92);color:#fff;font:700 13px var(--maru);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s,transform .3s;z-index:300;pointer-events:none;text-align:center}
+.gr-toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== スライドパズル（puzzle.js・2026-12-07・G） ===== */
+.pz .omk-box{background:radial-gradient(120% 80% at 50% 0%,#FFF8EE 0%,var(--kinari,#F7F2EA) 60%)}
+.pz-shop{font-family:var(--maru);font-weight:900;font-size:18px;letter-spacing:.05em;margin:6px 0 0;line-height:1.4;overflow-wrap:anywhere}
+.pz-shop span{display:block;font-weight:500;font-size:12.5px;color:var(--sub);letter-spacing:.04em;margin-top:2px}
+.pz .omk-orig{margin:2px 0 0}
+.pz-lead{font-size:14px;line-height:1.8;color:var(--sub);margin:6px 0 12px}
+.pz-wrap{position:relative;width:min(300px,100%,44svh);aspect-ratio:1/1;margin:0 auto;border-radius:16px;background:#EDE3D6;padding:4px;box-shadow:inset 0 0 0 1.5px #E2D2BE;transition:box-shadow .6s,width .7s cubic-bezier(.33,1,.42,1)}
+.pz-board{position:relative;width:100%;height:100%}
+.pz-t{--g:4px;position:absolute;left:0;top:0;width:calc((100% - 2*var(--g))/3);height:calc((100% - 2*var(--g))/3);
+  transform:translate(calc(var(--c)*(100% + var(--g))),calc(var(--r)*(100% + var(--g))));transition:transform .42s cubic-bezier(.33,1,.42,1.03),border-radius .6s ease,filter .2s;
+  border:0;padding:0;border-radius:10px;background-size:300% 300%;background-color:#ddd;cursor:pointer;box-shadow:0 1px 3px rgba(58,42,36,.18);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pz-t:active{filter:brightness(1.06)}
+.pz-t:focus-visible{outline:3px solid rgba(94,154,78,.7);outline-offset:-3px}
+.pz-t::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,244,214,.85),rgba(255,244,214,0) 70%)}
+.pz-t.is-home::after{animation:pz-home 1.4s ease}
+@keyframes pz-home{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
+.pz-t.is-hint{animation:pz-hint 1.8s ease 1;z-index:2}
+@keyframes pz-hint{0%,100%{box-shadow:0 1px 3px rgba(58,42,36,.18)}20%,60%{box-shadow:0 0 0 4px #F2B84B,0 0 18px 4px rgba(242,184,75,.7)}40%,80%{box-shadow:0 0 0 2px #F2B84B}}
+.pz-peek{position:absolute;inset:4px;z-index:3;border:0;padding:0;border-radius:12px;background-size:cover;background-position:center;opacity:0;pointer-events:none;transition:opacity .2s;cursor:pointer}
+.pz-peek.is-on{opacity:1;pointer-events:auto}
+/* 押したときの、やわらかい光・ときどきの点々・正しい場所の星（操作のじゃまをしない） */
+.pz-tapfx{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
+.pz-glow{position:absolute;width:72%;aspect-ratio:1;border-radius:50%;filter:blur(2px)}
+.pz-ten{position:absolute;border-radius:50%;filter:blur(.3px);box-shadow:0 0 10px rgba(255,248,236,.9)}
+.pz-homestar{position:absolute;font-size:20px;line-height:1;color:#F2C46B;text-shadow:0 0 10px rgba(255,236,190,1),0 0 18px rgba(242,196,107,.6)}
+/* 道具：元の写真を見る・ヒント・完成させる */
+.pz-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:300px;margin:12px auto 0}
+.pz-tool{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:10px 8px;border-radius:999px;border:1.5px solid var(--terra);background:#fff;color:var(--terra-dk);font:700 14px var(--maru);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pz-tool svg{width:18px;height:18px;flex:none}
+.pz-tool:hover{background:#FFF8F2}
+.pz-tool[aria-pressed="true"]{background:#FFF1E8}
+.pz-tool:focus-visible{outline:3px solid rgba(94,154,78,.6);outline-offset:2px}
+.pz-tool-s{grid-column:1/-1;border-style:dashed;border-color:#CDBBA8;color:var(--sub);font-size:13px;padding:8px}
+/* 完成：すき間が閉じて1枚の写真に。金色の光と「完成！」 */
+.pz-wrap.is-done{padding:0;background:transparent;overflow:hidden;box-shadow:0 0 0 3px #F2D28A,0 0 30px 6px rgba(242,184,75,.45);animation:pz-glow 2.4s ease 1}
+.pz-wrap.is-done .pz-t{--g:0px;border-radius:0;box-shadow:none;cursor:default;transition:transform .5s ease,border-radius .5s ease}
+.pz-wrap.is-done .pz-t[data-piece="8"]{animation:pz-in .6s ease both}
+.pz-wrap.is-done .pz-board{animation:pz-zoom 3.2s ease .5s both}
+@keyframes pz-in{from{opacity:0}to{opacity:1}}
+@keyframes pz-zoom{from{transform:scale(1)}to{transform:scale(1.05)}}
+@keyframes pz-glow{0%{box-shadow:0 0 0 0 rgba(242,184,75,0)}40%{box-shadow:0 0 0 6px #F2D28A,0 0 46px 14px rgba(242,184,75,.6)}100%{box-shadow:0 0 0 3px #F2D28A,0 0 30px 6px rgba(242,184,75,.45)}}
+.pz-yay{margin:4px 0 10px;font-family:var(--maru);font-weight:900;font-size:30px;letter-spacing:.14em;color:var(--terra-dk)}
+.pz-yay span{display:inline-block;animation:pz-pop .9s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pz-pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+/* 紙吹雪：紙・花びら・星・リボン（左下と右下から） */
+.pz-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:5;perspective:600px}
+.pz-paper{position:absolute;width:9px;height:13px;border-radius:2px}
+.pz-ribbon{position:absolute;width:4px;height:18px;border-radius:2px}
+.pz-petal{position:absolute;width:11px;height:14px;border-radius:60% 0 60% 0}
+.pz-star{position:absolute;width:14px;height:14px}
+.pz-star::before{content:"✦";font-size:14px;line-height:1}
+/* 完成のあと：写真を少し小さくして、ボタンまでスクロールなしで見えるように */
+.pz-res{animation:omk-in .5s ease both}
+.pz-praise{font-family:var(--maru);font-weight:700;font-size:14.5px;line-height:1.7;margin:10px 0 2px;color:var(--ink);text-wrap:balance}
+.pz-count{font-size:12.5px;color:var(--sub);margin:0 0 4px}
+.pz-res .omk-btn{margin-top:6px;padding:12px 22px}
+.is-result .pz-wrap{width:min(250px,100%,calc(100svh - 520px))}
+.is-result .pz-yay{margin:0 0 8px;font-size:26px}
+.is-result .pz-shop{margin-top:2px}
+.pz-next{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:320px;margin:10px auto 0;min-height:52px;border-radius:18px;border:0;background:linear-gradient(135deg,#F7D27A,#F2A65A);color:#5A2E14;font:700 15px var(--maru);cursor:pointer;padding:7px 6px;line-height:1.3;box-shadow:0 2px 0 #D98A3E}
+.pz-next:active{transform:translateY(1px);box-shadow:0 1px 0 #D98A3E}
+.pz-next:focus-visible{outline:3px solid rgba(94,154,78,.6);outline-offset:2px}
+.pz-next-s{font-size:11px;font-weight:500;opacity:.85}
+@media (max-height:700px){.is-result .omk-ttl{margin-bottom:2px;font-size:16px}.is-result .pz-yay{font-size:22px;margin-bottom:6px}.pz .omk-box{padding-top:14px;padding-bottom:14px}}
+@media (prefers-reduced-motion:reduce){.pz-t,.pz-wrap,.pz-wrap.is-done .pz-t{transition:none}.pz-wrap.is-done,.pz-wrap.is-done .pz-board,.pz-wrap.is-done .pz-t[data-piece="8"],.pz-res,.pz-yay span,.pz-t.is-home::after,.gr-act.is-pop svg{animation:none}.pz-t.is-hint{animation:none;box-shadow:0 0 0 4px #F2B84B}}

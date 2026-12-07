@@ -13,12 +13,12 @@
 
   /* ───── 右上の三本線のメニュー（2026-11-26・G依頼） ─────
      どのページでも、言語の選択のとなりに出す。押すと右からメニューが出る（トップ・お店をさがす・クーポン・
-     寄り道おみくじ・ぐるりについて・わざのひと・掲載について・協賛について・お問い合わせ・プライバシーポリシー・Instagram（公式のロゴ））。通り道へのリンクは置かない（2026-11-26・G）。 */
+     寄り道おみくじ・スライドパズル・ぐるりについて・わざのひと・掲載について・協賛について・お問い合わせ・プライバシーポリシー・Instagram（公式のロゴ））。通り道へのリンクは置かない（2026-11-26・G）。 */
   (function () {
     var hdIn = document.querySelector('.hd-in');
     if (!hdIn) return;
     var ITEMS = [
-      ['menu.top', 'index.html'], ['menu.shops', 'index.html#shops'], ['menu.coupons', 'index.html#coupons'], ['omk.name', 'index.html#omikuji'],
+      ['menu.top', 'index.html'], ['menu.shops', 'index.html#shops'], ['menu.coupons', 'index.html#coupons'], ['omk.name', 'index.html#omikuji'], ['pz.name', 'index.html#puzzle'],
       ['nav.about', 'concept.html'], ['nav.waza', CFG.wazanohito || '#', 'waza'], ['nav.join', 'join.html'],
       ['menu.sponsor', 'join.html#jn-guide'], ['menu.contact', 'contact.html'], ['nav.privacy', 'privacy.html']
     ];
@@ -417,6 +417,9 @@
       return {
         name: col(r, '店名'), sub: col(r, 'サブ名'),
         omikuji: col(r, 'おみくじ'),   // 寄り道おみくじ：空欄＝参加。「出さない」と書いたお店は出ない（2026-12-06）
+        // スライドパズル（2026-12-07）：「パズル」の列に「参加」と書いたお店だけ出る。
+        // 「パズルの写真」の列：空欄か「カードと同じ」＝カードの写真（最大5枚）。別の写真のときは、写真の列と同じ書き方で最大5枚
+        puzzle: col(r, 'パズル'), puzzlePhotos: col(r, 'パズルの写真'),
         genre: STYLE[genre] ? genre : '暮らし',
         kind: col(r, '種類'), city: col(r, '市'), text: col(r, '紹介文'),
         info: col(r, 'くわしい情報').split(/\n/).filter(Boolean), tag: col(r, 'タグ'),
@@ -1555,6 +1558,17 @@
             var nameTr = (lg !== 'ja' && s.tr && s.tr[lg] && s.tr[lg].name) || (I18N.shopName ? I18N.shopName(s.name) : '') || (lg !== 'ja' && s.tr && s.tr.en && s.tr.en.name) || '';
             return { i: o.i, orig: s.name, name: nameTr || s.name, meta: [loc(s, 'kind') || W(s.genre), W(s.city)].filter(Boolean).join('・'), photo: s.photos[0] ? photoSrc(s.photos[0]) : '' };
           });
+        },
+        // スライドパズル（puzzle.js）：参加しているお店と、パズルに使う写真（2026-12-07）
+        puzzle: function () {
+          return shops.map(function (s, i) { return { s: s, i: i }; }).filter(function (o) {
+            return o.s.name && shownInLang(o.s) && /^(参加|参加する|する|出す|○|〇|yes|on)$/i.test(String(o.s.puzzle || '').trim());
+          }).map(function (o) {
+            var s = o.s, lg = I18N.lang, raw = String(s.puzzlePhotos || '').trim();
+            var list = (!raw || /^カードと同じ/.test(raw)) ? s.photos : raw.split(/[\n,、，]+/).map(function (p) { return p.trim(); }).filter(Boolean);
+            var nameTr = (lg !== 'ja' && s.tr && s.tr[lg] && s.tr[lg].name) || (I18N.shopName ? I18N.shopName(s.name) : '') || (lg !== 'ja' && s.tr && s.tr.en && s.tr.en.name) || '';
+            return { i: o.i, orig: s.name, name: nameTr || s.name, meta: [loc(s, 'kind') || W(s.genre), W(s.city)].filter(Boolean).join('・'), photos: list.slice(0, 5).map(photoSrc) };
+          }).filter(function (o) { return o.photos.length; });
         },
         isKini: function (name) { return kiniHas(name); },
         go: function (i) {   // 「お店がすすめるお店」と同じ動き：カードへ移動して光る

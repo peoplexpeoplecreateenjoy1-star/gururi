@@ -5,7 +5,7 @@
    - 1日1回（端末ごと・日本時間の0時で切りかえ）。localStorage「gururi_omikuji」に { d: 日付, name: 店名 } を残す。
    - 出し方：毎回まったくのランダム。おみくじに出るお店すべてが同じ確率（プランで出やすさを変えることはしない）。
    - シートの「おみくじ」列：空欄＝参加。「出さない」と書いたお店は出ない。
-   - 出たあと：お店のカードへ／気になる（カードのハートと同じ仕組み）／画像で保存。
+   - 出たあと：お店のカードへ／気になる（カードのハートと同じ仕組み）・画像で保存・共有する（3つを同じ大きさで1列に。パズルと同じ並び。2026-12-07）。
    - お店の一覧があるのはトップ（index.html）だけ。ほかのページの入り口は index.html#omikuji へ移って開く。 */
 (function () {
   var I18N = window.GURURI_I18N;
@@ -21,7 +21,9 @@
 
   var ICON = '<svg class="omk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.5v6"/><path d="M6.5 8.5 12 7l5.5 1.5V20q-5.5 2-11 0z"/><path d="M9.5 12h5"/></svg>';
   var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bm" d="M12 20.3c-.3 0-7.6-4.5-9.3-9.4C1.5 7.4 3.7 4 7.3 4c2 0 3.6 1.1 4.7 2.8C13.1 5.1 14.7 4 16.7 4c3.6 0 5.8 3.4 4.6 6.9-1.7 4.9-9 9.4-9.3 9.4z"/></svg>';
-  var DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>';
+  var DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>';
+  var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l7 7-7 7v-4.2c-5.2 0-8.4 1.6-11 5.2 1-5.4 4-10.3 11-11.3V4z"/></svg>';   // カードの共有と同じ形
+  var PZ = '<svg class="omk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><path d="M14.5 17h5" stroke-linecap="round" stroke-dasharray="1.5 2.5"/></svg>';
   function tube() {
     var tag = T('omk.tube').split('');
     return '<svg class="omk-tube" viewBox="0 0 110 150" aria-hidden="true">' +
@@ -35,7 +37,8 @@
   // ===== 入り口：上のメニューの2段目（横にスライドできる帯） =====
   // 項目が増えたら、ここに足す（例：パズル、オンラインショップ）。押したときの動きは attr で決める
   var STRIP = [
-    { key: 'omikuji', label: 'omk.name', icon: ICON, attr: 'data-omk-open' }
+    { key: 'omikuji', label: 'omk.name', icon: ICON, attr: 'data-omk-open' },
+    { key: 'puzzle', label: 'pz.name', icon: PZ, attr: 'data-pz-open' }   // スライドパズル（puzzle.js・2026-12-07）
   ];
   var nav = document.querySelector('.hd-in .nav'), row = null;
   function edge() {
@@ -92,8 +95,9 @@
       '<p class="omk-meta">' + esc(o.meta) + '</p>' +
       '<p class="omk-msg">' + esc(T('omk.msg')) + '</p>' +
       '<button type="button" class="omk-btn" data-omk-go>' + esc(T('omk.card')) + '</button>' +
-      '<div class="omk-sub"><button type="button" class="omk-kini" data-kini="' + o.i + '" data-omk-kini aria-pressed="' + (api().isKini(o.orig) ? 'true' : 'false') + '">' + HEART + '<span>' + esc(T('omk.kini')) + '</span></button>' +
-      '<button type="button" class="omk-save" data-omk-save>' + DL + '<span>' + esc(T('omk.save')) + '</span></button></div>' +
+      '<div class="gr-acts"><button type="button" class="gr-act" data-kini="' + o.i + '" data-omk-kini aria-pressed="' + (api().isKini(o.orig) ? 'true' : 'false') + '">' + HEART + '<span>' + esc(T('omk.kini')) + '</span></button>' +
+      '<button type="button" class="gr-act" data-omk-save>' + DL + '<span>' + esc(T('omk.save')) + '</span></button>' +
+      '<button type="button" class="gr-act" data-omk-share>' + SHARE + '<span>' + esc(T('omk.share')) + '</span></button></div>' +
       '<p class="omk-again">' + esc(T(again ? 'omk.nextAgain' : 'omk.next')) + '</p></div>';
   }
 
@@ -234,6 +238,29 @@
     ga('omikuji_save', { shop_name: o.orig, method: 'preview' });
   }
 
+  // ===== 共有する（おみくじの画像に、ことばとアドレスを添えて。スマホは共有の画面、パソコンはコピー）=====
+  var SITE = 'https://gururi.torimich.com/';
+  function shareImage(o) {
+    var name = 'gururi_omikuji_' + jstDay() + '.png', text = T('omk.shareText', { name: o.name });
+    makeImage(o).then(function (c) {
+      c.toBlob(function (blob) {
+        var file = null; try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], text: text + '\n' + SITE }).then(function () { ga('omikuji_share', { shop_name: o.orig, method: 'share_image' }); }).catch(function () {});
+          return;
+        }
+        if (navigator.share) { navigator.share({ title: T('omk.name'), text: text, url: SITE }).then(function () { ga('omikuji_share', { shop_name: o.orig, method: 'share_link' }); }).catch(function () {}); return; }
+        var all = text + '\n' + SITE, ng = function () { preview(c, name, o); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(all).then(function () { toast(T('omk.copied')); ga('omikuji_share', { shop_name: o.orig, method: 'copy' }); }, ng); else ng();
+      }, 'image/png');
+    });
+  }
+  function toast(msg) {
+    var t = document.createElement('div'); t.className = 'gr-toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t);
+    requestAnimationFrame(function () { t.classList.add('is-on'); });
+    setTimeout(function () { t.classList.remove('is-on'); setTimeout(function () { t.remove(); }, 400); }, 2400);
+  }
+
   // ===== 操作 =====
   document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target : null; if (!t) return;
@@ -243,6 +270,7 @@
     if (t.closest('[data-omk-close]')) { close(); return; }
     if (t.closest('[data-omk-draw]')) { draw(); return; }
     if (t.closest('[data-omk-save]') && cur) { saveImage(cur); return; }
+    if (t.closest('[data-omk-share]') && cur) { shareImage(cur); return; }
     if (t.closest('[data-omk-kini]') && cur) { ga('omikuji_kininaru', { shop_name: cur.orig }); return; }   // 気になるの切りかえは app.js の仕組みで
     if (t.closest('[data-omk-go]') && cur) {
       var i = cur.i; ga('omikuji_card', { shop_name: cur.orig }); close();
