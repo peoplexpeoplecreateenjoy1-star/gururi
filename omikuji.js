@@ -36,7 +36,10 @@
 
   // ===== 入り口：上のメニューの2段目（横にスライドできる帯） =====
   // 項目が増えたら、ここに足す（例：パズル、オンラインショップ）。押したときの動きは attr で決める
+  var CPN = '<svg class="omk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h14a1.5 1.5 0 0 1 1.5 1.5V10a2 2 0 0 0 0 4v2.5A1.5 1.5 0 0 1 19 18H5a1.5 1.5 0 0 1-1.5-1.5V14a2 2 0 0 0 0-4z"/><path d="M14.5 6.5v11" stroke-dasharray="1.6 2.2" stroke-linecap="round"/></svg>';
+  // 並び：クーポン・寄り道おみくじ・スライドパズル（2026-12-07・G。いちばん良い場所に、まず役に立つクーポンを）
   var STRIP = [
+    { key: 'coupon', label: 'strip.coupon', icon: CPN, attr: 'data-strip-coupon' },
     { key: 'omikuji', label: 'omk.name', icon: ICON, attr: 'data-omk-open' },
     { key: 'puzzle', label: 'pz.name', icon: PZ, attr: 'data-pz-open' }   // スライドパズル（puzzle.js・2026-12-07）
   ];
@@ -266,6 +269,13 @@
     var t = e.target && e.target.closest ? e.target : null; if (!t) return;
     var op = t.closest('[data-omk-open], a[href$="#omikuji"]');
     if (op) { if (onIndex || op.hasAttribute('data-omk-open')) { e.preventDefault(); open(); } return; }
+    if (t.closest('[data-strip-coupon]')) {   // クーポンのあるお店へ（メニューの「クーポンのあるお店」と同じ動き）
+      ga('strip_click', { item: 'coupon' });
+      if (!onIndex) { location.href = 'index.html#coupons'; return; }
+      if (location.hash === '#coupons') try { history.replaceState(history.state, '', location.pathname + location.search); } catch (x) {}
+      location.hash = 'coupons';
+      return;
+    }
     if (box.hidden) return;
     if (t.closest('[data-omk-close]')) { close(); return; }
     if (t.closest('[data-omk-draw]')) { draw(); return; }

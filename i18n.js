@@ -14,12 +14,13 @@
   var D = {
     // 寄り道おみくじ（omikuji.js・2026-12-06）
     'omk.name': ["寄り道おみくじ", "Detour Omikuji", "들르기 오미쿠지", "順路御神籤"],
+    'strip.coupon': ["クーポン", "Coupons", "쿠폰", "優惠券"],   // 2段目の帯のいちばん左（2026-12-07・G）
     'omk.strip': ["たのしむ", "Fun", "즐기기", "玩一玩"],
     'omk.tube': ["寄り道", "寄り道", "寄り道", "寄り道"],
     'omk.lead': ["ぐるりに載っているお店から、<br>1軒が出ます。", "One shop listed on GURURI<br>will be drawn for you.", "구루리에 실린 가게 중에서<br>한 곳이 나옵니다.", "從 GURURI 刊登的店家中，<br>抽出一家。"],
     'omk.shaking': ["筒を振っています…", "Shaking the box…", "통을 흔드는 중…", "正在搖籤筒…"],
     'omk.draw': ["おみくじをひく", "Draw", "뽑기", "抽籤"],
-    'omk.note': ["1日1回ひけます。どのお店も、同じように出ます。", "You can draw once a day. Every shop has the same chance.", "하루에 한 번 뽑을 수 있습니다. 어느 가게나 똑같이 나옵니다.", "每天可以抽一次。每家店被抽到的機會都一樣。"],
+    'omk.note': ["1日1回ひけます。今日の寄り道の参考に。", "You can draw once a day. A little idea for today's detour.", "하루에 한 번 뽑을 수 있습니다. 오늘 들를 곳을 고를 때 참고해 보세요.", "每天可以抽一次。當作今天順路逛逛的參考。"],   // 2026-12-07・G：「同じように出ます」は、ぐるりを知らない方には分かりにくいため
     'omk.none': ["いまは、おみくじに出るお店がありません。", "No shops are available right now.", "지금은 나올 수 있는 가게가 없습니다.", "目前沒有可抽的店家。"],
     'omk.tag': ["寄り道", "Detour", "들르기", "順路"],
     'omk.lbl': ["出たのは", "You drew", "나온 가게는", "抽到的是"],

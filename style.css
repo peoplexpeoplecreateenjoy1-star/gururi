@@ -1060,3 +1060,10 @@ html.omk-open .kini-toast{z-index:230}
 .pz-next-s{font-size:11px;font-weight:500;opacity:.85}
 @media (max-height:700px){.is-result .omk-ttl{margin-bottom:2px;font-size:16px}.is-result .pz-yay{font-size:22px;margin-bottom:6px}.pz .omk-box{padding-top:14px;padding-bottom:14px}}
 @media (prefers-reduced-motion:reduce){.pz-t,.pz-wrap,.pz-wrap.is-done .pz-t{transition:none}.pz-wrap.is-done,.pz-wrap.is-done .pz-board,.pz-wrap.is-done .pz-t[data-piece="8"],.pz-res,.pz-yay span,.pz-t.is-home::after,.gr-act.is-pop svg{animation:none}.pz-t.is-hint{animation:none;box-shadow:0 0 0 4px #F2B84B}}
+
+/* 2段目の帯：クーポン・寄り道おみくじ・スライドパズル（2026-12-07・G）。いちばん左の項目が、端で欠けずに見えるように */
+.omk-nav2{scroll-padding-left:20px}
+@media (max-width:374px){.omk-nav2{scroll-padding-left:16px}}
+@media (min-width:721px){.omk-nav2{scroll-padding-left:0}}
+/* パソコン：右上のメニュー（≡）が、言語の選択と同じ行に並ぶように（2段目の帯が3つになって、下の行に落ちていたため） */
+@media (min-width:960px){.hd-in{flex-wrap:nowrap}.hd-in .nav{flex:0 1 auto;min-width:0}}
