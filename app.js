@@ -1548,6 +1548,34 @@
       startHero();
       openCouponFromHash();
       openShopFromQuery();
+      // お店の一覧の背景（2026-12-07・G）：カードの色は変えず、背景だけが、そのあたりのお店のジャンルの色へ、ゆっくり移ろう。
+      // 動きはなし（スクロールした位置で色が変わるだけ）。カードの真ん中の高さに、そのお店のジャンルの淡い色を置き、間はなめらかにつなぐ。
+      // パソコンなど横に並ぶときは、その行のいちばん左のお店の色。絞り込み・並びかえ・画面の幅が変わったら描き直す。
+      (function () {
+        var sec = document.getElementById('shops'); if (!sec || !grid) return;
+        // 色の濃さは、ブランドの淡色（素焼きの淡色 #F2DDD0）と同じくらいまで（2026-12-07・ぐるりのトーンに合わせて、生成りへ寄せた）
+        var BG = { 'パン・お菓子': '#F8EEDA', '食事・カフェ': '#F8E4DA', '雑貨・ギフト': '#E8EEDE', '教室・体験': '#E1EAF2', '暮らし': '#F2EADF' };
+        var busy = false;
+        function paint() {
+          busy = false;
+          var cards = grid.querySelectorAll('[data-shop-i]');
+          if (!cards.length) { sec.style.background = ''; return; }
+          var r0 = sec.getBoundingClientRect(), H = sec.offsetHeight || 1, stops = [], lastY = -999;
+          for (var k = 0; k < cards.length; k++) {
+            var r = cards[k].getBoundingClientRect(), y = r.top - r0.top + r.height / 2;
+            if (Math.abs(y - lastY) < 8) continue;   // 同じ行は、いちばん左のお店だけ
+            lastY = y;
+            var s = shops[Number(cards[k].getAttribute('data-shop-i'))];
+            stops.push((BG[s && s.genre] || BG['暮らし']) + ' ' + Math.max(0, Math.min(100, y / H * 100)).toFixed(2) + '%');
+          }
+          sec.style.background = 'linear-gradient(180deg,#F7F2EA 0%,' + stops.join(',') + ',#F7F2EA 100%)';
+        }
+        function later() { if (!busy) { busy = true; requestAnimationFrame(paint); } }
+        if (window.ResizeObserver) new ResizeObserver(later).observe(grid);
+        if (window.MutationObserver) new MutationObserver(later).observe(grid, { childList: true });
+        window.addEventListener('resize', later);
+        later();
+      })();
       // 寄り道おみくじ（omikuji.js）が、お店の一覧を使えるように（2026-12-06）
       window.GURURI_SHOPS = {
         omikuji: function () {
