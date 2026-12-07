@@ -40,7 +40,7 @@
   // 並び：クーポン・寄り道おみくじ・スライドパズル（2026-12-07・G。いちばん良い場所に、まず役に立つクーポンを）
   var STRIP = [
     { key: 'coupon', label: 'strip.coupon', icon: CPN, attr: 'data-strip-coupon' },
-    { key: 'omikuji', label: 'omk.name', icon: ICON, attr: 'data-omk-open' },
+    { key: 'omikuji', label: 'strip.omikuji', icon: ICON, attr: 'data-omk-open' },
     { key: 'puzzle', label: 'pz.name', icon: PZ, attr: 'data-pz-open' }   // スライドパズル（puzzle.js・2026-12-07）
   ];
   var nav = document.querySelector('.hd-in .nav'), row = null;

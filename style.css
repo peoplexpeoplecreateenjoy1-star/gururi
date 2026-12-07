@@ -1067,3 +1067,10 @@ html.omk-open .kini-toast{z-index:230}
 @media (min-width:721px){.omk-nav2{scroll-padding-left:0}}
 /* パソコン：右上のメニュー（≡）が、言語の選択と同じ行に並ぶように（2段目の帯が3つになって、下の行に落ちていたため） */
 @media (min-width:960px){.hd-in{flex-wrap:nowrap}.hd-in .nav{flex:0 1 auto;min-width:0}}
+/* 帯の端のぼかしを、ぎりぎりの幅に（右20px・左16px。続きがあることは分かり、文字は読めるように。2026-12-07・G） */
+.omk-nav2.has-more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
+.omk-nav2.has-less.has-more{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 20px),transparent)}
+.omk-nav2.has-less:not(.has-more){-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px);mask-image:linear-gradient(90deg,transparent,#000 16px)}
+/* スマホ：帯を画面の両端まで広げる（ヘッダーの余白と同じだけはみ出させる。前は右側が少し手前で切れていた）・項目の間を少し詰める */
+@media (max-width:720px){.omk-nav2{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px;scroll-padding-left:24px;flex-basis:calc(100% + 48px);gap:6px}.omk-nav2 button{padding:6px 12px 6px 9px;gap:5px}}
+@media (max-width:430px){.omk-nav2{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-padding-left:16px;flex-basis:calc(100% + 32px)}}
