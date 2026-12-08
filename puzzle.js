@@ -5,7 +5,7 @@
    - 1回ごとに、参加しているお店の写真の中からランダムに1枚（前と同じ写真は続けて出さない）。何回でも遊べる。
    - 3×3（8枚と空きが1つ）。むずかしさは「やさしい」（完成まで6手）が基本、「ふつう」（14手）も選べる（選んだほうを覚える。2026-12-08・G）。
      すべての形を一度数えておき、その手数の形から選ぶ（必ず解ける）。
-   - 動かし方：タップでも、空きの方へのスワイプでも動く。はじめて開いたときだけ、動かし方を1回見せる（ピースが少しすべり、淡い金色の光が空きの方へ流れる。指のしるしは使わない）。
+   - 動かし方：タップでも、空きの方へのスワイプでも動く。はじめて開いたときだけ、動かし方を1回見せる（ピースが空きの方へ少しすべって戻るだけ。指のしるしや光は付けない）。
      10秒ほど手が止まったら、次に動かすとよいピースがそっと光る（ヒントのボタンを押さなくても）。2026-12-08・G
    - タイマー・手数・点数・ランキングはなし。お店をくらべない。
    - 元の写真を見る（もう一度押すか、写真を押すとパズルに戻る）／ヒント（次に動かすとよいピースが光る）／完成させる。
@@ -128,7 +128,7 @@
     while (k !== at) { var from = k - step; order[k] = order[from]; k = from; }
     var moved = []; for (var m = at + step; m !== empty + step; m += step) moved.push(order[m]);
     order[at] = B; empty = at; place();
-    tapFx(at, moved);
+    tapFx(at + step, moved);
     order.forEach(function (piece, i) {   // 正しい場所に入ったピースは、ふわっと光る
       if (piece === B) return;
       var t = inner.querySelector('.pz-t[data-piece="' + piece + '"]'); if (!t) return;
@@ -142,29 +142,16 @@
   // 手が止まったら、そっとヒント（10秒）。動かすたびに数え直す
   var idleT = 0;
   function idle() { clearTimeout(idleT); idleT = setTimeout(function () { if (!box.hidden && !done && !peeking && inner && inner.querySelector('.pz-tools')) { hint('auto'); idle(); } }, IDLE_MS); }
-  // はじめて開いたときだけ：空きのとなりのピースを少しすべらせ、やわらかい光を空きの方へ流して見せる
+  // はじめて開いたときだけ：空きのとなりのピースを少しすべらせて戻す（それだけ）
   function howto() {
     try { if (localStorage.getItem('gururi_puzzle_howto')) return; localStorage.setItem('gururi_puzzle_howto', '1'); } catch (e) { return; }
     if (CALM) return;
     later(function () {
       if (done || !inner) return;
-      var k = nbrs(empty)[0], t = inner.querySelector('.pz-t[data-at="' + k + '"]'), w = inner.querySelector('.pz-wrap'); if (!t || !w || !t.animate) return;
+      var k = nbrs(empty)[0], t = inner.querySelector('.pz-t[data-at="' + k + '"]'); if (!t || !t.animate) return;
       var a = pos(k), e = pos(empty), dx = (e.c - a.c) * 34, dy = (e.r - a.r) * 34;
       t.animate([{ translate: '0 0' }, { translate: dx + '% ' + dy + '%', offset: .35 }, { translate: dx + '% ' + dy + '%', offset: .55 }, { translate: '0 0' }], { duration: 1500, iterations: 2, easing: 'ease-in-out' });
-      // 2026-12-08・G「C」：指のしるしではなく、タップしたときと同じ淡い金色の光が、ピースから空きの方へ流れる
-      var cx = function (v) { return (v + .5) / N * 100; };
-      var g = document.createElement('span'); g.className = 'pz-howglow'; g.setAttribute('aria-hidden', 'true');
-      g.style.left = cx(a.c) + '%'; g.style.top = cx(a.r) + '%'; w.appendChild(g);
-      var x1 = cx(a.c), y1 = cx(a.r), x2 = cx(e.c), y2 = cx(e.r);
-      g.animate([{ left: x1 + '%', top: y1 + '%', opacity: 0, transform: 'translate(-50%,-50%) scale(.6)' },
-        { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .2 },
-        { left: x2 + '%', top: y2 + '%', opacity: .9, offset: .4 },
-        { left: x2 + '%', top: y2 + '%', opacity: 0, transform: 'translate(-50%,-50%) scale(1.2)', offset: .6 },
-        { left: x1 + '%', top: y1 + '%', opacity: 0, transform: 'translate(-50%,-50%) scale(.6)', offset: .62 },
-        { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .72 },
-        { left: x2 + '%', top: y2 + '%', opacity: .9, offset: .88 },
-        { left: x2 + '%', top: y2 + '%', opacity: 0, transform: 'translate(-50%,-50%) scale(1.2)' }],
-        { duration: 3000, easing: 'ease-in-out' }).onfinish = function () { g.remove(); };
+      // 2026-12-08・G：光や指のしるしは付けず、ピースがすべって戻る動きだけで伝える
     }, 700);
   }
   // スワイプ：ピースを、空きの方へすべらせると動く（タップもそのまま）
@@ -181,24 +168,20 @@
   box.addEventListener('pointercancel', function () { sw = null; });
 
   // やわらかい手ごたえ：ふんわり沈んで戻る、淡いぐるり色の光がにじむ。ときどき「ぐ」の点々がポポン
-  var SOFT = ['rgba(242,184,75,', 'rgba(235,163,160,', 'rgba(156,195,224,', 'rgba(150,196,140,', 'rgba(232,150,110,'];
   function fxLayer() {
     var w = inner.querySelector('.pz-wrap'), l = w && w.querySelector('.pz-tapfx');
     if (w && !l) { l = document.createElement('div'); l.className = 'pz-tapfx'; w.appendChild(l); }
     return l;
   }
-  function tapFx(at, moved) {
+  function tapFx(dest, moved) {
     if (CALM) return;
     moved.forEach(function (piece, n) {
       var t = inner.querySelector('.pz-t[data-piece="' + piece + '"]');
       if (t && t.animate) try { t.animate([{ scale: 1 }, { scale: .955, offset: .3 }, { scale: 1.015, offset: .7 }, { scale: 1 }], { duration: 620, delay: n * 60, easing: 'cubic-bezier(.4,0,.2,1)' }); } catch (e) {}
     });
     var l = fxLayer(); if (!l || !l.animate) return;
-    var p = pos(at), x = (p.c + .5) / N * 100, y = (p.r + .5) / N * 100, tone = SOFT[Math.floor(Math.random() * SOFT.length)];
-    var glow = document.createElement('span'); glow.className = 'pz-glow';
-    glow.style.left = x + '%'; glow.style.top = y + '%';
-    glow.style.background = 'radial-gradient(circle,' + tone + '.75) 0%,' + tone + '.38) 45%,' + tone + '0) 70%)'; l.appendChild(glow);
-    glow.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { opacity: 1, offset: .25 }, { transform: 'translate(-50%,-50%) scale(1.25)', opacity: 0 }], { duration: 1100, easing: 'cubic-bezier(.25,.8,.35,1)' }).onfinish = function () { glow.remove(); };
+    // 2026-12-08・G：タップの淡い光はなし（光が空いたところに出て、動きより遅れて見えたため）。点々は、動いたピースの新しい場所に
+    var p = pos(dest), x = (p.c + .5) / N * 100, y = (p.r + .5) / N * 100;
     if (--luck <= 0) {   // ときどきのごほうび（3〜5回に1回）
       luck = 3 + Math.floor(Math.random() * 3);
       dots(l, x, y, 1.25, 0); dots(l, x - 22, y - 16, .7, 140); dots(l, x + 22, y - 10, .7, 240);
