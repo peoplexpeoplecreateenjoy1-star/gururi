@@ -1018,7 +1018,6 @@ html.omk-open .kini-toast{z-index:230}
 /* 押したときの、やわらかい光・ときどきの点々・正しい場所の星（操作のじゃまをしない） */
 .pz-tapfx{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
 .pz-tglow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(circle at 50% 50%,rgba(255,230,170,.9),rgba(242,184,75,.38) 50%,rgba(242,184,75,0) 78%)}
-.pz-howglow{position:absolute;z-index:6;width:40%;aspect-ratio:1;border-radius:50%;pointer-events:none;filter:blur(3px);opacity:0;background:radial-gradient(circle,rgba(242,184,75,.65),rgba(242,184,75,.25) 45%,rgba(242,184,75,0) 70%)}
 .pz-ten{position:absolute;border-radius:50%;filter:blur(.3px);box-shadow:0 0 10px rgba(255,248,236,.9)}
 .pz-homestar{position:absolute;font-size:20px;line-height:1;color:#F2C46B;text-shadow:0 0 10px rgba(255,236,190,1),0 0 18px rgba(242,196,107,.6)}
 /* 道具：元の写真を見る・ヒント・完成させる */

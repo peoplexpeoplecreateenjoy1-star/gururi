@@ -142,30 +142,21 @@
   // 手が止まったら、そっとヒント（10秒）。動かすたびに数え直す
   var idleT = 0;
   function idle() { clearTimeout(idleT); idleT = setTimeout(function () { if (!box.hidden && !done && !peeking && inner && inner.querySelector('.pz-tools')) { hint('auto'); idle(); } }, IDLE_MS); }
-  // はじめて開いたときだけ：空きのとなりのピースが光り、その光が空きの方へ流れる（ピースは動かさない）
+  // はじめて開いたときだけ：空きのとなりのピースが、金色に光りながら空きの方へ少しすべって戻る
   function howto() {
     try { if (localStorage.getItem('gururi_puzzle_howto')) return; localStorage.setItem('gururi_puzzle_howto', '1'); } catch (e) { return; }
     if (CALM) return;
     later(function () {
       if (done || !inner) return;
       var k = nbrs(empty)[0], t = inner.querySelector('.pz-t[data-at="' + k + '"]'); if (!t || !t.animate) return;
-      // 2026-12-08・G：ピースは勝手に動かさない。ピースがふわっと光り、その光が空きの方へそっと流れる（2回）
-      var w = inner.querySelector('.pz-wrap'); if (!w) return;
-      var a = pos(k), e = pos(empty), cx = function (v) { return (v + .5) / N * 100; };
-      var x1 = cx(a.c), y1 = cx(a.r), x2 = cx(e.c), y2 = cx(e.r);
-      halo(t, 1300, 2);
-      var g = document.createElement('span'); g.className = 'pz-howglow'; g.setAttribute('aria-hidden', 'true'); w.appendChild(g);
-      var at1 = { left: x1 + '%', top: y1 + '%' }, at2 = { left: x2 + '%', top: y2 + '%' };
-      g.animate([
-        Object.assign({ opacity: 0, transform: 'translate(-50%,-50%) scale(.7)' }, at1),
-        Object.assign({ opacity: .95, transform: 'translate(-50%,-50%) scale(1)', offset: .14 }, at1),
-        Object.assign({ opacity: .85, transform: 'translate(-50%,-50%) scale(1)', offset: .36 }, at2),
-        Object.assign({ opacity: 0, transform: 'translate(-50%,-50%) scale(1.15)', offset: .5 }, at2),
-        Object.assign({ opacity: 0, transform: 'translate(-50%,-50%) scale(.7)', offset: .5001 }, at1),
-        Object.assign({ opacity: .95, transform: 'translate(-50%,-50%) scale(1)', offset: .64 }, at1),
-        Object.assign({ opacity: .85, transform: 'translate(-50%,-50%) scale(1)', offset: .86 }, at2),
-        Object.assign({ opacity: 0, transform: 'translate(-50%,-50%) scale(1.15)' }, at2)
-      ], { duration: 2600, easing: 'ease-in-out' }).onfinish = function () { g.remove(); };
+      // 2026-12-08・G：ピースが空きの方へ少しすべって戻る（2回）。金色の光はピースそのものに付けるので、動きと一緒に動き、遅れない
+      var a = pos(k), e = pos(empty), dx = (e.c - a.c) * 34, dy = (e.r - a.r) * 34;
+      var o = { duration: 1500, iterations: 2, easing: 'ease-in-out' };
+      t.animate([{ translate: '0 0' }, { translate: dx + '% ' + dy + '%', offset: .35 }, { translate: dx + '% ' + dy + '%', offset: .55 }, { translate: '0 0' }], o);
+      var sh = '0 1px 3px rgba(58,42,36,.18), ';
+      try { t.animate([{ boxShadow: sh + '0 0 0 0 rgba(242,184,75,0)' }, { boxShadow: sh + '0 0 24px 8px rgba(242,184,75,.7)', offset: .3 }, { boxShadow: sh + '0 0 24px 8px rgba(242,184,75,.7)', offset: .55 }, { boxShadow: sh + '0 0 0 0 rgba(242,184,75,0)', offset: .9 }, { boxShadow: sh + '0 0 0 0 rgba(242,184,75,0)' }], o); } catch (err) {}
+      var s = document.createElement('span'); s.className = 'pz-tglow'; s.setAttribute('aria-hidden', 'true'); t.appendChild(s);
+      s.animate([{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1, offset: .55 }, { opacity: 0, offset: .9 }, { opacity: 0 }], o).onfinish = function () { s.remove(); };
     }, 700);
   }
   // スワイプ：ピースを、空きの方へすべらせると動く（タップもそのまま）
