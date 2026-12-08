@@ -3,7 +3,10 @@
    - 入り口：上のメニューの2段目（omikuji.js の STRIP）と、右上のメニュー（≡）の中。ほかのページからは index.html#puzzle へ移って開く。
    - 参加：シートの「パズル」の列に「参加」と書いたお店だけ。写真は「パズルの写真」の列（空欄か「カードと同じ」＝カードの写真、最大5枚）。
    - 1回ごとに、参加しているお店の写真の中からランダムに1枚（前と同じ写真は続けて出さない）。何回でも遊べる。
-   - 3×3（8枚と空きが1つ）。完成まで14手の形から始める（すべての形を一度数えておき、その中から選ぶ。必ず解ける）。
+   - 3×3（8枚と空きが1つ）。むずかしさは「やさしい」（完成まで6手）が基本、「ふつう」（14手）も選べる（選んだほうを覚える。2026-12-08・G）。
+     すべての形を一度数えておき、その手数の形から選ぶ（必ず解ける）。
+   - 動かし方：タップでも、空きの方へのスワイプでも動く。はじめて開いたときだけ、動かし方を1回見せる（ピースが少しすべり、淡い金色の光が空きの方へ流れる。指のしるしは使わない）。
+     10秒ほど手が止まったら、次に動かすとよいピースがそっと光る（ヒントのボタンを押さなくても）。2026-12-08・G
    - タイマー・手数・点数・ランキングはなし。お店をくらべない。
    - 元の写真を見る（もう一度押すか、写真を押すとパズルに戻る）／ヒント（次に動かすとよいピースが光る）／完成させる。
    - 動き：ピースがふんわり沈んで戻る、淡い光がにじむ、ときどき（3〜5回に1回）「ぐ」の点々がポポン、
@@ -35,7 +38,8 @@
   var BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>';
 
   // ===== すべての形と、完成までの手数（はじめて開いたときに一度だけ数える。約18万通り）=====
-  var N = 3, B = 8, START_STEPS = 14, DIST = null, BY = null;
+  var N = 3, B = 8, LEVELS = { easy: 6, normal: 14 }, DIST = null, BY = null, IDLE_MS = 10000;
+  function level() { try { return localStorage.getItem('gururi_puzzle_level') === 'normal' ? 'normal' : 'easy'; } catch (e) { return 'easy'; } }
   function nbrs(e) { var r = Math.floor(e / N), c = e % N, a = []; if (r > 0) a.push(e - N); if (r < N - 1) a.push(e + N); if (c > 0) a.push(e - 1); if (c < N - 1) a.push(e + 1); return a; }
   function key(o) { return o.join(''); }
   function prepare() {
@@ -90,11 +94,13 @@
   }
   function showPlay() {   // 遊んでいる画面（言語を切りかえたときも、盤はそのまま描き直す）
     inner.classList.remove('is-result');
-    inner.innerHTML = head() + '<p class="pz-lead">' + T('pz.lead') + '</p>' + board() +
+    var lv = level();
+    inner.innerHTML = head() + '<p class="pz-lead">' + T('pz.lead') + '</p>' +
+      '<div class="pz-level" role="group" aria-label="' + esc(T('pz.level')) + '">' + ['easy', 'normal'].map(function (k) { return '<button type="button" data-pz-level="' + k + '" aria-pressed="' + (lv === k) + '">' + esc(T('pz.' + k)) + '</button>'; }).join('') + '</div>' + board() +
       '<div class="pz-tools"><button type="button" class="pz-tool" data-pz-peek aria-pressed="false">' + EYE + '<span>' + esc(T('pz.peek')) + '</span></button>' +
       '<button type="button" class="pz-tool" data-pz-hint>' + BULB + '<span>' + esc(T('pz.hint')) + '</span></button>' +
       '<button type="button" class="pz-tool pz-tool-s" data-pz-solve><span>' + esc(T('pz.solve')) + '</span></button></div>';
-    draw(); peeking = false;
+    draw(); peeking = false; idle();
   }
   var praiseNo = 1, countN = 1;
   function resultHtml() {
@@ -130,8 +136,49 @@
       else delete t.dataset.home;
     });
     inner.querySelectorAll('.pz-t.is-hint').forEach(function (t) { t.classList.remove('is-hint'); });
+    idle();
     if (key(order) === '012345678') later(function () { finish(false); }, 220);
   }
+  // 手が止まったら、そっとヒント（10秒）。動かすたびに数え直す
+  var idleT = 0;
+  function idle() { clearTimeout(idleT); idleT = setTimeout(function () { if (!box.hidden && !done && !peeking && inner && inner.querySelector('.pz-tools')) { hint('auto'); idle(); } }, IDLE_MS); }
+  // はじめて開いたときだけ：空きのとなりのピースを少しすべらせ、やわらかい光を空きの方へ流して見せる
+  function howto() {
+    try { if (localStorage.getItem('gururi_puzzle_howto')) return; localStorage.setItem('gururi_puzzle_howto', '1'); } catch (e) { return; }
+    if (CALM) return;
+    later(function () {
+      if (done || !inner) return;
+      var k = nbrs(empty)[0], t = inner.querySelector('.pz-t[data-at="' + k + '"]'), w = inner.querySelector('.pz-wrap'); if (!t || !w || !t.animate) return;
+      var a = pos(k), e = pos(empty), dx = (e.c - a.c) * 34, dy = (e.r - a.r) * 34;
+      t.animate([{ translate: '0 0' }, { translate: dx + '% ' + dy + '%', offset: .35 }, { translate: dx + '% ' + dy + '%', offset: .55 }, { translate: '0 0' }], { duration: 1500, iterations: 2, easing: 'ease-in-out' });
+      // 2026-12-08・G「C」：指のしるしではなく、タップしたときと同じ淡い金色の光が、ピースから空きの方へ流れる
+      var cx = function (v) { return (v + .5) / N * 100; };
+      var g = document.createElement('span'); g.className = 'pz-howglow'; g.setAttribute('aria-hidden', 'true');
+      g.style.left = cx(a.c) + '%'; g.style.top = cx(a.r) + '%'; w.appendChild(g);
+      var x1 = cx(a.c), y1 = cx(a.r), x2 = cx(e.c), y2 = cx(e.r);
+      g.animate([{ left: x1 + '%', top: y1 + '%', opacity: 0, transform: 'translate(-50%,-50%) scale(.6)' },
+        { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .2 },
+        { left: x2 + '%', top: y2 + '%', opacity: .9, offset: .4 },
+        { left: x2 + '%', top: y2 + '%', opacity: 0, transform: 'translate(-50%,-50%) scale(1.2)', offset: .6 },
+        { left: x1 + '%', top: y1 + '%', opacity: 0, transform: 'translate(-50%,-50%) scale(.6)', offset: .62 },
+        { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .72 },
+        { left: x2 + '%', top: y2 + '%', opacity: .9, offset: .88 },
+        { left: x2 + '%', top: y2 + '%', opacity: 0, transform: 'translate(-50%,-50%) scale(1.2)' }],
+        { duration: 3000, easing: 'ease-in-out' }).onfinish = function () { g.remove(); };
+    }, 700);
+  }
+  // スワイプ：ピースを、空きの方へすべらせると動く（タップもそのまま）
+  var sw = null, swUsed = 0;
+  box.addEventListener('pointerdown', function (e) { var t = e.target.closest && e.target.closest('.pz-t'); sw = t ? { x: e.clientX, y: e.clientY, at: Number(t.getAttribute('data-at')) } : null; });
+  box.addEventListener('pointerup', function (e) {
+    if (!sw) return; var s = sw; sw = null;
+    var dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+    var a = pos(s.at), ep = pos(empty), ok = Math.abs(dx) > Math.abs(dy) ? (a.r === ep.r && (dx > 0) === (ep.c > a.c)) : (a.c === ep.c && (dy > 0) === (ep.r > a.r));
+    swUsed = Date.now();
+    if (ok) moveAt(s.at);
+  });
+  box.addEventListener('pointercancel', function () { sw = null; });
 
   // やわらかい手ごたえ：ふんわり沈んで戻る、淡いぐるり色の光がにじむ。ときどき「ぐ」の点々がポポン
   var SOFT = ['rgba(242,184,75,', 'rgba(235,163,160,', 'rgba(156,195,224,', 'rgba(150,196,140,', 'rgba(232,150,110,'];
@@ -174,14 +221,14 @@
     s.style.left = (p.c + .5) / N * 100 + '%'; s.style.top = (p.r + .5) / N * 100 + '%'; l.appendChild(s);
     s.animate([{ transform: 'translate(-50%,-50%) scale(.3) rotate(0)', opacity: 0 }, { transform: 'translate(-50%,-75%) scale(1.1) rotate(45deg)', opacity: 1, offset: .35 }, { transform: 'translate(-50%,-140%) scale(.9) rotate(90deg)', opacity: 0 }], { duration: 1400, easing: 'cubic-bezier(.3,.7,.4,1)' }).onfinish = function () { s.remove(); };
   }
-  function hint() {
+  function hint(how) {
     if (done || peeking) return;
     var d = DIST.get(key(order)), best = -1;
     nbrs(empty).forEach(function (k) { var a = order.slice(); a[empty] = a[k]; a[k] = B; if (DIST.get(key(a)) < d) best = k; });
     if (best < 0) return;
     var t = inner.querySelector('.pz-t[data-at="' + best + '"]'); if (!t) return;
     t.classList.remove('is-hint'); void t.offsetWidth; t.classList.add('is-hint');
-    ga('puzzle_hint', { shop_name: cur.orig });
+    ga('puzzle_hint', { shop_name: cur.orig, method: how === 'auto' ? 'auto' : 'button' });
   }
   function setPeek(on) {
     peeking = on;
@@ -253,8 +300,12 @@
   function nfd(src) {   // Macから入れたフォルダ名（濁点が分かれた形）でも読めるように
     try { var d = decodeURIComponent(src), n = d.normalize('NFD'); return n === d ? null : n.split('/').map(encodeURIComponent).join('/'); } catch (e) { return null; }
   }
+  function shuffle() {   // いまのむずかしさの手数の形から、1つ選ぶ
+    var list = BY[LEVELS[level()]], s = list[Math.floor(Math.random() * list.length)];
+    order = s.split('').map(Number); empty = order.indexOf(B); luck = 3 + Math.floor(Math.random() * 3); done = false;
+  }
   function start() {
-    clearLater();
+    clearLater(); clearTimeout(idleT);
     cur = pick();
     if (!cur) { inner.classList.remove('is-result'); inner.innerHTML = '<p class="omk-ttl">' + esc(T('pz.name')) + '</p><p class="pz-lead">' + esc(T('pz.none')) + '</p>'; return; }
     done = false; peeking = false;
@@ -268,9 +319,8 @@
         var m = Math.min(im.width, im.height), c = document.createElement('canvas'); c.width = c.height = Math.min(900, m);   // 真ん中を正方形に
         c.getContext('2d').drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, c.width, c.height);
         try { sq = c.toDataURL('image/jpeg', .9); } catch (e) { sq = im.src; }
-        var list = BY[START_STEPS], s = list[Math.floor(Math.random() * list.length)];
-        order = s.split('').map(Number); empty = order.indexOf(B); luck = 3 + Math.floor(Math.random() * 3);
-        showPlay();
+        shuffle();
+        showPlay(); howto();
         ga('puzzle_start', { shop_name: cur.orig });
       };
       im.onerror = function () {
@@ -294,6 +344,7 @@
   function close() {
     if (box.hidden) return;
     clearLater();
+    clearTimeout(idleT);
     box.classList.remove('is-on'); document.documentElement.classList.remove('omk-open');
     setTimeout(function () { box.hidden = true; box.innerHTML = ''; }, 250);
     if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {}
@@ -406,10 +457,16 @@
     if (op) { if (onIndex || op.hasAttribute('data-pz-open')) { e.preventDefault(); open(); } return; }
     if (box.hidden || !inner) return;
     if (t.closest('[data-pz-close]')) { close(); return; }
-    var tile = t.closest('.pz-t'); if (tile) { moveAt(Number(tile.getAttribute('data-at'))); return; }
+    var tile = t.closest('.pz-t'); if (tile) { if (Date.now() - swUsed > 400) moveAt(Number(tile.getAttribute('data-at'))); return; }
+    var lvb = t.closest('[data-pz-level]');
+    if (lvb) {   // むずかしさを切りかえたら、同じ写真で並べ直す
+      var lv = lvb.getAttribute('data-pz-level'); if (lv === level()) return;
+      try { localStorage.setItem('gururi_puzzle_level', lv); } catch (x) {}
+      ga('puzzle_level', { level: lv }); shuffle(); showPlay(); return;
+    }
     if (t.closest('[data-pz-peek]')) { setPeek(!peeking); return; }
     if (t.closest('[data-pz-peekimg]')) { setPeek(false); return; }
-    if (t.closest('[data-pz-hint]')) { hint(); return; }
+    if (t.closest('[data-pz-hint]')) { hint('button'); idle(); return; }
     if (t.closest('[data-pz-solve]')) { finish(true); return; }
     if (!cur) return;
     if (t.closest('[data-pz-next]')) { ga('puzzle_next', { shop_name: cur.orig }); start(); return; }

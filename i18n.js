@@ -41,7 +41,11 @@
     'omk.copied': ["共有用のことばとアドレスをコピーしました", "Copied the message and link", "공유할 문구와 주소를 복사했습니다", "已複製分享用的文字與網址"],
     // スライドパズル（puzzle.js・2026-12-07）
     'pz.name': ["スライドパズル", "Slide Puzzle", "슬라이드 퍼즐", "滑動拼圖"],
-    'pz.lead': ["ピースを動かして、<br>写真を完成させてみましょう。", "Slide the pieces<br>to complete the photo.", "조각을 움직여<br>사진을 완성해 보세요.", "移動拼圖片，<br>完成這張照片吧。"],
+    // 2026-12-08・G：タップでもスワイプでも動く、と分かるように
+    'pz.lead': ["空いているところのとなりのピースを、<br>タップかスワイプで動かせます。", "Tap or swipe a piece next to<br>the empty space to move it.", "빈칸 옆의 조각을<br>탭하거나 밀어서 움직일 수 있어요.", "點一下或滑動空格旁的拼圖片，<br>就能移動。"],
+    'pz.level': ["むずかしさ", "Difficulty", "난이도", "難度"],
+    'pz.easy': ["やさしい", "Easy", "쉬움", "簡單"],
+    'pz.normal': ["ふつう", "Normal", "보통", "普通"],
     'pz.loading': ["パズルを用意しています…", "Getting the puzzle ready…", "퍼즐을 준비하고 있어요…", "正在準備拼圖…"],
     'pz.loadErr': ["写真を読みこめませんでした。", "The photo could not be loaded.", "사진을 불러오지 못했습니다.", "無法載入照片。"],
     'pz.none': ["いまは、パズルに参加しているお店がありません。", "No shops are in the puzzle right now.", "지금은 퍼즐에 참여한 가게가 없습니다.", "目前沒有參加拼圖的店家。"],
