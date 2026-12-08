@@ -142,16 +142,30 @@
   // 手が止まったら、そっとヒント（10秒）。動かすたびに数え直す
   var idleT = 0;
   function idle() { clearTimeout(idleT); idleT = setTimeout(function () { if (!box.hidden && !done && !peeking && inner && inner.querySelector('.pz-tools')) { hint('auto'); idle(); } }, IDLE_MS); }
-  // はじめて開いたときだけ：空きのとなりのピースを少しすべらせて戻す（それだけ）
+  // はじめて開いたときだけ：空きのとなりのピースが光り、その光が空きの方へ流れる（ピースは動かさない）
   function howto() {
     try { if (localStorage.getItem('gururi_puzzle_howto')) return; localStorage.setItem('gururi_puzzle_howto', '1'); } catch (e) { return; }
     if (CALM) return;
     later(function () {
       if (done || !inner) return;
       var k = nbrs(empty)[0], t = inner.querySelector('.pz-t[data-at="' + k + '"]'); if (!t || !t.animate) return;
-      var a = pos(k), e = pos(empty), dx = (e.c - a.c) * 34, dy = (e.r - a.r) * 34;
-      t.animate([{ translate: '0 0' }, { translate: dx + '% ' + dy + '%', offset: .35 }, { translate: dx + '% ' + dy + '%', offset: .55 }, { translate: '0 0' }], { duration: 1500, iterations: 2, easing: 'ease-in-out' });
-      // 2026-12-08・G：光や指のしるしは付けず、ピースがすべって戻る動きだけで伝える
+      // 2026-12-08・G：ピースは勝手に動かさない。ピースがふわっと光り、その光が空きの方へそっと流れる（2回）
+      var w = inner.querySelector('.pz-wrap'); if (!w) return;
+      var a = pos(k), e = pos(empty), cx = function (v) { return (v + .5) / N * 100; };
+      var x1 = cx(a.c), y1 = cx(a.r), x2 = cx(e.c), y2 = cx(e.r);
+      halo(t, 1300, 2);
+      var g = document.createElement('span'); g.className = 'pz-howglow'; g.setAttribute('aria-hidden', 'true'); w.appendChild(g);
+      var at1 = { left: x1 + '%', top: y1 + '%' }, at2 = { left: x2 + '%', top: y2 + '%' };
+      g.animate([
+        Object.assign({ opacity: 0, transform: 'translate(-50%,-50%) scale(.7)' }, at1),
+        Object.assign({ opacity: .95, transform: 'translate(-50%,-50%) scale(1)', offset: .14 }, at1),
+        Object.assign({ opacity: .85, transform: 'translate(-50%,-50%) scale(1)', offset: .36 }, at2),
+        Object.assign({ opacity: 0, transform: 'translate(-50%,-50%) scale(1.15)', offset: .5 }, at2),
+        Object.assign({ opacity: 0, transform: 'translate(-50%,-50%) scale(.7)', offset: .5001 }, at1),
+        Object.assign({ opacity: .95, transform: 'translate(-50%,-50%) scale(1)', offset: .64 }, at1),
+        Object.assign({ opacity: .85, transform: 'translate(-50%,-50%) scale(1)', offset: .86 }, at2),
+        Object.assign({ opacity: 0, transform: 'translate(-50%,-50%) scale(1.15)' }, at2)
+      ], { duration: 2600, easing: 'ease-in-out' }).onfinish = function () { g.remove(); };
     }, 700);
   }
   // スワイプ：ピースを、空きの方へすべらせると動く（タップもそのまま）
@@ -180,13 +194,22 @@
       if (t && t.animate) try { t.animate([{ scale: 1 }, { scale: .955, offset: .3 }, { scale: 1.015, offset: .7 }, { scale: 1 }], { duration: 620, delay: n * 60, easing: 'cubic-bezier(.4,0,.2,1)' }); } catch (e) {}
     });
     var l = fxLayer(); if (!l || !l.animate) return;
-    // 2026-12-08・G：タップの淡い光はなし（光が空いたところに出て、動きより遅れて見えたため）。点々は、動いたピースの新しい場所に
+    // 2026-12-08・G：タップの淡い金色の光は、動いたピースそのものに付ける（ピースと一緒に動くので遅れない）
+    var tt = inner.querySelector('.pz-t[data-at="' + dest + '"]'); if (tt) halo(tt, 720, 1);
     var p = pos(dest), x = (p.c + .5) / N * 100, y = (p.r + .5) / N * 100;
     if (--luck <= 0) {   // ときどきのごほうび（3〜5回に1回）
       luck = 3 + Math.floor(Math.random() * 3);
       dots(l, x, y, 1.25, 0); dots(l, x - 22, y - 16, .7, 140); dots(l, x + 22, y - 10, .7, 240);
     }
     if (navigator.vibrate) try { navigator.vibrate(4); } catch (e) {}
+  }
+  // 金色の光：ピースの中のやわらかい光と、まわりのにじみ。どちらもピースの一部なので、動きとずれない
+  function halo(t, ms, times) {
+    if (!t || !t.animate) return;
+    var o = { duration: ms, iterations: times || 1, easing: 'cubic-bezier(.22,.8,.3,1)' };
+    try { t.animate([{ boxShadow: '0 1px 3px rgba(58,42,36,.18), 0 0 0 0 rgba(242,184,75,0)' }, { boxShadow: '0 1px 3px rgba(58,42,36,.18), 0 0 24px 8px rgba(242,184,75,.7)', offset: .22 }, { boxShadow: '0 1px 3px rgba(58,42,36,.18), 0 0 0 0 rgba(242,184,75,0)' }], o); } catch (e) {}
+    var s = document.createElement('span'); s.className = 'pz-tglow'; s.setAttribute('aria-hidden', 'true'); t.appendChild(s);
+    s.animate([{ opacity: 0 }, { opacity: 1, offset: .22 }, { opacity: 0 }], o).onfinish = function () { s.remove(); };
   }
   function dots(l, x, y, k, wait) {   // ぐるりの「ぐ」の点々（オレンジと緑）を淡くして
     [['rgba(212,106,60,.55)', -1], ['rgba(94,154,78,.5)', 1]].forEach(function (d, n) {
