@@ -227,6 +227,8 @@
     'share.copyThis': ['このリンクをコピーして送ってください', 'Copy this link to share', '이 링크를 복사해 보내세요', '請複製這個連結分享'],
     'coupon.btn': ['ぐるりクーポン', 'GURURI coupon', '구루리 쿠폰', 'GURURI 優惠券'],
     'rec.label': ['おすすめのお店', 'Recommended', '추천 가게', '推薦店家'],
+    // 誰のおすすめかが分かる札（2026-12-08・G「A案」。主語は店名だけ）
+    'rec.labelBy': ['{name} さんの おすすめのお店', 'Recommended by {name}', '{name}의 추천 가게', '{name} 推薦的店家'],
     'rec.aria': ['{name}のカードへ', 'Go to {name}', '{name} 카드로 이동', '前往{name}'],
     'rec.from': ['{name} さんのおすすめです', 'Recommended by {name}', '{name}의 추천 가게입니다', '{name} 推薦的店家'],
     'coupon.tag': ['クーポンあり', 'Coupon', '쿠폰 있음', '有優惠券'],

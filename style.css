@@ -1087,3 +1087,8 @@ html.omk-open .kini-toast{z-index:230}
 .omk-nav2 [data-strip="puzzle"]{background:#E4EEDB;border-color:#A8C99A;color:#3E6B32}
 .omk-nav2 [data-strip="puzzle"]:hover{background:#D8E7CC}
 @media (prefers-reduced-motion:reduce){.omk-nav2 button{transition:none}.omk-nav2 button:active{transform:none}}
+
+/* お店がすすめるお店（2026-12-08・G「A案」）：札に「（このお店）さんの おすすめのお店」、ひとことは吹き出しをやめて左に線の引用に */
+.rec .rec-lbl-top{display:inline-block;margin:0 0 4px;padding:3px 10px;font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}
+.rec-quote{margin:4px 0 0 14px;padding:2px 0 2px 12px;border-left:3px solid #E9C7B4;color:var(--ink);font-size:13.5px;line-height:1.75}
+.rec-item + .rec-item{margin-top:12px}

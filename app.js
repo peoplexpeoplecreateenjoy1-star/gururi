@@ -615,13 +615,15 @@
       return { ti: ti, html: '<span class="rec-th">' + thumb + '</span><b>' + esc(tn) + '</b>' + REC_GO, tn: tn, note: note };
     }).filter(Boolean);
     if (items.length) {
-      // 1軒のときは札を同じ行に。2軒・3軒のときは札を上に1つだけ置いて、その下に並べる
-      var one = items.length === 1;
-      out += '<div class="rec' + (one ? '' : ' rec-many') + '">' + (one ? '' : '<p class="rec-lbl rec-lbl-top">' + esc(T('rec.label')) + '</p>') +
+      // 2026-12-08・G「A案」：上に「（このお店）さんの おすすめのお店」の札。軒ごとに「写真・店名 ›」と、
+      // その下にひとことを「」つきの引用で（吹き出しにすると、すすめられたお店が話しているように見えるため）
+      var ja = I18N.lang === 'ja', q1 = ja ? '「' : '“', q2 = ja ? '」' : '”';
+      out += '<div class="rec"><p class="rec-lbl rec-lbl-top">' + esc(T('rec.labelBy', { name: nameIn(s) })) + '</p>' +
         items.map(function (x) {
+          var note = String(x.note || '').trim().replace(/^[「『“"]+|[」』”"]+$/g, '');
           return '<div class="rec-item"><button type="button" class="rec-line" data-rec="' + x.ti + '" data-rec-from="' + me + '" aria-label="' + esc(T('rec.aria', { name: x.tn })) + '">' +
-            (one ? '<span class="rec-lbl">' + esc(T('rec.label')) + '</span>' : '') + x.html + '</button>' +
-            (x.note ? '<p class="rec-bubble">' + esc(x.note) + '</p>' : '') + '</div>';
+            x.html + '</button>' +
+            (note ? '<p class="rec-quote">' + esc(q1 + note + q2) + '</p>' : '') + '</div>';
         }).join('') + '</div>';
     }
     // このお店をすすめているお店
