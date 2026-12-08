@@ -302,3 +302,32 @@
     }
   });
 })();
+
+// スライドパズルは、開くときにはじめて読み込む（2026-12-08・G「重くなるのは避けたい」）。
+// ページを開くたびに puzzle.js を読まなくてよいように。puzzle.js を直したら、ここの版の数字も上げる。
+(function () {
+  var SRC = 'puzzle.js?v=20261208f';
+  var onIndex = document.body.getAttribute('data-page') === 'index';
+  var loading = null;
+  function load() {
+    if (window.GURURI_PUZZLE) return Promise.resolve();
+    if (!loading) loading = new Promise(function (ok, ng) { var s = document.createElement('script'); s.src = SRC; s.onload = ok; s.onerror = function () { loading = null; ng(); }; document.body.appendChild(s); });
+    return loading;
+  }
+  function openIt() { load().then(function () { if (window.GURURI_PUZZLE) window.GURURI_PUZZLE.open(); }, function () {}); }
+  function entry(t) { return t && t.closest && t.closest('[data-pz-open], a[href$="#puzzle"]'); }
+  // 指がふれた時点で読み込みを始めておく（押してから開くまでを短く）
+  document.addEventListener('pointerdown', function (e) { if (onIndex && !window.GURURI_PUZZLE && entry(e.target)) load().catch(function () {}); }, { passive: true });
+  document.addEventListener('click', function (e) {
+    if (window.GURURI_PUZZLE) return;   // 読み込んだあとは puzzle.js が受け持つ
+    var op = entry(e.target); if (!op) return;
+    if (!onIndex) { if (op.hasAttribute('data-pz-open')) { e.preventDefault(); location.href = 'index.html#puzzle'; } return; }
+    e.preventDefault(); openIt();
+  });
+  document.addEventListener('gururi:shops', function () {   // index.html#puzzle で来たとき
+    if (location.hash !== '#puzzle' || window.GURURI_PUZZLE) return;
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+    openIt();
+  });
+})();
+

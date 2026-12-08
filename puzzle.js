@@ -1,15 +1,16 @@
 /* スライドパズル（2026-12-07・G決定）
    原点：たらいの水の原理とお客様第一主義。見る人が、ゆっくり写真と向き合うあいだに、お店のことを少し知る時間に。
    - 入り口：上のメニューの2段目（omikuji.js の STRIP）と、右上のメニュー（≡）の中。ほかのページからは index.html#puzzle へ移って開く。
+   - 読み込み：ページには入れず、開くときに omikuji.js がはじめて読み込む（2026-12-08・軽く）。
    - 参加：シートの「パズル」の列に「参加」と書いたお店だけ。写真は「パズルの写真」の列（空欄か「カードと同じ」＝カードの写真、最大5枚）。
    - 1回ごとに、参加しているお店の写真の中からランダムに1枚（前と同じ写真は続けて出さない）。何回でも遊べる。
    - 3×3（8枚と空きが1つ）。むずかしさは「やさしい」（完成まで6手）が基本、「ふつう」（14手）も選べる（選んだほうを覚える。2026-12-08・G）。
      すべての形を一度数えておき、その手数の形から選ぶ（必ず解ける）。
-   - 動かし方：タップでも、空きの方へのスワイプでも動く。はじめて開いたときだけ、動かし方を1回見せる（ピースが空きの方へ少しすべって戻るだけ。指のしるしや光は付けない）。
+   - 動かし方：タップでも、空きの方へのスワイプでも動く。はじめて開いたときだけ、動かし方を1回見せる（ピースが金色に光りながら空きの方へ少しすべって戻る。光はピースに付いているので遅れない）。
      10秒ほど手が止まったら、次に動かすとよいピースがそっと光る（ヒントのボタンを押さなくても）。2026-12-08・G
    - タイマー・手数・点数・ランキングはなし。お店をくらべない。
    - 元の写真を見る（もう一度押すか、写真を押すとパズルに戻る）／ヒント（次に動かすとよいピースが光る）／完成させる。
-   - 動き：ピースがふんわり沈んで戻る、淡い光がにじむ、ときどき（3〜5回に1回）「ぐ」の点々がポポン、
+   - 動き：ピースがふんわり沈んで戻る、ピースが淡い金色に光る（光はピースと一緒に動く）、ときどき（3〜5回に1回）「ぐ」の点々がポポン、
      正しい場所に入ったピースは光って星がふわっ。完成で金色の光と「完成！」、左下と右下から紙吹雪。動きを減らす設定の端末では出さない。
    - 完成のあと：お店のカードを見る／気になる・画像で保存・共有する（おみくじと同じ並び）／次のパズルへ。
    - 端末に残すもの：localStorage「gururi_puzzle_today」に { d: 日付, n: きょう完成させた数 }（「きょう n枚目」の表示だけに使う）。 */
@@ -37,22 +38,48 @@
   var BULB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
   var BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>';
 
-  // ===== すべての形と、完成までの手数（はじめて開いたときに一度だけ数える。約18万通り）=====
+  // ===== すべての形と、完成までの手数（はじめて開いたときに一度だけ数える。約18万通り。小さな配列で軽く）=====
   var N = 3, B = 8, LEVELS = { easy: 6, normal: 14 }, DIST = null, BY = null, IDLE_MS = 10000;
   function level() { try { return localStorage.getItem('gururi_puzzle_level') === 'normal' ? 'normal' : 'easy'; } catch (e) { return 'easy'; } }
   function nbrs(e) { var r = Math.floor(e / N), c = e % N, a = []; if (r > 0) a.push(e - N); if (r < N - 1) a.push(e + N); if (c > 0) a.push(e - 1); if (c < N - 1) a.push(e + 1); return a; }
   function key(o) { return o.join(''); }
-  function prepare() {
-    if (DIST) return;
-    DIST = new Map(); BY = [];
-    var goal = '012345678', q = [goal], h = 0; DIST.set(goal, 0); BY[0] = [goal];
-    while (h < q.length) {
-      var s = q[h++], d = DIST.get(s), e = s.indexOf('8');
-      nbrs(e).forEach(function (k) {
-        var a = s.split(''); a[e] = a[k]; a[k] = '8'; var t = a.join('');
-        if (!DIST.has(t)) { DIST.set(t, d + 1); q.push(t); (BY[d + 1] = BY[d + 1] || []).push(t); }
-      });
+  // 2026-12-08・軽く：形を数字の並びの番号（0〜362879）にして、小さな配列で数える（前は文字列と Map で、スマホで固まりやすかった）
+  function rankOf(a) { var r = 0; for (var i = 0; i < 9; i++) { var n = 0; for (var j = i + 1; j < 9; j++) if (a[j] < a[i]) n++; r = r * (9 - i) + n; } return r; }
+  // 数え方：近い形から順に数える。始める形（6手・14手）がそろったらすぐ盤を出し、残りは少しずつ裏で数える（画面が固まらないように）
+  var D = null, Q = null, qh = 0, qn = 0, AR = [0, 0, 0, 0, 0, 0, 0, 0, 0], bgT = 0;
+  function step(untilDepth, budgetMs) {   // untilDepth：その手数の形まで見つかったら止める／budgetMs：その時間がたったら止める
+    var t0 = Date.now(), a = AR, cnt = 0;
+    while (qh < qn) {
+      var v = Q[qh];
+      for (var i = 8; i >= 0; i--) { a[i] = v % 10; v = (v - a[i]) / 10; }
+      var d = D[rankOf(a)];
+      if (untilDepth != null && d >= untilDepth) return false;
+      qh++;
+      var e = a.indexOf(8), ns = nbrs(e);
+      for (var m = 0; m < ns.length; m++) {
+        var k = ns[m]; a[e] = a[k]; a[k] = 8;
+        var r = rankOf(a);
+        if (D[r] < 0) {
+          D[r] = d + 1; var p = 0; for (var x = 0; x < 9; x++) p = p * 10 + a[x]; Q[qn++] = p;
+          if (BY[d + 1]) BY[d + 1].push(a.join(''));
+        }
+        a[k] = a[e]; a[e] = 8;
+      }
+      if (budgetMs && ++cnt % 400 === 0 && Date.now() - t0 > budgetMs) return false;
     }
+    return true;   // すべて数え終わった
+  }
+  function prepare() {
+    if (!D) {
+      D = new Int8Array(362880).fill(-1); Q = new Int32Array(181440); BY = {};
+      Object.keys(LEVELS).forEach(function (k) { BY[LEVELS[k]] = []; });
+      Q[qn++] = 12345678; D[rankOf([0, 1, 2, 3, 4, 5, 6, 7, 8])] = 0;   // 012345678（いちばん上の0は数字では消える）
+      DIST = { get: function (s) { if (qh < qn) step(); return D[rankOf(String(s).split('').map(Number))]; } };
+    }
+    var most = Math.max.apply(null, Object.keys(LEVELS).map(function (k) { return LEVELS[k]; }));
+    step(most);   // いちばん多い手数の形まで（数千通りだけなので、すぐ終わる）
+    clearTimeout(bgT);
+    (function more() { if (qh < qn && !step(null, 8)) bgT = setTimeout(more, 16); })();   // 残りは裏で少しずつ（ヒントに使う）
   }
   function pos(k) { return { r: Math.floor(k / N), c: k % N }; }
 
@@ -493,6 +520,7 @@
     if (done) { if (inner.querySelector('.pz-res')) showResult(); } else showPlay();
   });
   var pendingOpen = false;
+  window.GURURI_PUZZLE = { open: open };   // 開くときに omikuji.js が読み込んで呼ぶ（2026-12-08）
   document.addEventListener('gururi:shops', function () {   // トップでお店を読み込んだあと：index.html#puzzle で来たときは開く
     if (pendingOpen || location.hash === '#puzzle') {
       pendingOpen = false;
