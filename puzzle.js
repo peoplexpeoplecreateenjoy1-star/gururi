@@ -19,6 +19,8 @@
   if (!I18N) return;
   function T(k, v) { return I18N.t(k, v); }
   var onIndex = document.body.getAttribute('data-page') === 'index';
+  // 2026-12-13 夜・G：まん中の窓ではなく、パズルのページ（puzzle.html）で開く
+  var INLINE = document.body.getAttribute('data-page') === 'puzzle';
   var CALM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ga(name, p) { try { if (typeof gtag === 'function') gtag('event', name, p || {}); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -84,8 +86,8 @@
   function pos(k) { return { r: Math.floor(k / N), c: k % N }; }
 
   // ===== 窓 =====
-  var box = document.createElement('div'); box.className = 'omk pz'; box.hidden = true;
-  document.body.appendChild(box);
+  var box = document.createElement('div'); box.className = INLINE ? 'omk pz omk-inline' : 'omk pz'; box.hidden = true;
+  (INLINE && document.getElementById('game') || document.body).appendChild(box);
   var inner = null, cur = null, last = '', sq = '', order = [], empty = B, done = false, peeking = false, lastFocus = null, luck = 3, timers = [];
   function frame() {
     box.innerHTML = '<div class="omk-back" data-pz-close></div><div class="omk-box" role="dialog" aria-modal="true" aria-label="' + esc(T('pz.name')) + '">' +
@@ -356,17 +358,17 @@
     }, 30);
   }
   function open() {
-    if (!onIndex) { location.href = 'index.html#puzzle'; return; }
+    if (!INLINE) { location.href = 'puzzle.html'; return; }
     if (!api()) { pendingOpen = true; return; }
-    lastFocus = document.activeElement;
+    if (!box.hidden) return;
     frame(); start();
     box.hidden = false;
-    requestAnimationFrame(function () { box.classList.add('is-on'); var x = box.querySelector('.omk-x'); if (x) x.focus(); });
-    document.documentElement.classList.add('omk-open');
+    // 押したところに自動で枠（緑の丸）が出ないよう、ボタンに自動で操作の位置を移さない（2026-12-13 夜・G）
+    requestAnimationFrame(function () { box.classList.add('is-on'); });
     ga('puzzle_open', {});
   }
   function close() {
-    if (box.hidden) return;
+    if (INLINE || box.hidden) return;
     clearLater();
     clearTimeout(idleT);
     box.classList.remove('is-on'); document.documentElement.classList.remove('omk-open');
@@ -478,7 +480,7 @@
   document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target : null; if (!t) return;
     var op = t.closest('[data-pz-open], a[href$="#puzzle"]');
-    if (op) { if (onIndex || op.hasAttribute('data-pz-open')) { e.preventDefault(); open(); } return; }
+    if (op) { e.preventDefault(); if (!INLINE) location.href = 'puzzle.html'; return; }
     if (box.hidden || !inner) return;
     if (t.closest('[data-pz-close]')) { close(); return; }
     var tile = t.closest('.pz-t'); if (tile) { if (Date.now() - swUsed > 400) moveAt(Number(tile.getAttribute('data-at'))); return; }
@@ -499,7 +501,7 @@
     if (t.closest('[data-pz-kini]')) { ga('puzzle_kininaru', { shop_name: cur.orig }); return; }   // 気になるの切りかえは app.js の仕組みで
     if (t.closest('[data-pz-go]')) {
       var i = cur.i; ga('puzzle_card', { shop_name: cur.orig }); close();
-      setTimeout(function () { api().go(i); }, 260);
+      setTimeout(function () { api().go(i); }, INLINE ? 0 : 260);
     }
   });
   document.addEventListener('keydown', function (e) {
@@ -521,11 +523,7 @@
   });
   var pendingOpen = false;
   window.GURURI_PUZZLE = { open: open };   // 開くときに omikuji.js が読み込んで呼ぶ（2026-12-08）
-  document.addEventListener('gururi:shops', function () {   // トップでお店を読み込んだあと：index.html#puzzle で来たときは開く
-    if (pendingOpen || location.hash === '#puzzle') {
-      pendingOpen = false;
-      try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
-      open();
-    }
+  document.addEventListener('gururi:shops', function () {   // パズルのページで、お店を読み込んだら開く
+    if (INLINE || pendingOpen) { pendingOpen = false; open(); }
   });
 })();

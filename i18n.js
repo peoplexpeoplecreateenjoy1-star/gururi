@@ -286,6 +286,11 @@
     'id.cal': ["カレンダーに入れる", "Add to calendar", "캘린더에 추가", "加入行事曆"],
     'mn.back': ["お店をさがす", "Find shops", "가게 찾기", "尋找店家"],
     'mn.loading': ["読み込んでいます…", "Loading…", "불러오는 중…", "載入中…"],
+    // 寄り道おみくじ・スライドパズルのページ（2026-12-13 夜・G：窓ではなくページに）
+    'title.omikuji': ["寄り道おみくじ｜ひばりヶ丘のお店から、今日の1軒｜ぐるり ひばりヶ丘", "Detour Omikuji | Today's shop in Hibarigaoka | GURURI Hibarigaoka", "들르기 오미쿠지 | 오늘의 히바리가오카 가게 | 구루리 히바리가오카", "順路御神籤｜今天的雲雀丘店家｜GURURI 雲雀丘"],
+    'desc.omikuji': ["ぐるりに載っている、ひばりヶ丘・西東京市・新座市のお店から、1日1回、今日の寄り道を1軒。", "Draw one shop a day from the local shops listed on GURURI.", "구루리에 실린 가게 중에서 하루에 한 번, 오늘 들를 가게를 한 곳.", "每天一次，從 GURURI 刊登的店家中抽出今天的順道一家。"],
+    'title.puzzle': ["スライドパズル｜ひばりヶ丘のお店の写真で｜ぐるり ひばりヶ丘", "Slide Puzzle | With photos of shops in Hibarigaoka | GURURI Hibarigaoka", "슬라이드 퍼즐 | 히바리가오카 가게 사진으로 | 구루리 히바리가오카", "滑塊拼圖｜用雲雀丘店家的照片｜GURURI 雲雀丘"],
+    'desc.puzzle': ["ぐるりに載っているお店の写真で遊べる、スライドパズル。", "A slide puzzle made with photos of shops listed on GURURI.", "구루리에 실린 가게 사진으로 즐기는 슬라이드 퍼즐.", "用 GURURI 刊登店家的照片玩的滑塊拼圖。"],
     'menu.open': ["メニューを開く", "Open menu", "메뉴 열기", "開啟選單"],
     'menu.close': ["メニューを閉じる", "Close menu", "메뉴 닫기", "關閉選單"],
     'menu.top': ["トップ", "Home", "홈", "首頁"],

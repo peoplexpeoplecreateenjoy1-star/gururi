@@ -22,7 +22,7 @@
     var ITEMS = [
       ['menu.top', 'index.html'], ['menu.shops', 'index.html#shops'], ['menu.coupons', 'index.html#coupons'],
       ['nav.marche', 'marche.html', 'marche'],   // ぐるりマルシェ（2026-12-13・G）：載るお店があるときだけ（marche.js が html に has-marche を付ける）
-      ['omk.name', 'index.html#omikuji'], ['pz.name', 'index.html#puzzle'],
+      ['omk.name', 'omikuji.html'], ['pz.name', 'puzzle.html'],
       ['nav.visit', 'visit.html'], ['nav.news', 'news.html'], ['nav.ido', 'idobata.html'],
       ['', '', 'sep'],   // ここから下（ぐるりについて ほか）は、説明のページ。淡い色の枠に、少し小さく並べて分ける（2026-12-13 夜・G）
       ['nav.about', 'concept.html'], ['nav.waza', CFG.wazanohito || '#', 'waza'], ['nav.join', 'join.html'],
@@ -1027,6 +1027,7 @@
   }
 
   function seoAfterLoad() {
+    if (document.body.getAttribute('data-page') !== 'index') return;   // おみくじ・パズルのページには、お店の一覧の構造化データを入れない
     var all = shops.filter(function (s) { return s.name; });
     if (!all.length) return;
     var base = location.origin + location.pathname.replace(/[^\/]*$/, '');
@@ -1612,6 +1613,8 @@
         isKini: function (name) { return kiniHas(name); },
         go: function (i) {   // 「お店がすすめるお店」と同じ動き：カードへ移動して光る
           if (!shops[i]) return;
+          // おみくじ・パズルのページ（2026-12-13 夜）では、トップのそのお店のカードへ移る
+          if (document.body.getAttribute('data-page') !== 'index') { location.href = 'index.html?shop=' + encodeURIComponent(shops[i].name) + '#shops'; return; }
           var el = grid.querySelector('[data-shop-i="' + i + '"]');
           if (!el && (state.q || !inFilter(shops[i]))) {
             state.genre = 'all'; state.area = 'all'; state.coupon = false; state.kini = false; widened = null;

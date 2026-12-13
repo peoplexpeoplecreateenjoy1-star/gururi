@@ -1316,3 +1316,27 @@ html.has-marche .nav [data-no-marche]{display:none}
 
 /* 「近くのお店を見てみる」の行き先（クーポンの帯・お店をさがすの見出し）の上に、少し余白 */
 #cp-banner,.shops-hd{scroll-margin-top:12px}
+
+/* 寄り道おみくじ・スライドパズルのページ（2026-12-13 夜・G：窓ではなくページに。背景が入れかわらないように） */
+.gm-page{padding-top:22px}
+.omk-inline{position:static;inset:auto;z-index:auto;display:block}
+.omk-inline[hidden]{display:none}
+.omk-inline .omk-back,.omk-inline .omk-x{display:none}
+.omk-inline .omk-box{width:min(440px,100%);max-height:none;margin:0 auto;opacity:1;transform:none;background:#fff;box-shadow:0 1px 0 #E6DCCB,0 6px 20px rgba(58,42,36,.06)}
+.pz.omk-inline .omk-box{background:radial-gradient(120% 80% at 50% 0%,#FFF8EE 0%,#fff 60%)}
+/* 帯：いまのページの項目は、少し濃く */
+.omk-nav2 a[aria-current="page"]{border-width:2px;font-weight:900;box-shadow:inset 0 -2px 0 rgba(58,42,36,.12)}
+/* × などに、指で押したあと緑の枠が残らないように（キーボードで動かしたときだけ枠を出す） */
+.omk-x:focus:not(:focus-visible),.omk-btn:focus:not(:focus-visible),.gr-act:focus:not(:focus-visible){outline:none}
+
+/* ぐるりについて：いちばん上の言葉とロゴを、ほかのページとつり合う大きさに（2026-12-13 夜・G） */
+.c-hero h1{height:400px;font-size:38px;letter-spacing:.18em}
+.c-lead img{width:190px;margin-bottom:24px}
+@media (max-width:720px){
+  .c-hero h1{font-size:24px;letter-spacing:.14em;line-height:1.75}
+  .c-lead img{width:150px;margin-bottom:18px}
+  .c-lead p{font-size:15.5px;line-height:2}
+  .c-hero-in{gap:18px}
+}
+html:not([lang="ja"]) .c-hero h1{font-size:clamp(24px,3.4vw,36px)}
+#game:has(.omk-inline:not([hidden])) > .mnp-small{display:none}

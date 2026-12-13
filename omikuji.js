@@ -12,7 +12,11 @@
   if (!I18N) return;
   function T(k, v) { return I18N.t(k, v); }
   var KEY = 'gururi_omikuji';
-  var onIndex = document.body.getAttribute('data-page') === 'index';
+  var PAGE = document.body.getAttribute('data-page');
+  var onIndex = PAGE === 'index';
+  // 2026-12-13 夜・G：まん中の窓ではなく、おみくじのページ（omikuji.html）で開く。ほかのページの入口は omikuji.html へ移るだけ
+  var INLINE = PAGE === 'omikuji';
+  var HERE_KEY = { visit: 'visit', news: 'news', idobata: 'ido', omikuji: 'omikuji', puzzle: 'puzzle' }[PAGE] || '';
   function ga(name, p) { try { if (typeof gtag === 'function') gtag('event', name, p || {}); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function jstDay() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
@@ -46,8 +50,8 @@
   var STRIP = [
     { key: 'coupon', label: 'strip.coupon', icon: CPN, attr: 'data-strip-coupon' },
     { key: 'visit', label: 'nav.visit', icon: VISIT, href: 'visit.html' },
-    { key: 'omikuji', label: 'strip.omikuji', icon: ICON, attr: 'data-omk-open' },
-    { key: 'puzzle', label: 'pz.name', icon: PZ, attr: 'data-pz-open' },   // スライドパズル（puzzle.js・2026-12-07）
+    { key: 'omikuji', label: 'strip.omikuji', icon: ICON, href: 'omikuji.html' },   // 2026-12-13 夜：ページに
+    { key: 'puzzle', label: 'pz.name', icon: PZ, href: 'puzzle.html' },             // スライドパズル（puzzle.js）もページに
     { key: 'news', label: 'nav.news', icon: NEWS, href: 'news.html' },
     { key: 'ido', label: 'nav.ido', icon: IDO, href: 'idobata.html' }
   ];
@@ -61,7 +65,7 @@
     if (!row) return;
     row.setAttribute('aria-label', T('omk.strip'));
     row.innerHTML = STRIP.map(function (it) {
-      if (it.href) return '<a href="' + it.href + '" data-strip="' + it.key + '">' + it.icon + '<span>' + esc(T(it.label)) + '</span></a>';
+      if (it.href) return '<a href="' + it.href + '" data-strip="' + it.key + '"' + (it.key === HERE_KEY ? ' aria-current="page"' : '') + '>' + it.icon + '<span>' + esc(T(it.label)) + '</span></a>';
       return '<button type="button" ' + it.attr + ' data-strip="' + it.key + '">' + it.icon + '<span>' + esc(T(it.label)) + '</span></button>';
     }).join('');
     edge();
@@ -71,11 +75,24 @@
     nav.appendChild(row);
     row.addEventListener('scroll', edge, { passive: true }); window.addEventListener('resize', edge);
     drawStrip();
+    // 帯の位置を、ページを移っても同じに（2026-12-13 夜・G：右へすべらせてニュースを押したら、ニュースのページでもそのまま）
+    // 位置はこの画面を開いているあいだだけ覚える（sessionStorage）。覚えていないときは、いまのページの項目が見えるところへ
+    var SK = 'gururi_strip_x';
+    var keep = function () { try { sessionStorage.setItem(SK, String(Math.round(row.scrollLeft))); } catch (x) {} };
+    var x0 = null; try { x0 = sessionStorage.getItem(SK); } catch (x) {}
+    var put = function () {
+      if (x0 !== null) row.scrollLeft = Number(x0) || 0;
+      else { var h = row.querySelector('[aria-current="page"]'); if (h) row.scrollLeft = Math.max(0, h.offsetLeft - row.clientWidth / 2 + h.offsetWidth / 2); }
+      edge();
+    };
+    put(); requestAnimationFrame(put);
+    row.addEventListener('scroll', keep, { passive: true });
+    row.addEventListener('click', keep);
   }
 
   // ===== 窓 =====
-  var box = document.createElement('div'); box.className = 'omk'; box.hidden = true;
-  document.body.appendChild(box);
+  var box = document.createElement('div'); box.className = INLINE ? 'omk omk-inline' : 'omk'; box.hidden = true;
+  (INLINE && document.getElementById('game') || document.body).appendChild(box);
   function frame() {
     box.innerHTML = '<div class="omk-back" data-omk-close></div><div class="omk-box" role="dialog" aria-modal="true" aria-label="' + esc(T('omk.name')) + '">' +
       '<button type="button" class="omk-x" data-omk-close aria-label="' + esc(T('omk.close')) + '"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="omk-in"></div></div>';
@@ -114,19 +131,18 @@
   }
 
   function open() {
-    if (!onIndex) { location.href = 'index.html#omikuji'; return; }
+    if (!INLINE) { location.href = 'omikuji.html'; return; }
     if (!api()) { pendingOpen = true; return; }
-    lastFocus = document.activeElement;
     inner = frame();
     var v = saved(), o = v && byName(v.name);
     if (o) showResult(o, true); else if (pool().length) showReady(); else showNone();
     box.hidden = false;
-    requestAnimationFrame(function () { box.classList.add('is-on'); var b = box.querySelector('[data-omk-draw],[data-omk-go],.omk-x'); if (b) b.focus(); });
-    document.documentElement.classList.add('omk-open');
+    // 押したところに自動で枠（緑の丸）が出ないよう、ボタンに自動で操作の位置を移さない（2026-12-13 夜・G）
+    requestAnimationFrame(function () { box.classList.add('is-on'); });
     ga('omikuji_open', { again: o ? 1 : 0 });
   }
   function close() {
-    if (box.hidden) return;
+    if (INLINE || box.hidden) return;
     box.classList.remove('is-on'); document.documentElement.classList.remove('omk-open');
     setTimeout(function () { box.hidden = true; box.innerHTML = ''; busy = false; }, 250);
     if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {}
@@ -277,7 +293,7 @@
   document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target : null; if (!t) return;
     var op = t.closest('[data-omk-open], a[href$="#omikuji"]');
-    if (op) { if (onIndex || op.hasAttribute('data-omk-open')) { e.preventDefault(); open(); } return; }
+    if (op) { e.preventDefault(); if (!INLINE) location.href = 'omikuji.html'; return; }
     if (t.closest('[data-strip-coupon]')) {   // クーポンのあるお店へ（メニューの「クーポンのあるお店」と同じ動き）
       ga('strip_click', { item: 'coupon' });
       if (!onIndex) { location.href = 'index.html#coupons'; return; }
@@ -293,7 +309,7 @@
     if (t.closest('[data-omk-kini]') && cur) { ga('omikuji_kininaru', { shop_name: cur.orig }); return; }   // 気になるの切りかえは app.js の仕組みで
     if (t.closest('[data-omk-go]') && cur) {
       var i = cur.i; ga('omikuji_card', { shop_name: cur.orig }); close();
-      setTimeout(function () { api().go(i); }, 260);
+      setTimeout(function () { api().go(i); }, INLINE ? 0 : 260);
     }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
@@ -303,21 +319,20 @@
   });
   // トップで、お店を読み込んだあと：index.html#omikuji で来たときは開く
   var pendingOpen = false;
+  if (onIndex && location.hash === '#omikuji') location.replace('omikuji.html');   // 前のリンク（index.html#omikuji）で来たとき
   document.addEventListener('gururi:shops', function () {
-    if (pendingOpen || location.hash === '#omikuji') {
-      pendingOpen = false;
-      try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
-      open();
-    }
+    if (INLINE || pendingOpen) { pendingOpen = false; open(); }
   });
 })();
 
 // スライドパズルは、開くときにはじめて読み込む（2026-12-08・G「重くなるのは避けたい」）。
 // ページを開くたびに puzzle.js を読まなくてよいように。puzzle.js を直したら、ここの版の数字も上げる。
 (function () {
-  var SRC = 'puzzle.js?v=20261208f';
+  var SRC = 'puzzle.js?v=20261213a';
   var onIndex = document.body.getAttribute('data-page') === 'index';
+  var HERE = document.body.getAttribute('data-page') === 'puzzle';   // 2026-12-13 夜：パズルのページ（puzzle.html）
   var loading = null;
+  if (onIndex && location.hash === '#puzzle') location.replace('puzzle.html');
   function load() {
     if (window.GURURI_PUZZLE) return Promise.resolve();
     if (!loading) loading = new Promise(function (ok, ng) { var s = document.createElement('script'); s.src = SRC; s.onload = ok; s.onerror = function () { loading = null; ng(); }; document.body.appendChild(s); });
@@ -326,17 +341,15 @@
   function openIt() { load().then(function () { if (window.GURURI_PUZZLE) window.GURURI_PUZZLE.open(); }, function () {}); }
   function entry(t) { return t && t.closest && t.closest('[data-pz-open], a[href$="#puzzle"]'); }
   // 指がふれた時点で読み込みを始めておく（押してから開くまでを短く）
-  document.addEventListener('pointerdown', function (e) { if (onIndex && !window.GURURI_PUZZLE && entry(e.target)) load().catch(function () {}); }, { passive: true });
+  if (HERE) load().catch(function () {});
   document.addEventListener('click', function (e) {
     if (window.GURURI_PUZZLE) return;   // 読み込んだあとは puzzle.js が受け持つ
     var op = entry(e.target); if (!op) return;
-    if (!onIndex) { if (op.hasAttribute('data-pz-open')) { e.preventDefault(); location.href = 'index.html#puzzle'; } return; }
+    if (!HERE) { e.preventDefault(); location.href = 'puzzle.html'; return; }
     e.preventDefault(); openIt();
   });
-  document.addEventListener('gururi:shops', function () {   // index.html#puzzle で来たとき
-    if (location.hash !== '#puzzle' || window.GURURI_PUZZLE) return;
-    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
-    openIt();
+  document.addEventListener('gururi:shops', function () {   // パズルのページで、お店を読み込んだら開く
+    if (HERE) openIt();
   });
 })();
 
