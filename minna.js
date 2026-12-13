@@ -15,16 +15,39 @@
   function ga(name, p) { try { if (typeof gtag === 'function') gtag('event', name, p || {}); } catch (e) {} }
   var page = document.body.getAttribute('data-page');
 
-  /* ───── トップ：カードの点 ───── */
+  /* ───── トップ：カード3枚（スマホは横にすべらせる・5秒ごとに自動で右へ。2026-12-13 夜・G） ─────
+     指でさわったり、画面から外れているあいだは止める。動きを減らす設定の方には自動で動かさない。パソコン（3枚横並び）では動かさない */
   var row = document.getElementById('mn-row'), dots = document.getElementById('mn-dots');
   if (row && dots) {
-    var spans = dots.querySelectorAll('span');
-    var on = function () {
-      var cards = row.querySelectorAll('.mn-c'), best = 0, bd = 1e9, left = row.getBoundingClientRect().left;
-      cards.forEach(function (c, i) { var d = Math.abs(c.getBoundingClientRect().left - left - 24); if (d < bd) { bd = d; best = i; } });
-      spans.forEach(function (s, i) { s.classList.toggle('is-on', i === best); });
+    var spans = dots.querySelectorAll('span'), cards = row.querySelectorAll('.mn-c');
+    var cur = 0, timer = null, resume = null, visible = true;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var slides = function () { return row.scrollWidth > row.clientWidth + 4; };
+    var near = function () {
+      var mid = row.getBoundingClientRect().left + row.clientWidth / 2, best = 0, bd = 1e9;
+      cards.forEach(function (c, i) { var r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      return best;
     };
-    row.addEventListener('scroll', function () { window.requestAnimationFrame(on); }, { passive: true });
+    var mark = function () { cur = near(); spans.forEach(function (s, i) { s.classList.toggle('is-on', i === cur); }); };
+    var go = function (i) {
+      var c = cards[i]; if (!c) return;
+      row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+    };
+    var stop = function () { clearInterval(timer); timer = null; };
+    var start = function () {
+      stop();
+      if (still || !slides() || !visible || document.hidden) return;
+      timer = setInterval(function () { go((near() + 1) % cards.length); }, 5000);
+    };
+    var pause = function () { stop(); clearTimeout(resume); resume = setTimeout(start, 8000); };
+    row.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    ['touchstart', 'pointerdown', 'wheel', 'focusin'].forEach(function (ev) { row.addEventListener(ev, pause, { passive: true }); });
+    row.addEventListener('mouseenter', stop); row.addEventListener('mouseleave', start);
+    document.addEventListener('visibilitychange', start);
+    window.addEventListener('resize', start);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; start(); }, { threshold: 0.3 }).observe(row);
+    } else start();
     row.addEventListener('click', function (e) {
       var a = e.target.closest('.mn-c'); if (a) ga('minna_card', { link_type: a.getAttribute('data-mn') });
     });
