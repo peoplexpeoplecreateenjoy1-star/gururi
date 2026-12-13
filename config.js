@@ -11,6 +11,7 @@ window.GURURI_CONFIG = {
   // 各ボタンのリンク先
   instagram: "https://ykt5da.s.gy/insta-gururi",
   wazanohito: "https://ykt5da.s.gy/wazanohito-explore",
+  visitForm: "https://docs.google.com/forms/d/e/1FAIpQLSf5_iOhVfGNelnJmGXvlhpQ5JWy72OwWHkk83HAPn5hW2Wb1A/viewform",
   joinForm: "https://ykt5da.s.gy/google-form-access",
   // 「掲載について」ページの「協賛について問い合わせる」のリンク先（2026-11-22・G指定：TORIMICHのお問い合わせ）
   sponsorContact: "contact.html#sponsor",   // 2026-11-26：ぐるりのお問い合わせページの「協賛」のカードへ（前は通り道のお問い合わせ https://ykt5da.s.gy/ask-torimich）
