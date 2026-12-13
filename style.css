@@ -1286,3 +1286,8 @@ html.omk-open .kini-toast{z-index:230}
 .mnp-photo img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:20px}
 .mnp-photo + .mnp-ic{position:relative;box-shadow:0 0 0 5px var(--kinari)}
 @media (max-width:720px){.mnp-photo img{aspect-ratio:16/9}}
+
+/* 上のタブ：ぐるりマルシェを出していないあいだ（載るお店が0店）は「掲載について」を出し、
+   お店をさがす／ぐるりについて／掲載について の3つ（いままでと同じ形）。マルシェが出たら「掲載について」をしまい、
+   お店をさがす／ぐるりマルシェ／ぐるりについて にする（2026-12-13 夜・G） */
+html.has-marche .nav [data-no-marche]{display:none}
