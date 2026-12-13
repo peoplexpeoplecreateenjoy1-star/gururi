@@ -38,10 +38,18 @@
   // 項目が増えたら、ここに足す（例：パズル、オンラインショップ）。押したときの動きは attr で決める
   var CPN = '<svg class="omk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h14a1.5 1.5 0 0 1 1.5 1.5V10a2 2 0 0 0 0 4v2.5A1.5 1.5 0 0 1 19 18H5a1.5 1.5 0 0 1-1.5-1.5V14a2 2 0 0 0 0-4z"/><path d="M14.5 6.5v11" stroke-dasharray="1.6 2.2" stroke-linecap="round"/></svg>';
   // 並び：クーポン・寄り道おみくじ・スライドパズル（2026-12-07・G。いちばん良い場所に、まず役に立つクーポンを）
+  // 2026-12-13 夜・G：みんなでつくる ぐるり の3つを足す。並び：クーポン・行ってきました・おみくじ・スライドパズル・ニュース・井戸端会議
+  //   （6つになると、スマホで最初に見えるのは前の3つほど。参加の入口の「行ってきました」を前の方に混ぜた）。href のあるものはページへ移る
+  var VISIT = '<svg class="omk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5c1.7 0 2.6 1.8 2.6 4s-.9 4.5-2.6 4.5S4.9 9.7 4.9 7.5s.9-4 2.6-4z"/><path d="M5.6 14.2h3.8M5.9 15.8c0 1.4.7 2.2 1.6 2.2s1.6-.8 1.6-2.2"/><path d="M16.5 7c1.7 0 2.6 1.8 2.6 4s-.9 4.5-2.6 4.5-2.6-2.3-2.6-4.5.9-4 2.6-4z"/><path d="M14.6 17.7h3.8M14.9 19.3c0 1.4.7 2.2 1.6 2.2s1.6-.8 1.6-2.2"/></svg>';
+  var NEWS = '<svg class="omk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h13v12a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-4 0"/><path d="M7 9h7M7 12h7M7 15h4"/></svg>';
+  var IDO = '<svg class="omk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13h14v6.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5z"/><path d="M5 16h14"/><path d="M6 13V8M18 13V8M4 8h16"/><path d="M12 8v3"/><path d="M8.5 2.5h4a1.5 1.5 0 0 1 1.5 1.5v.5a1.5 1.5 0 0 1-1.5 1.5H11l-1.5 1.2V6H8.5A1.5 1.5 0 0 1 7 4.5V4a1.5 1.5 0 0 1 1.5-1.5z"/></svg>';
   var STRIP = [
     { key: 'coupon', label: 'strip.coupon', icon: CPN, attr: 'data-strip-coupon' },
+    { key: 'visit', label: 'nav.visit', icon: VISIT, href: 'visit.html' },
     { key: 'omikuji', label: 'strip.omikuji', icon: ICON, attr: 'data-omk-open' },
-    { key: 'puzzle', label: 'pz.name', icon: PZ, attr: 'data-pz-open' }   // スライドパズル（puzzle.js・2026-12-07）
+    { key: 'puzzle', label: 'pz.name', icon: PZ, attr: 'data-pz-open' },   // スライドパズル（puzzle.js・2026-12-07）
+    { key: 'news', label: 'nav.news', icon: NEWS, href: 'news.html' },
+    { key: 'ido', label: 'nav.ido', icon: IDO, href: 'idobata.html' }
   ];
   var nav = document.querySelector('.hd-in .nav'), row = null;
   function edge() {
@@ -53,6 +61,7 @@
     if (!row) return;
     row.setAttribute('aria-label', T('omk.strip'));
     row.innerHTML = STRIP.map(function (it) {
+      if (it.href) return '<a href="' + it.href + '" data-strip="' + it.key + '">' + it.icon + '<span>' + esc(T(it.label)) + '</span></a>';
       return '<button type="button" ' + it.attr + ' data-strip="' + it.key + '">' + it.icon + '<span>' + esc(T(it.label)) + '</span></button>';
     }).join('');
     edge();

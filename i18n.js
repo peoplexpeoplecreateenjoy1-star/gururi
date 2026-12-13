@@ -76,6 +76,7 @@
     'nav.privacy': ['プライバシーポリシー', 'Privacy Policy', '개인정보 처리방침', '隱私權政策'],
     'pp.note': ['', '', '이 개인정보 처리방침은 일본어판과 영어판만 있습니다. 아래는 영어판입니다. 일본어판과 영어판의 의미가 다를 경우 일본어판이 우선합니다.', '本隱私權政策僅提供日文版與英文版。以下為英文版。日文版與英文版內容有出入時，以日文版為準。'],
     'title.join': ['掲載について｜ひばりヶ丘・西東京市・新座市のお店の方へ（現在、掲載無料）｜ぐるり ひばりヶ丘', 'For shops | Get listed on GURURI Hibarigaoka (Hibarigaoka, Nishitokyo, Niiza)', '가게 분들께 | 구루리 히바리가오카 소개 안내', '給店家｜刊登於 GURURI 雲雀丘'],
+    'title.join.plus': ["掲載について｜ぐるりメンバー（無料）・ぐるりメンバープラス｜ぐるり ひばりヶ丘", "For shops | GURURI Member (free) and GURURI Member Plus | GURURI Hibarigaoka", "가게 분들께 | 구루리 멤버(무료)·구루리 멤버 플러스 | 구루리 히바리가오카", "給店家｜GURURI 會員（免費）・GURURI 會員 Plus｜GURURI 雲雀丘"],
     'jn.kicker': ["掲載をお考えのお店の方へ", "For shops considering a listing", "등록을 생각하고 계신 가게분들께", "給考慮刊登的店家"],
     'jn.h1': ["地域の方に、<wbr>お店を知ってもらう<wbr>きっかけを。", "A way for your neighbors to discover your shop.", "이웃에게 가게를 알릴 수 있는 계기를.", "讓在地的人，有機會認識您的店。"],
     'jn.lead': ["<span class=\"nw\">ぐるり ひばりヶ丘は、</span><wbr><span class=\"nw\">ひばりヶ丘とその周りの</span><span class=\"nw\">お店に寄り添う、</span><br><span class=\"nw\">地域密着・伴走型のメディアです。</span><br><span class=\"nw\">ウェブ・SNS・ポスターの3つで、</span><br><span class=\"nw\">お店の魅力を地域の方に届けます。</span>", "GURURI Hibarigaoka is a local media that stays close to the shops in and around Hibarigaoka and walks alongside them. Through our website, social media, and posters, we share what makes your shop special with people in the area.", "GURURI Hibarigaoka는 히바리가오카와 그 주변 가게에 다가가 함께 걸어가는 지역 밀착형 미디어입니다. 웹사이트, SNS, 포스터 세 가지로 가게의 매력을 지역 분들께 전합니다.", "GURURI Hibarigaoka 是貼近雲雀丘及周邊店家、與店家一起前進的在地媒體。透過網站、社群媒體與海報三種方式，把店家的魅力傳達給在地的人。"],
@@ -136,6 +137,7 @@
     'jn.f2': ["運営が内容を確認", "We review it", "운영자가 내용 확인", "營運確認內容"],
     'jn.f3': ["ページに掲載", "Your page goes live", "페이지에 게재", "刊登於頁面"],
     'jn.f4': ["内容は月1回まで<wbr>更新できます", "Update up to once a month", "내용은 한 달에 한 번까지 수정 가능", "每月可更新一次內容"],
+    'jn.f4.plus': ["内容は月1回まで<wbr>更新できます<small>（ぐるりメンバープラスは<wbr>2週に1回）</small>", "Update up to once a month <small>(every 2 weeks for Member Plus)</small>", "내용은 한 달에 한 번까지 수정 가능 <small>(멤버 플러스는 2주에 1회)</small>", "每月可更新一次內容<small>（會員 Plus 為每2週1次）</small>"],
     'jn.g.h': ["ぐるりに<wbr>掲載しているお店", "The shops we feature", "구루리에 소개하는 가게", "GURURI 介紹的店家"],
     'jn.g.lead': ["ぐるり ひばりヶ丘は、<br class=\"sp-br\"><span class=\"nw\">「こんなところに、こんなすてきなお店が</span><br><span class=\"nw\">あったんだ」という出会いを</span><wbr><span class=\"nw\">大切にしています。</span><br><span class=\"nw\">そのため、</span><wbr><span class=\"nw\">次のようなお店に</span><wbr><span class=\"nw\">掲載をお願いしています。</span>", "GURURI Hibarigaoka treasures the moment of discovering “I never knew such a lovely shop was here.” That is why we ask shops like these to join us.", "구루리 히바리가오카는 \"이런 곳에 이렇게 멋진 가게가 있었구나\" 하는 만남을 소중히 여깁니다. 그래서 다음과 같은 가게에 게재를 부탁드리고 있습니다.", "GURURI Hibarigaoka 珍惜「原來這裡有這麼棒的店」的相遇，因此邀請以下這樣的店家刊登。"],
     'jn.g1.h': ["ひばりヶ丘と<wbr>その周りにあるお店", "Shops in and around Hibarigaoka", "히바리가오카와 그 주변의 가게", "位於雲雀丘及周邊的店家"],
@@ -150,11 +152,14 @@
     'jn.gs.link': ["協賛について<wbr>問い合わせる", "Ask about sponsorship", "협찬 문의하기", "洽詢贊助"],
     'jn.fee.h': ["費用について", "About fees", "비용 안내", "關於費用"],
     'jn.fee.p': ["掲載は、<wbr>現在は無料です。<br>今後、<wbr>有料プランの導入を<wbr>考えておりますが、<wbr>その際は、<wbr>事前に一店ずつ<wbr>ご相談に伺います。", "Listing is currently free.<br>We are considering introducing paid plans in the future. If we do, we will visit each shop to talk it over in advance.", "게재는 현재 무료입니다.<br>앞으로 유료 플랜 도입을 검토하고 있으며, 그때는 사전에 한 곳씩 찾아뵙고 상담드리겠습니다.", "目前刊登為免費。<br>今後我們考慮推出付費方案，屆時將事先逐一拜訪各店家商量。"],
+    'jn.fee.p.plus': ["ぐるりメンバーは<wbr>無料です。<br>ぐるりメンバープラスは<wbr>月1,100円（税込）で、<wbr>2027年1月分から<wbr>始まります。<wbr>お支払いは、<wbr>運営からお送りする<wbr>ご請求書から<wbr>お願いします。", "GURURI Member is free.<br>GURURI Member Plus is ¥1,100 a month (tax included), starting with January 2027. Please pay through the invoice we send you.", "구루리 멤버는 무료입니다.<br>구루리 멤버 플러스는 월 1,100엔(세금 포함)이며, 2027년 1월분부터 시작됩니다. 결제는 운영팀이 보내드리는 청구서로 부탁드립니다.", "GURURI 會員為免費。<br>GURURI 會員 Plus 為每月 1,100 日圓（含稅），自2027年1月份開始。請透過我們寄送的請款單付款。"],
     'jn.ord.h': ["並び順と、<wbr>内容の見直しのお願い", "About the order of shops: a request to keep your listing fresh", "가게 순서와 내용 수정 부탁", "關於排列順序與內容更新的請求"],
     'jn.ord.p': ["お店の並び順は、<wbr>毎月1日に<wbr>入れ替わります。<br>新しい情報を<wbr>先にお届けするため、<wbr>内容の更新から<wbr>2か月ほどたつと、<wbr>上のほうに出る回数が<wbr>少しずつ減ります。<br>季節のメニューや<wbr>新しい写真など、<wbr>写真や紹介文の<wbr>見直しを、<wbr>どうぞよろしく<wbr>お願いいたします。<wbr>毎月のお知らせメールでも、<wbr>あらためて<wbr>お願いを<wbr>お送りしています。", "The order of shops changes on the 1st of each month.<br>To show visitors the newest information first, shops that have not updated their listing for about two months appear near the top a little less often.<br>We kindly ask you to refresh your photos and introduction from time to time, such as seasonal menus or new photos. We also include this request in our monthly email to you.", "가게의 순서는 매월 1일에 바뀝니다.<br>새로운 정보를 먼저 전하기 위해, 내용을 업데이트한 지 2개월쯤 지나면 위쪽에 나오는 횟수가 조금씩 줄어듭니다.<br>계절 메뉴나 새로운 사진 등, 사진과 소개 글의 수정을 부디 잘 부탁드립니다. 매월 보내 드리는 안내 메일에서도 다시 부탁드리고 있습니다.", "店家的排列順序，每月1日更換。<br>為了優先呈現最新資訊，內容更新後約兩個月，出現在前面的次數會逐漸減少。<br>季節菜單或新照片等，懇請您適時更新照片與介紹文。每月的通知信中，我們也會再次提出這項請求。"],
     'jn.cta.h': ["<span class=\"nw\">ぐるり ひばりヶ丘で、</span><wbr>地域の方との<wbr>新しい出会いを<wbr>広げてみませんか。", "Why not open new connections with your neighbors through GURURI Hibarigaoka?", "구루리 히바리가오카에서 지역 분들과의 새로운 만남을 넓혀 보지 않으시겠어요?", "要不要透過 GURURI Hibarigaoka，拓展與在地居民的新相遇？"],
     'jn.cta.btn': ["掲載を申し込む（無料）", "Apply to be listed (free)", "게재 신청하기 (무료)", "申請刊登（免費）"],
+    'jn.cta.btn.plus': ["掲載を申し込む", "Apply to be listed", "게재 신청하기", "申請刊登"],
     'jn.cta.note': ["申し込みフォームでは<wbr>写真もお送りいただくため、<wbr>Googleアカウントでの<wbr>ログインを<wbr>お願いしています。", "The form asks for photos, so you’ll be asked to sign in with a Google account.", "신청 양식에서 사진도 보내 주셔야 해서 Google 계정 로그인이 필요합니다.", "申請表單需要上傳照片，因此需要登入 Google 帳戶。"],
+    'jn.cta.note.plus': ["フォームで、<wbr>ぐるりメンバー（無料）か<wbr>ぐるりメンバープラスかを<wbr>お選びいただけます。<wbr>写真もお送りいただくため、<wbr>Googleアカウントでの<wbr>ログインを<wbr>お願いしています。", "In the form, you can choose GURURI Member (free) or GURURI Member Plus. The form also asks for photos, so please sign in with a Google account.", "신청서에서 구루리 멤버(무료)와 구루리 멤버 플러스 중에서 선택하실 수 있습니다. 사진도 보내 주셔야 하므로 Google 계정 로그인을 부탁드립니다.", "在表單中，可以選擇 GURURI 會員（免費）或 GURURI 會員 Plus。由於也需要傳送照片，請使用 Google 帳戶登入。"],
     'sp.label': ["PR・協賛", "PR · Sponsor", "PR · 협찬", "PR・贊助"],
     'sp.a.h': ["ぐるりを応援して<wbr>くれている会社", "Companies supporting GURURI", "구루리를 응원해 주시는 회사", "支持 GURURI 的企業"],
     'sp.a.p': ["地域のお店と暮らしを、<wbr>一緒に応援して<wbr>くださっています。", "They support local shops and everyday life in the area, together with us.", "지역 가게와 생활을 함께 응원해 주고 있습니다.", "與我們一起支持在地的店家與生活。"],
@@ -167,12 +172,120 @@
     'brand.area': ['ひばりヶ丘', 'Hibarigaoka', 'Hibarigaoka', 'Hibarigaoka'],
     'lang.label': ['言語', 'Language', '언어', '語言'],
     'nav.menu': ['ぐるりのメニュー', 'GURURI menu', '구루리 메뉴', 'GURURI 選單'],
+    'nav.marche': ["ぐるりマルシェ", "GURURI Marché", "구루리 마르셰", "GURURI 市集"],   // 2026-12-13 夜・G：いったん「マルシェ」にしたが、「ぐるりマルシェ」に戻す（かわいい・響き・名前として覚えてもらえる）
+    'title.marche': ["ぐるりマルシェ｜おうちで買える、予約できる。ひばりヶ丘のお店｜ぐるり ひばりヶ丘", "GURURI Marché | Shop online or book from home — local shops in Hibarigaoka", "구루리 마르셰 | 집에서 사고 예약할 수 있는 히바리가오카의 가게", "GURURI 市集｜在家就能購買・預約的雲雀丘店家"],
+    'desc.marche': ["ひばりヶ丘・西東京市・新座市のお店の、ネットショップや予約のページへの入口です。お取り寄せや、教室・お席のご予約を、おうちから。", "A doorway to the online shops and booking pages of local shops in Hibarigaoka, Nishitokyo and Niiza. Order goods or book a class or a table from home.", "히바리가오카·니시도쿄시·니자시 가게의 온라인 쇼핑몰과 예약 페이지로 가는 입구입니다. 주문이나 교실·자리 예약을 집에서.", "通往雲雀丘・西東京市・新座市店家網路商店與預約頁面的入口。在家就能訂購，或預約課程與座位。"],
+    'mk.kicker': ["ぐるり ひばりヶ丘", "GURURI Hibarigaoka", "구루리 히바리가오카", "GURURI 雲雀丘"],
+    'mk.title': ["ぐるりマルシェ", "GURURI Marché", "구루리 마르셰", "GURURI 市集"],
+    'mk.sub': ["<span class=\"nw\">おうちで買える、予約できる。</span><wbr><span class=\"nw\">ひばりヶ丘のお店</span>", "Shop or book from home — local shops of Hibarigaoka", "집에서 사고, 예약할 수 있는 히바리가오카의 가게", "在家就能購買、預約的雲雀丘店家"],
+    'mk.lead': ["ひばりヶ丘のお店の、<wbr>ネットショップや<wbr>予約のページへの入口です。<wbr>お買い物・ご予約・お支払いは、<wbr>それぞれのお店のページで<wbr>行います。", "This is a doorway to the online shops and booking pages of shops in Hibarigaoka. Purchases, bookings and payments are made on each shop's own page.", "히바리가오카 가게의 온라인 쇼핑몰과 예약 페이지로 가는 입구입니다. 구매·예약·결제는 각 가게의 페이지에서 진행됩니다.", "這裡是通往雲雀丘店家網路商店與預約頁面的入口。購買、預約與付款，都在各店家的頁面上進行。"],
+    'mk.shops': ["お店", "Shops", "가게", "店家"],
+    'mk.filter': ["しぼりこみ", "Filter", "필터", "篩選"],
+    'mk.f.all': ["すべて", "All", "전체", "全部"],
+    'mk.f.buy': ["買える", "Shop online", "구매 가능", "可購買"],
+    'mk.f.reserve': ["予約できる", "Book", "예약 가능", "可預約"],
+    'mk.toShop': ["ネットショップへ", "Online shop", "온라인 쇼핑몰", "前往網路商店"],
+    'mk.toReserve': ["予約する", "Book", "예약하기", "前往預約"],
+    'mk.toPage': ["お店のページへ", "Go to the shop's page", "가게 페이지로", "前往店家頁面"],
+    'mk.toCard': ["ぐるりのお店のカードを見る ›", "See the shop on GURURI ›", "구루리의 가게 카드 보기 ›", "查看 GURURI 的店家卡片 ›"],
+    'mk.empty': ["ひばりヶ丘のお店が、<wbr>これから少しずつ並びます。", "Shops of Hibarigaoka will appear here little by little.", "히바리가오카의 가게가 앞으로 조금씩 늘어납니다.", "雲雀丘的店家，之後會一點一點地加入。"],
+    'mk.back': ["お店をさがす", "Find shops", "가게 찾기", "尋找店家"],
+    'mk.note': ["並び順は、<wbr>開くたびに入れ替わります。<wbr>商品やご予約について、<wbr>くわしくはそれぞれのお店に<wbr>お問い合わせください。", "The order changes each time you open this page. For details on items or bookings, please contact each shop.", "순서는 열 때마다 바뀝니다. 상품이나 예약에 대한 자세한 내용은 각 가게에 문의해 주세요.", "每次開啟時，排列順序都會更換。商品或預約的詳細內容，請洽詢各店家。"],
+    'jn.pl.h': ["ぐるりメンバーと、<wbr>ぐるりメンバープラス", "GURURI Member and GURURI Member Plus", "구루리 멤버와 구루리 멤버 플러스", "GURURI 會員與 GURURI 會員 Plus"],
+    'jn.pl.lead': ["ぐるりに載っているお店は、<wbr>みんな「ぐるりメンバー」です。<wbr>もう少し一緒に<wbr>取り組みたいお店には、<wbr>「ぐるりメンバープラス」が<wbr>あります。", "Every shop listed on GURURI is a “GURURI Member.” For shops that would like to do a little more together, there is “GURURI Member Plus.”", "구루리에 실린 가게는 모두 ‘구루리 멤버’입니다. 조금 더 함께하고 싶은 가게를 위해 ‘구루리 멤버 플러스’가 있습니다.", "刊登在 GURURI 的店家，都是「GURURI 會員」。想再多一起努力的店家，可以選擇「GURURI 會員 Plus」。"],
+    'jn.pl.item': ["内容", "What's included", "내용", "內容"],
+    'jn.pl.free': ["<span class=\"nw\">ぐるり</span><wbr><span class=\"nw\">メンバー</span>", "GURURI Member", "구루리 멤버", "GURURI 會員"],
+    'jn.pl.freeP': ["無料", "Free", "무료", "免費"],
+    'jn.pl.plus': ["<span class=\"nw\">ぐるり</span><wbr><span class=\"nw\">メンバー</span><wbr><span class=\"nw\">プラス</span>", "GURURI Member Plus", "구루리 멤버 플러스", "GURURI 會員 Plus"],
+    'jn.pl.plusP': ["月1,100円<small>（税込）</small>", "¥1,100 / month <small>(tax incl.)</small>", "월 1,100엔 <small>(세금 포함)</small>", "每月 1,100 日圓<small>（含稅）</small>"],
+    'jn.pl.yes': ["あり", "Included", "있음", "有"],
+    'jn.pl.no': ["なし", "Not included", "없음", "無"],
+    'jn.pl.soon': ["1月中に", "From January", "1월 중", "1月內"],
+    'jn.pl.feb': ["2月から", "From February", "2월부터", "2月起"],
+    'jn.pl.r1': ["ウェブページへの掲載<small>（4つの言葉）</small>", "Your page on the website <small>(4 languages)</small>", "웹페이지 게재 <small>(4개 언어)</small>", "刊登於網站<small>（4種語言）</small>"],
+    'jn.pl.r2': ["Instagramでの<wbr>順次のご紹介", "Introduction on Instagram, in turn", "Instagram에서 차례로 소개", "在 Instagram 依序介紹"],
+    'jn.pl.r3': ["ポスター・<wbr>ぐるりクーポン", "Posters and GURURI coupons", "포스터·구루리 쿠폰", "海報・GURURI 優惠券"],
+    'jn.pl.r4': ["お店がすすめるお店<small>（3軒まで）</small>", "Shops recommended by shops <small>(up to 3)</small>", "가게가 추천하는 가게 <small>(3곳까지)</small>", "店家推薦的店家<small>（最多3家）</small>"],
+    'jn.pl.r5': ["仲間のご紹介<small>（お返しあり）</small>", "Introducing fellow shops <small>(with a thank-you)</small>", "동료 가게 소개 <small>(감사 혜택 있음)</small>", "介紹夥伴店家<small>（有回饋）</small>"],
+    'jn.pl.r6': ["寄り道おみくじ", "Detour Omikuji", "들르기 오미쿠지", "順路御神籤"],
+    'jn.pl.r6a': ["店名・ジャンル・まち", "Name, category, area", "가게 이름·장르·동네", "店名・類別・地區"],
+    'jn.pl.r6b': ["＋お店の紹介文", "+ shop description", "+ 가게 소개 글", "＋店家介紹"],
+    'jn.pl.r7': ["掲載内容の更新", "Updating your page", "게재 내용 수정", "更新刊登內容"],
+    'jn.pl.r7a': ["月1回", "Once a month", "월 1회", "每月1次"],
+    'jn.pl.r7b': ["2週に1回<small>（公開は毎月1日・15日）</small>", "Every 2 weeks <small>(published on the 1st and 15th)</small>", "2주에 1회 <small>(매월 1일·15일 공개)</small>", "每2週1次<small>（每月1日・15日公開）</small>"],
+    'jn.pl.r8': ["毎月のお知らせ", "Monthly report", "매월 안내", "每月通知"],
+    'jn.pl.r8a': ["閲覧数", "Page views", "조회수", "瀏覽次數"],
+    'jn.pl.r8b': ["くわしい数字", "Detailed numbers", "자세한 수치", "詳細數據"],
+    'jn.pl.r9': ["スライドパズル", "Slide puzzle", "슬라이드 퍼즐", "滑動拼圖"],
+    'jn.pl.r10': ["Dream Share Atelierの<wbr>会員料金", "Member rate at Dream Share Atelier", "Dream Share Atelier 회원 요금", "Dream Share Atelier 會員價"],
+    'jn.pl.r11': ["ぐるりマルシェへの掲載<small>（ネットショップや予約のしくみがあるお店）</small>", "Listing on GURURI Marché <small>(shops with an online shop or booking page)</small>", "마르셰 게재 <small>(온라인 쇼핑몰이나 예약 시스템이 있는 가게)</small>", "刊登於 市集<small>（有網路商店或預約系統的店家）</small>"],
+    'jn.pl.r12': ["1回メニュー", "One-time services", "1회 메뉴", "單次服務"],
+    'jn.pl.r12a': ["ふつうの値段", "Regular price", "일반 요금", "一般價格"],
+    'jn.pl.r12b': ["10%引き", "10% off", "10% 할인", "9折"],
+    'jn.pl.r13': ["ぐるり会議<small>（どなたでも参加できます）</small>", "GURURI Meeting <small>(open to everyone)</small>", "구루리 회의 <small>(누구나 참여 가능)</small>", "GURURI 會議<small>（任何人都可參加）</small>"],
+    'jn.pl.note': ["「1月中に」とあるものは、<wbr>1月中に順に始まります。<wbr>ぐるり会議は、<wbr>2月から月に1回、<wbr>Google Meetで開きます。", "Items marked “From January” will start one by one during January. The GURURI Meeting will be held once a month on Google Meet from February.", "‘1월 중’이라고 표시된 항목은 1월 중에 차례로 시작됩니다. 구루리 회의는 2월부터 한 달에 한 번 Google Meet로 엽니다.", "標示「1月內」的項目，將在1月內依序開始。GURURI 會議自2月起，每月一次在 Google Meet 舉行。"],
+    'jn.fair.h': ["お金で変わらないこと", "What money does not change", "돈으로 바뀌지 않는 것", "不會因付費而改變的事"],
+    'jn.fair.p': ["お支払いのあるなしで、<wbr>お店の並び順・<wbr>おみくじの出やすさ・<wbr>ご紹介の中身・<wbr>ご紹介の順番は<wbr>変わりません。", "Whether or not a shop pays does not change the order of shops, how often a shop comes up in the omikuji, what we write about a shop, or the order in which shops are introduced.", "결제 여부에 따라 가게의 순서, 오미쿠지에 나오는 빈도, 소개 내용, 소개 순서는 바뀌지 않습니다.", "無論是否付費，店家的排列順序、在御神籤中出現的機率、介紹的內容與介紹的順序，都不會改變。"],
+    'jn.once.h': ["1回メニュー", "One-time services", "1회 메뉴", "單次服務"],
+    'jn.once.lead': ["必要なときに、<wbr>1回ずつお申し込みいただけます。<wbr>1月から受け付けます。", "You can request these one at a time, whenever you need them. We will start accepting requests in January.", "필요할 때 한 번씩 신청하실 수 있습니다. 1월부터 접수합니다.", "需要的時候，可以一次一次申請。自1月起受理。"],
+    'jn.once.feed': ["フィード投稿<small>（写真はお店から・文は決まった形）</small>", "Feed post <small>(photos from your shop, text in a set format)</small>", "피드 게시물 <small>(사진은 가게에서, 글은 정해진 형식)</small>", "動態貼文<small>（照片由店家提供・文字為固定格式）</small>"],
+    'jn.once.collab': ["共同投稿にする", "Make it a collab post", "공동 게시물로 하기", "改為共同貼文"],
+    'jn.once.note': ["金額はすべて税込です。<wbr>ご依頼のリールは、<wbr>いま準備しています。", "All prices include tax. Custom Reels are being prepared.", "금액은 모두 세금 포함입니다. 의뢰 릴스는 지금 준비 중입니다.", "金額皆為含稅。委託製作的 Reels 正在準備中。"],
+    'jn.yen': ["円", "yen", "엔", "日圓"],
+    'jn.ref.h': ["仲間のご紹介", "Introducing fellow shops", "동료 가게 소개", "介紹夥伴店家"],
+    'jn.ref.p': ["お知り合いのお店を、<wbr>ぐるりにご紹介いただけます。<wbr>ご紹介いただいたお店が<wbr>ぐるりメンバープラスに<wbr>入られたら、<wbr>入られた月の翌々月分を<wbr>1か月分お返しします。<wbr>ご紹介くださったお店が<wbr>ぐるりメンバー（無料）のときは、<wbr>ぐるりメンバープラスを<wbr>1か月、無料でお試しいただけます。<wbr>ご紹介のしかたは、<wbr>1月中にご案内します。", "You can introduce shops you know to GURURI. If a shop you introduced joins GURURI Member Plus, we will return one month's fee to you, for the month two months after they joined. If your shop is a GURURI Member (free), you can try GURURI Member Plus free for one month instead. We will share how to introduce a shop during January.", "아는 가게를 구루리에 소개해 주실 수 있습니다. 소개해 주신 가게가 구루리 멤버 플러스에 가입하면, 가입한 달의 다다음 달 요금을 1개월분 돌려드립니다. 소개해 주신 가게가 구루리 멤버(무료)인 경우에는 구루리 멤버 플러스를 1개월 무료로 체험하실 수 있습니다. 소개 방법은 1월 중에 안내드리겠습니다.", "您可以把認識的店家介紹給 GURURI。被介紹的店家加入 GURURI 會員 Plus 後，我們會回饋您加入月份後第二個月的一個月費用。若介紹的店家是 GURURI 會員（免費），則可免費體驗一個月的 GURURI 會員 Plus。介紹的方式，將於1月內說明。"],
     'nav.shops': ['お店をさがす', 'Find shops', '가게 찾기', '尋找店家'],
     'nav.about': ['ぐるりについて', 'About GURURI', '구루리 소개', '關於 GURURI'],
     'nav.waza': ['わざのひと', 'WAZANOHITO', 'WAZANOHITO', 'WAZANOHITO'],
     'nav.join': ['掲載について', 'For shop owners', '가게 등록 안내', '刊登說明'],
     'nav.footer': ['フッター', 'Footer', '바닥글', '頁尾'],
     'nav.torimich': ['通り道（TORIMICH）', 'TORIMICH', 'TORIMICH', 'TORIMICH'],
+
+    // みんなでつくる ぐるり（2026-12-13 夜・G決定）：行ってきました・ニュース・井戸端会議（「ぐるり」は付けない）
+    'nav.visit': ["行ってきました", "I went!", "다녀왔어요", "我去過了"],
+    'nav.news': ["ニュース", "News", "뉴스", "最新消息"],
+    'nav.ido': ["井戸端会議", "Neighborhood chat", "동네 수다 모임", "鄰里閒聊會"],
+    'mn.visit.p': ["ぐるりで知って寄ったお店の、<wbr>ひとことをお寄せください。<wbr>ぐるりとお店の力になります。", "Tell us a few words about a shop you visited after finding it on GURURI. It helps GURURI and the shop.", "구루리에서 알고 들른 가게에 대한 한마디를 보내 주세요. 구루리와 가게에 힘이 됩니다.", "請寫下一句話，分享您在 GURURI 得知後去過的店家。這會成為 GURURI 與店家的力量。"],
+    'mn.news.p': ["最新ニュースを<wbr>随時お知らせします。", "We share the latest news from time to time.", "최신 소식을 수시로 알려 드립니다.", "隨時為您帶來最新消息。"],
+    'mn.ido.p': ["オンライン・お申し込みなし。<wbr>のぞくだけでも、どうぞ。", "Online, no sign-up. You're welcome to just listen in.", "온라인·신청 불필요. 구경만 하셔도 괜찮아요.", "線上・免報名。只是來看看也很歡迎。"],
+    // 行ってきました（visit.html）
+    'title.visit': ["行ってきました｜ひばりヶ丘のお店に寄った方のひとこと｜ぐるり ひばりヶ丘", "I went! | Words from people who visited shops in Hibarigaoka | GURURI Hibarigaoka", "다녀왔어요 | 히바리가오카의 가게에 들른 분들의 한마디 | 구루리 히바리가오카", "我去過了｜走訪雲雀丘店家的人們的一句話｜GURURI 雲雀丘"],
+    'desc.visit': ["ぐるりで知って、ひばりヶ丘・西東京市・新座市のお店に寄った方のひとこと。あなたの「行ってきました」も、お寄せください。", "A few words from people who visited shops in Hibarigaoka, Nishitokyo and Niiza after finding them on GURURI.", "구루리에서 알고 히바리가오카·니시도쿄시·니자시의 가게에 들른 분들의 한마디.", "在 GURURI 得知後，走訪雲雀丘・西東京市・新座市店家的人們留下的一句話。"],
+    'vs.lead': ["ぐるりで知って寄ったお店の、<wbr>ひとこと。<wbr>あなたの「行ってきました」も、<wbr>お寄せください。<wbr>ぐるりとお店の力になります。", "A few words about shops people visited after finding them on GURURI. Share yours too — it helps GURURI and the shop.", "구루리에서 알고 들른 가게에 대한 한마디. 여러분의 이야기도 보내 주세요. 구루리와 가게에 힘이 됩니다.", "在 GURURI 得知後去過的店家的一句話。也歡迎分享您的心得，這會成為 GURURI 與店家的力量。"],
+    'vs.send': ["行ってきましたを寄せる", "Share your visit", "다녀온 이야기 보내기", "分享我去過的店"],
+    'vs.sendSoon': ["寄せる入口を、準備しています", "The form is being prepared", "보내는 곳을 준비하고 있어요", "分享的入口正在準備中"],
+    'vs.empty': ["最初の「行ってきました」を、<wbr>お待ちしています。", "We look forward to the first post.", "첫 번째 이야기를 기다리고 있어요.", "期待第一則分享。"],
+    'vs.how': ["お名前は、<wbr>ぐるりネーム（呼び名）で載ります。<wbr>運営が読んでから載せます。", "You appear under a nickname (your GURURI name). We read each one before it goes up.", "이름은 구루리 네임(별명)으로 실립니다. 운영자가 읽은 뒤에 실립니다.", "以 GURURI 暱稱刊登。經營團隊閱讀後才會刊出。"],
+    'vs.toCard': ["お店のカードを見る ›", "See the shop card ›", "가게 카드 보기 ›", "查看店家卡片 ›"],
+    'vs.san': ["{name}さん", "{name}", "{name} 님", "{name}"],
+    'vs.when': ["{when}に", "in {when}", "{when}에", "{when}"],
+    'vs.ja': ["", "Written in Japanese.", "일본어로 쓰여 있습니다.", "以日文撰寫。"],
+    'vs.all': ["すべて見る", "See all", "모두 보기", "查看全部"],
+    'vs.of': ["{shop} に行ってきました", "Visits to {shop}", "{shop}에 다녀왔어요", "去過 {shop}"],
+    // ニュース（news.html）
+    'title.news': ["ニュース｜ぐるり ひばりヶ丘", "News | GURURI Hibarigaoka", "뉴스 | 구루리 히바리가오카", "最新消息｜GURURI 雲雀丘"],
+    'desc.news': ["ぐるり ひばりヶ丘からのお知らせ。新しく載ったお店や、井戸端会議のことなど。", "News from GURURI Hibarigaoka — new shops, the neighborhood chat, and more.", "구루리 히바리가오카의 소식. 새로 실린 가게, 동네 수다 모임 등.", "GURURI 雲雀丘的消息：新刊登的店家、鄰里閒聊會等。"],
+    'nw.lead': ["ぐるりからのお知らせです。", "News from GURURI.", "구루리의 소식입니다.", "來自 GURURI 的消息。"],
+    'nw.empty': ["最新ニュースを<wbr>随時お知らせします。", "We share the latest news from time to time.", "최신 소식을 수시로 알려 드립니다.", "隨時為您帶來最新消息。"],
+    'nw.ja': ["", "News is written in Japanese.", "소식은 일본어로 쓰여 있습니다.", "消息以日文撰寫。"],
+    // 井戸端会議（idobata.html）
+    'title.idobata': ["井戸端会議｜お申し込みなし・オンライン｜ぐるり ひばりヶ丘", "Neighborhood chat | Online, no sign-up | GURURI Hibarigaoka", "동네 수다 모임 | 온라인·신청 불필요 | 구루리 히바리가오카", "鄰里閒聊會｜線上・免報名｜GURURI 雲雀丘"],
+    'desc.idobata': ["ぐるりのことを、見る方と運営とで気軽にお話しするオンラインの井戸端会議。お申し込みなし。のぞくだけでも、どうぞ。", "A casual online chat about GURURI between visitors and the GURURI team. No sign-up — you're welcome to just listen in.", "구루리에 대해 보는 분들과 운영자가 편하게 이야기하는 온라인 수다 모임. 신청 없이, 구경만 하셔도 괜찮아요.", "讀者與經營團隊輕鬆聊聊 GURURI 的線上閒聊會。不需報名，只是來看看也歡迎。"],
+    'id.lead': ["ぐるりのことを、<wbr>見る方と運営とで、<wbr>気軽にお話しする<wbr>オンラインの井戸端会議です。<wbr>ご意見やアイデアを、<wbr>お気軽にどうぞ。", "A casual online chat about GURURI, between visitors and the GURURI team. Your thoughts and ideas are welcome.", "구루리에 대해 보는 분들과 운영자가 편하게 이야기하는 온라인 수다 모임입니다. 의견이나 아이디어를 편하게 들려주세요.", "讀者與經營團隊輕鬆聊聊 GURURI 的線上閒聊會。歡迎分享您的意見與點子。"],
+    'id.next': ["次の井戸端会議", "Next chat", "다음 수다 모임", "下一次閒聊會"],
+    'id.join': ["参加する（Google Meet）", "Join (Google Meet)", "참여하기 (Google Meet)", "加入（Google Meet）"],
+    'id.linkSoon': ["参加のリンクは、<wbr>近くなったらここに載せます。", "The link will appear here closer to the day.", "참여 링크는 날이 가까워지면 여기에 올립니다.", "參加連結會在接近日期時放在這裡。"],
+    'id.none': ["次の日にちは、<wbr>決まりしだい<wbr>ここでお知らせします。", "The next date will be posted here once it's set.", "다음 날짜는 정해지는 대로 여기에서 알려 드립니다.", "下一次的日期確定後，會在這裡通知。"],
+    'id.rules.h': ["気軽に、どうぞ", "Come as you are", "편하게 오세요", "輕鬆參加"],
+    'id.r1': ["お申し込みはいりません。<wbr>時間になったら、<wbr>リンクから入るだけです。", "No sign-up. Just open the link when it's time.", "신청은 필요 없어요. 시간이 되면 링크로 들어오시면 됩니다.", "不需報名，時間到了點連結進入即可。"],
+    'id.r2': ["お名前は、<wbr>ぐるりネーム（呼び名）で大丈夫です。<wbr>カメラはオフでもかまいません。<wbr>どなたも同じ立場でお話しします。", "A nickname is fine, and you can keep your camera off. Everyone takes part on equal terms.", "이름은 별명이어도 괜찮고, 카메라는 꺼도 됩니다. 모두 같은 입장에서 이야기합니다.", "使用暱稱即可，也可以不開鏡頭。大家都以相同的立場交流。"],
+    'id.r3': ["のぞくだけでも、<wbr>途中から・途中までも、<wbr>どうぞ。", "Feel free to just listen, or come and go as you like.", "구경만 하셔도, 중간에 들어오고 나가셔도 괜찮아요.", "只是旁聽，或中途加入、離開都可以。"],
+    'id.r4': ["録画はしません。<wbr>話したことは、<wbr>ニュースで短くお知らせします。", "We don't record. A short note goes into the News.", "녹화는 하지 않아요. 이야기한 내용은 뉴스에서 짧게 알려 드립니다.", "不會錄影。聊到的內容會在最新消息中簡短分享。"],
+    'id.r5': ["ひとつのお店について話し合ったり、<wbr>お店や人を比べたり<wbr>評価したりする場ではありません。<wbr>最後に決めるのは運営です。", "It isn't a place to discuss a particular shop, or to rate or compare shops or people. Final decisions are made by the GURURI team.", "특정 가게에 대해 논의하거나, 가게나 사람을 비교·평가하는 자리는 아닙니다. 최종 결정은 운영자가 합니다.", "這不是討論單一店家，或比較、評價店家與人的場合。最後由經營團隊決定。"],
+    'id.ja': ["", "The chat is held in Japanese.", "모임은 일본어로 진행됩니다.", "閒聊會以日文進行。"],
+    'id.cal': ["カレンダーに入れる", "Add to calendar", "캘린더에 추가", "加入行事曆"],
+    'mn.back': ["お店をさがす", "Find shops", "가게 찾기", "尋找店家"],
+    'mn.loading': ["読み込んでいます…", "Loading…", "불러오는 중…", "載入中…"],
     'menu.open': ["メニューを開く", "Open menu", "메뉴 열기", "開啟選單"],
     'menu.close': ["メニューを閉じる", "Close menu", "메뉴 닫기", "關閉選單"],
     'menu.top': ["トップ", "Home", "홈", "首頁"],
@@ -427,11 +540,34 @@
     return row ? row[IDX[lang]] : w;
   }
 
+  // ───── 料金の表示を日付で切り替える（2026-12-13・G）─────
+  // これまでのお店には、有料のプランを始める前に一店ずつ直接ご相談に伺うと約束しているため、
+  // 「掲載について」の料金・プランの表は 2027年1月16日 0時（日本時間）から自動で出す。
+  // config.js で変えられる：pricingFrom（出し始める日時）／pricing（"auto"＝日付どおり・"show"＝いつも出す・"hide"＝いつも隠す）。
+  // 確認用：ページのアドレスの最後に ?preview=plans を付けると、その画面だけ1月16日からの見え方になる
+  var PRICING_FROM = '2027-01-16T00:00:00+09:00';
+  function pricingOn() {
+    var c = window.GURURI_CONFIG || {}, mode = c.pricing || 'auto';
+    if (/[?&]preview=plans(&|$)/.test(location.search)) return true;
+    if (mode === 'show') return true;
+    if (mode === 'hide') return false;
+    var from = Date.parse(c.pricingFrom || PRICING_FROM);
+    return !isNaN(from) && Date.now() >= from;
+  }
+  var PRICING = pricingOn();
+  function pricingSetup() {
+    if (!PRICING) return;
+    document.documentElement.classList.add('pricing-on');
+    document.querySelectorAll('template[data-pricing-after]').forEach(function (tpl) { tpl.parentNode.replaceChild(tpl.content.cloneNode(true), tpl); });
+    document.querySelectorAll('[data-pricing-before]').forEach(function (el) { el.parentNode.removeChild(el); });
+  }
+  var keyOf = function (el) { return (PRICING && el.getAttribute('data-i18n-plus')) || el.getAttribute('data-i18n'); };
+
   function apply() {
     var meta = LANGS[IDX[lang]];
     document.documentElement.lang = meta.html;
     var page = document.body.getAttribute('data-page');
-    if (page) document.title = t('title.' + page);
+    if (page) document.title = t('title.' + page + (PRICING && D['title.' + page + '.plus'] ? '.plus' : ''));
     // 言語ごとのページ（?lang=en など）では、説明文と canonical をその言語のページに合わせる（2026-12-04）
     var md = document.querySelector('meta[name="description"]');
     if (md) {
@@ -444,7 +580,7 @@
       var ql = (location.search.match(/[?&]lang=(en|ko|zh)(&|$)/) || [])[1];
       cn.setAttribute('href', ql && ql === lang ? cn.getAttribute('data-ja') + '?lang=' + ql : cn.getAttribute('data-ja'));
     }
-    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.innerHTML = t(keyOf(el)); });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
     document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
@@ -475,7 +611,7 @@
     get lang() { return lang; },
     allWords: function (list) { return list.filter(Boolean).map(function (w) { return (WORDS[w] || [w]).join(' '); }).join(' '); },
     allNames: function (ja) { return (NAMES[String(ja).replace(/\s+/g, '')] || []).join(' '); },
-    t: t, word: word, set: set, shopName: shopName,
+    t: t, word: word, set: set, shopName: shopName, pricing: PRICING,
     suffix: function () { return lang === 'ja' ? '' : '_' + lang; }
   };
 
@@ -484,6 +620,7 @@
       sel.innerHTML = LANGS.map(function (l) { return '<option value="' + l.code + '">' + l.label + '</option>'; }).join('');
       sel.addEventListener('change', function () { set(sel.value); });
     });
+    pricingSetup();
     apply();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

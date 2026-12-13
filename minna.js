@@ -1,0 +1,126 @@
+/* 行ってきました・ニュース・井戸端会議（2026-12-13 夜・G決定）。ぐるりは全部みんなでつくっているので、区分けの見出しは置かない
+   原点：たらいの水の原理とお客様第一主義。見る方もお店も、どなたでも、ぐるりに加われるように。
+   - データ：data/minna.json（受付のスクリプトが、Gさんの確認のあとに自動で書きかえる。サイトのファイルとして手で上げない）
+       { updated, visits:[{d（送られてきた日）, name（ぐるりネーム）, shop, text}], news:[{d, title, body, link, linkText, photo}], ido:[{at, end, link, theme}] }
+   - 件数・順位・いいねの数は出さない（人やお店を比べない）。並びは新しい順。
+   - 中身がないあいだは、ひと言だけ出す（行ってきました：最初の「行ってきました」を、お待ちしています。／ニュース：最新ニュースを随時お知らせします。／井戸端会議：次の日にちは、決まりしだい…）
+   - 行ってきましたの「寄せる」ボタンの行き先は config.js の visitForm。空のあいだは押せない形で「準備しています」
+   - トップ（index.html）では、クーポンの上の3枚のカードの点（いま何枚目か）だけを動かす */
+(function () {
+  var I18N = window.GURURI_I18N;
+  if (!I18N) return;
+  var CFG = window.GURURI_CONFIG || {};
+  function T(k, v) { return I18N.t(k, v); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ga(name, p) { try { if (typeof gtag === 'function') gtag('event', name, p || {}); } catch (e) {} }
+  var page = document.body.getAttribute('data-page');
+
+  /* ───── トップ：カードの点 ───── */
+  var row = document.getElementById('mn-row'), dots = document.getElementById('mn-dots');
+  if (row && dots) {
+    var spans = dots.querySelectorAll('span');
+    var on = function () {
+      var cards = row.querySelectorAll('.mn-c'), best = 0, bd = 1e9, left = row.getBoundingClientRect().left;
+      cards.forEach(function (c, i) { var d = Math.abs(c.getBoundingClientRect().left - left - 24); if (d < bd) { bd = d; best = i; } });
+      spans.forEach(function (s, i) { s.classList.toggle('is-on', i === best); });
+    };
+    row.addEventListener('scroll', function () { window.requestAnimationFrame(on); }, { passive: true });
+    row.addEventListener('click', function (e) {
+      var a = e.target.closest('.mn-c'); if (a) ga('minna_card', { link_type: a.getAttribute('data-mn') });
+    });
+  }
+  if (['visit', 'news', 'idobata'].indexOf(page) < 0) return;
+
+  /* ───── データ ───── */
+  var DATA = null;
+  function load(done) {
+    // 1時間ごとに読み直す（GitHub Pages の都合で、書きかえてから出るまで数分かかることがある）
+    var v = Math.floor(Date.now() / 3600e3);
+    fetch('data/minna.json?v=' + v, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; })
+      .catch(function () { return {}; }).then(function (j) { DATA = j || {}; done(); });
+  }
+  function list(k) { return (DATA && Array.isArray(DATA[k])) ? DATA[k] : []; }
+  var LOC = { ja: 'ja-JP', en: 'en-US', ko: 'ko-KR', zh: 'zh-TW' };
+  function dateText(d, withTime, noDow) {
+    var t = Date.parse(String(d).replace(' ', 'T') + (String(d).length <= 10 ? 'T12:00:00+09:00' : (/[+Z]/.test(String(d).slice(10)) ? '' : '+09:00')));
+    if (isNaN(t)) return esc(d);
+    var o = { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Tokyo' };
+    if (!noDow) o.weekday = 'short';
+    if (withTime) { o.hour = '2-digit'; o.minute = '2-digit'; o.hour12 = false; }
+    return new Intl.DateTimeFormat(LOC[I18N.lang] || 'ja-JP', o).format(t);
+  }
+  function sname(ja) { return (I18N.shopName && I18N.shopName(ja)) || ja; }
+  function photo(p) { return /^https?:\/\//i.test(p) ? p : 'photos/' + String(p).replace(/^\/?photos\//, '').split('/').map(encodeURIComponent).join('/'); }
+  function safe(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+  function jaNote(key) { var n = T(key); return n ? '<p class="mnp-note">' + esc(n) + '</p>' : ''; }
+  var box = document.getElementById('mnp-list');
+  var loading = document.getElementById('mnp-loading');
+
+  /* ───── 行ってきました ───── */
+  function drawVisit() {
+    var send = document.getElementById('vs-send');
+    if (send) {
+      var url = safe(CFG.visitForm);
+      if (url) { send.href = url; send.removeAttribute('aria-disabled'); send.querySelector('span').innerHTML = T('vs.send'); }
+      else { send.removeAttribute('href'); send.setAttribute('aria-disabled', 'true'); send.querySelector('span').innerHTML = T('vs.sendSoon'); }
+    }
+    var shop = new URLSearchParams(location.search).get('shop') || '';
+    var all = list('visits').slice().sort(function (a, b) { return String(b.d).localeCompare(String(a.d)); });
+    var items = shop ? all.filter(function (v) { return v.shop === shop; }) : all;
+    var head = shop ? '<div class="vs-filter"><span>' + esc(T('vs.of', { shop: sname(shop) })) + '</span><a href="visit.html">' + esc(T('vs.all')) + '</a></div>' : '';
+    if (!items.length) { box.innerHTML = head + '<p class="mnp-empty">' + T('vs.empty') + '</p>'; return; }
+    box.innerHTML = head + jaNote('vs.ja') + '<div class="vs-list">' + items.map(function (v) {
+      var name = sname(v.shop), href = 'index.html?shop=' + encodeURIComponent(v.shop) + '#shops';
+      // ぐるりネーム・お店・ひとこと・送られてきた日（2026-12-13 夜・G：写真は受け取らない。日付も出す）
+      return '<article class="vs-c"><div class="vs-b">' +
+        '<h2 class="vs-shop"><a href="' + href + '">' + esc(name) + '</a></h2>' +
+        '<p class="vs-text">' + esc(v.text) + '</p>' +
+        '<p class="vs-by">' + esc(T('vs.san', { name: v.name || '' })) + (v.d ? '・<time datetime="' + esc(v.d) + '">' + dateText(v.d, false, true) + '</time>' : '') +
+        '<a href="' + href + '">' + esc(T('vs.toCard')) + '</a></p></div></article>';
+    }).join('') + '</div>';
+  }
+
+  /* ───── ニュース ───── */
+  function drawNews() {
+    var items = list('news').slice().sort(function (a, b) { return String(b.d).localeCompare(String(a.d)); });
+    if (!items.length) { box.innerHTML = '<p class="mnp-empty">' + T('nw.empty') + '</p>'; return; }
+    box.innerHTML = jaNote('nw.ja') + '<div class="nw-list">' + items.map(function (n, i) {
+      var link = safe(n.link) || (/^[\w\-]+\.html/.test(n.link || '') ? n.link : '');
+      return '<article class="nw-c" id="n' + (items.length - i) + '"><p class="nw-d"><time datetime="' + esc(n.d) + '">' + dateText(n.d) + '</time></p>' +
+        '<h2 class="nw-t">' + esc(n.title) + '</h2>' + (n.body ? '<p class="nw-body">' + esc(n.body) + '</p>' : '') +
+        (n.photo ? '<img src="' + esc(photo(n.photo)) + '" alt="" loading="lazy">' : '') +
+        (link ? '<p class="nw-link"><a href="' + esc(link) + '"' + (/^https?:/.test(link) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(n.linkText || link) + ' ›</a></p>' : '') +
+        '</article>';
+    }).join('') + '</div>';
+  }
+
+  /* ───── 井戸端会議 ───── */
+  function ts(s) { var t = Date.parse(String(s).replace(' ', 'T') + (/[+Z]/.test(String(s).slice(10)) ? '' : '+09:00')); return isNaN(t) ? null : t; }
+  function drawIdo() {
+    var now = Date.now();
+    var up = list('ido').map(function (m) { var a = ts(m.at); return { m: m, a: a, e: ts(m.end) || (a ? a + 3600e3 : null) }; })
+      .filter(function (x) { return x.a && x.e > now; }).sort(function (a, b) { return a.a - b.a; });
+    if (!up.length) { box.innerHTML = '<div class="id-next"><h2>' + esc(T('id.next')) + '</h2><p class="id-theme">' + T('id.none') + '</p></div>'; return; }
+    var x = up[0], link = safe(x.m.link);
+    var gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('ぐるり 井戸端会議') +
+      '&dates=' + new Date(x.a).toISOString().replace(/[-:]|\.\d{3}/g, '') + '/' + new Date(x.e).toISOString().replace(/[-:]|\.\d{3}/g, '') +
+      (link ? '&details=' + encodeURIComponent(link) : '');
+    box.innerHTML = '<div class="id-next"><h2>' + esc(T('id.next')) + '</h2>' +
+      '<p class="id-when">' + dateText(x.m.at, true) + '</p>' +
+      (x.m.theme ? '<p class="id-theme">' + esc(x.m.theme) + '</p>' : '') +
+      '<p class="mnp-cta">' + (link ? '<a class="btn" href="' + esc(link) + '" target="_blank" rel="noopener" data-ido-join><span>' + esc(T('id.join')) + '</span></a>' : '') + '</p>' +
+      (link ? '' : '<p class="mnp-small">' + T('id.linkSoon') + '</p>') +
+      '<p class="id-more"><a href="' + esc(gcal) + '" target="_blank" rel="noopener">' + esc(T('id.cal')) + ' ›</a></p></div>';
+    var j = box.querySelector('[data-ido-join]'); if (j) j.addEventListener('click', function () { ga('ido_join', {}); });
+  }
+
+  function draw() {
+    if (!DATA) return;
+    if (loading) loading.hidden = true;
+    if (page === 'visit') drawVisit(); else if (page === 'news') drawNews(); else drawIdo();
+  }
+  load(draw);
+  document.addEventListener('gururi:lang', draw);
+  var sendBtn = document.getElementById('vs-send');
+  if (sendBtn) sendBtn.addEventListener('click', function () { ga('visit_form', {}); });
+})();

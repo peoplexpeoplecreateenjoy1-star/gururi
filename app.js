@@ -13,12 +13,18 @@
 
   /* ───── 右上の三本線のメニュー（2026-11-26・G依頼） ─────
      どのページでも、言語の選択のとなりに出す。押すと右からメニューが出る（トップ・お店をさがす・クーポン・
-     寄り道おみくじ・スライドパズル・ぐるりについて・わざのひと・掲載について・協賛について・お問い合わせ・プライバシーポリシー・Instagram（公式のロゴ））。通り道へのリンクは置かない（2026-11-26・G）。 */
+     マルシェ（載るお店があるときだけ）・寄り道おみくじ・スライドパズル・行ってきました・ニュース・井戸端会議・ぐるりについて・わざのひと・掲載について・協賛について・お問い合わせ・プライバシーポリシー・Instagram（公式のロゴ））。通り道へのリンクは置かない（2026-11-26・G）。 */
   (function () {
     var hdIn = document.querySelector('.hd-in');
     if (!hdIn) return;
+    // 並び（2026-12-13 夜・G）：トップ・お店をさがす・クーポンのあるお店・ぐるりマルシェ・おみくじ・パズル・行ってきました・ニュース・井戸端会議・ぐるりについて ほか
+    //   （小見出しは置かない：ぐるりは全部みんなでつくっているため。'g' を足せば小見出し、'sep' から下は淡い枠の小さめの並び）
     var ITEMS = [
-      ['menu.top', 'index.html'], ['menu.shops', 'index.html#shops'], ['menu.coupons', 'index.html#coupons'], ['omk.name', 'index.html#omikuji'], ['pz.name', 'index.html#puzzle'],
+      ['menu.top', 'index.html'], ['menu.shops', 'index.html#shops'], ['menu.coupons', 'index.html#coupons'],
+      ['nav.marche', 'marche.html', 'marche'],   // ぐるりマルシェ（2026-12-13・G）：載るお店があるときだけ（marche.js が html に has-marche を付ける）
+      ['omk.name', 'index.html#omikuji'], ['pz.name', 'index.html#puzzle'],
+      ['nav.visit', 'visit.html'], ['nav.news', 'news.html'], ['nav.ido', 'idobata.html'],
+      ['', '', 'sep'],   // ここから下（ぐるりについて ほか）は、説明のページ。淡い色の枠に、少し小さく並べて分ける（2026-12-13 夜・G）
       ['nav.about', 'concept.html'], ['nav.waza', CFG.wazanohito || '#', 'waza'], ['nav.join', 'join.html'],
       ['menu.sponsor', 'join.html#jn-guide'], ['menu.contact', 'contact.html'], ['nav.privacy', 'privacy.html']
     ];
@@ -35,7 +41,9 @@
       btn.setAttribute('aria-label', T('menu.open'));
       gm.innerHTML = '<div class="gm-back" data-gm-close></div><nav class="gm-panel" aria-label="' + T('nav.menu') + '">'
         + '<button type="button" class="gm-close" data-gm-close aria-label="' + T('menu.close') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
-        + '<ul>' + ITEMS.map(function (it) {
+        + '<ul>' + ITEMS.filter(function (it) { return it[2] !== 'marche' || document.documentElement.classList.contains('has-marche'); }).map(function (it) {
+          if (it[2] === 'g') return '<li class="gm-g" role="presentation">' + T(it[0]) + '</li>';
+          if (it[2] === 'sep') return '</ul><ul class="gm-about">';
           var cur = it[1] === here ? ' aria-current="page"' : '';
           var ext = it[2] === 'waza' ? ' target="_blank" rel="noopener" data-waza' : '';
           return '<li' + (it[2] === 'waza' ? ' data-waza' : '') + '><a href="' + it[1] + '"' + cur + ext + '>' + T(it[0]) + '</a></li>';
@@ -1541,6 +1549,7 @@
   var primary = CFG.sheetCsvUrl ? load(CFG.sheetCsvUrl) : Promise.reject();
   primary.catch(function () { return load('data/shops.csv'); })
     .then(function (text) {
+      window.GURURI_CSV_TEXT = text;   // ぐるりマルシェ（marche.js）が、読み直さずに数えられるように（2026-12-13）
       shops = toShops(parseCSV(text));
       if (/[?&]check=search\b/.test(location.search)) setTimeout(runSearchCheck, 300);
       seoAfterLoad();

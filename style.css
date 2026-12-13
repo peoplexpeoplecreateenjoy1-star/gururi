@@ -1101,3 +1101,188 @@ html.omk-open .kini-toast{z-index:230}
 .pz-level button:focus-visible{outline:3px solid rgba(94,154,78,.6);outline-offset:1px}
 .pz-lead{margin:6px 0 8px}
 @media (max-height:600px){.pz-wrap{width:min(300px,100%,36svh)}.pz-level{margin-bottom:6px}.pz-level button{padding:5px 12px}}
+
+/* ===== ぐるりマルシェ・上のタブ（2026-12-13・G） ===== */
+.nav a[hidden],.ft nav a[hidden]{display:none}
+.mk-hero{position:relative;background:#F7F0E4;padding:0 20px 30px;text-align:center;overflow:hidden}
+/* ひさし（マルシェのテント）：テラコッタと生成りのしま、下はまるい波 */
+.mk-hero-awning,.mk-awning{--a:#B85C38;--b:#FBF6EE;height:46px;background:repeating-linear-gradient(90deg,var(--a) 0 34px,var(--b) 34px 68px);
+  -webkit-mask:radial-gradient(17px at 17px 100%,#0000 98%,#000) 0 0/34px 100%;mask:radial-gradient(17px at 17px 100%,#0000 98%,#000) 0 0/34px 100%}
+.mk-hero-awning{margin:0 -20px;height:56px;box-shadow:0 2px 0 rgba(58,42,36,.06)}
+.mk-hero-in{max-width:760px;margin:0 auto;padding-top:22px}
+/* 看板：木の板に、細いひもでつるしたような */
+.mk-board{position:relative;display:inline-block;margin-top:26px;padding:18px 34px 16px;background:#FFFDF8;border:3px solid #3B2C24;border-radius:14px;box-shadow:0 4px 0 #3B2C24}
+.mk-board::before,.mk-board::after{content:"";position:absolute;top:-30px;width:2px;height:30px;background:#3B2C24}
+.mk-board::before{left:22%}.mk-board::after{right:22%}
+.mk-kicker{font-family:var(--maru);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--sub)}
+.mk-title{font-size:clamp(30px,7vw,44px);letter-spacing:.14em;margin-top:2px;color:var(--terra-dk)}
+.mk-sub{font-family:var(--maru);font-weight:700;font-size:clamp(16px,3.8vw,20px);margin-top:20px;color:var(--ink)}
+.mk-lead{font-size:14.5px;color:var(--sub);margin-top:12px;line-height:1.9}
+.mk-sec{max-width:1120px;margin:0 auto;padding:30px 18px 64px}
+.mk-loading{text-align:center;color:var(--sub);padding:24px 0}
+.mk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:34px 24px}
+/* 屋台（お店ひとつ分） */
+.mk-stall{position:relative;background:#fff;border-radius:6px 6px 20px 20px;box-shadow:0 2px 0 rgba(58,42,36,.06),0 8px 22px rgba(58,42,36,.08);display:flex;flex-direction:column;overflow:visible}
+.mk-awning{border-radius:6px 6px 0 0;flex:none}
+.mk-awn-green .mk-awning{--a:#5E9A4E}
+.mk-awn-honey .mk-awning{--a:#D9A441}
+.mk-sign{position:relative;margin:-6px 18px 0;padding:12px 14px 10px;background:#FFFDF8;border:2.5px solid #3B2C24;border-radius:12px;text-align:center;z-index:1;box-shadow:0 3px 0 #3B2C24}
+.mk-name{font-size:18px;letter-spacing:.06em;line-height:1.45;color:var(--ink)}
+.mk-orig{display:block;font:500 12px var(--kaku);color:var(--sub);letter-spacing:.04em;margin-top:2px}
+.mk-meta{font-size:12.5px;color:var(--sub);margin-top:2px}
+.mk-pic{position:relative;aspect-ratio:4/3;margin:14px 14px 0;border-radius:12px;background:#F2DDD0;overflow:hidden;flex:none}
+.mk-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mk-body{padding:14px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.mk-text{font-size:14.5px;line-height:1.85;white-space:pre-line}
+.mk-btns{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:4px}
+.mk-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 18px;border-radius:14px;font:700 15.5px var(--maru);letter-spacing:.05em;text-decoration:none;text-align:center;line-height:1.4;
+  background:var(--terra);color:#fff;box-shadow:0 3px 0 var(--terra-dk)}
+.mk-btn:hover{background:var(--terra-dk);color:#fff}
+.mk-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--terra-dk)}
+.mk-btn svg{width:17px;height:17px;flex:none}
+.mk-btn-2{background:#fff;color:var(--terra-dk);border:2px solid var(--terra);box-shadow:0 3px 0 #E7C9B9}
+.mk-btn-2:hover{background:#FBEDE5;color:var(--terra-dk)}
+.mk-card-link{font-size:13px;color:var(--terra-dk);align-self:center;margin-top:2px}
+.mk-empty{text-align:center;padding:40px 0 10px;display:flex;flex-direction:column;align-items:center;gap:20px;color:var(--sub)}
+.mk-empty[hidden]{display:none}
+.mk-note{text-align:center;font-size:12.5px;color:var(--sub);margin-top:40px;line-height:1.9}
+
+/* ===== 掲載について：ぐるりメンバー／ぐるりメンバープラス（2026-12-13・G） ===== */
+.pl-lead{text-align:center;max-width:640px;margin:22px auto 0;line-height:1.95}
+.pl-wrap{margin-top:26px}
+.pl-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:18px;overflow:hidden;font-size:14.5px;box-shadow:0 1px 3px rgba(58,42,36,.06)}
+.pl-table th,.pl-table td{padding:13px 12px;border-bottom:1px solid #F1E8DC;vertical-align:middle}
+.pl-table tbody tr:last-child th,.pl-table tbody tr:last-child td{border-bottom:0}
+.pl-table thead th{background:#F7F1EA;text-align:center;font-family:var(--maru);font-weight:700;line-height:1.45;padding:14px 8px}
+.pl-table thead th.pl-plus{background:#F2DDD0}
+.pl-table tbody th{text-align:left;font-weight:500;line-height:1.6}
+.pl-table tbody th small,.pl-table td small{display:block;font-size:11.5px;color:var(--sub);font-weight:400}
+.pl-table td{text-align:center;width:31%;line-height:1.55}
+.pl-table td.pl-plus{background:#FCF6F1}
+.pl-name{display:block;font-size:14px}
+.pl-price{display:block;font-size:16px;color:var(--terra-dk);font-weight:900;margin-top:2px}
+.pl-price small{display:inline;font-size:11px;color:var(--sub);font-weight:500}
+.pl-y{color:var(--green);font-weight:900;font-size:20px;line-height:1}
+.pl-n{color:#B9ADA4}
+.pl-soon{display:inline-block!important;margin-top:4px;font-size:11px!important;font-family:var(--maru);font-weight:700!important;color:#7A4A12!important;background:#FAE8CC;border-radius:999px;padding:0 8px}
+.pl-note{font-size:12.5px;color:var(--sub);margin-top:12px;line-height:1.85}
+.pl-links{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px}
+.pl-fair{margin-top:30px;padding:22px 24px;border-radius:20px;background:#E4EEDB;color:#2F5326;text-align:center}
+.pl-fair h3{font-size:18px;letter-spacing:.08em}
+.pl-fair p{margin-top:8px;line-height:1.9;font-size:15px}
+.pl-sub{margin-top:40px}
+.pl-sub h3{font-size:21px;letter-spacing:.08em;text-align:center}
+.pl-sub > p{margin-top:12px;line-height:1.95}
+.pl-sub-lead{text-align:center}
+.pl-once{margin-top:16px}
+@media (max-width:560px){
+  .pl-table{font-size:13.5px}
+  .pl-table th,.pl-table td{padding:11px 8px}
+  .pl-table td{width:30%}
+  .pl-name{font-size:12.5px}
+  .pl-price{font-size:14px}
+}
+
+/* ───── みんなでつくる ぐるり（2026-12-13 夜・G決定） ─────
+   お店をさがすの、クーポンの上に3枚（行ってきました・ニュース・井戸端会議）。スマホは横にすべらせる・パソコンは3枚横並び。
+   色は上の写真の場所のタイルと同じ（黄 #E4B54A・緑 #5E9A4E・水色 #8DB4D4）。件数や順位は出さない */
+.mn{margin:0 0 22px}
+.mn-h{font-family:var(--maru);font-weight:700;font-size:17px;letter-spacing:.08em;margin:0 0 10px;color:var(--ink)}
+.mn-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;margin:0 -24px;padding:2px 24px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mn-row::-webkit-scrollbar{display:none}
+.mn-c{flex:0 0 84%;max-width:360px;scroll-snap-align:start;display:flex;align-items:stretch;min-height:96px;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 1px 0 #E6DCCB,0 4px 14px rgba(58,42,36,.06)}
+.mn-c:hover{color:var(--ink);box-shadow:0 1px 0 #E6DCCB,0 6px 18px rgba(58,42,36,.12)}
+.mn-c:focus-visible{outline:3px solid rgba(94,154,78,.6);outline-offset:2px}
+.mn-pic{flex:0 0 66px;display:flex;align-items:center;justify-content:center}
+.mn-pic svg{width:40px;height:40px}
+.mn-t{flex:1;min-width:0;padding:11px 12px 12px 13px;display:flex;flex-direction:column;justify-content:center}
+.mn-t i{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--terra-dk)}
+.mn-t b{font-family:var(--maru);font-weight:700;font-size:16px;letter-spacing:.06em;white-space:nowrap}
+.mn-p{margin-top:3px;font-size:13px;line-height:1.6;color:var(--sub)}
+.mn-p wbr{display:none}
+.mn-dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.mn-dots span{width:6px;height:6px;border-radius:50%;background:#D9CBBE;transition:background .2s}
+.mn-dots span.is-on{background:var(--terra)}
+@media (min-width:721px){
+  .mn{margin-bottom:26px}
+  .mn-row{overflow:visible;margin:0;padding:2px 0 6px}
+  .mn-c{flex:1 1 0;max-width:none}
+  .mn-pic{flex-basis:92px}
+  .mn-dots{display:none}
+}
+
+/* メニュー（≡）の小見出し */
+.gm-panel li.gm-g{font-size:12px;letter-spacing:.12em;color:var(--sub);padding:16px 8px 4px;border:0}
+/* 帯：ページへ移る入口（行ってきました・ニュース・井戸端会議）は a で、色をカードと合わせる */
+.omk-nav2 a{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:6px;padding:6px 14px 6px 10px;border:1.5px solid #F0CDB8;border-radius:999px;background:#FFF8F2;color:var(--terra-dk);font:inherit;white-space:nowrap;text-decoration:none}
+.omk-nav2 a:focus-visible{outline:3px solid rgba(94,154,78,.6);outline-offset:1px}
+.omk-nav2 [data-strip="visit"]{background:#FBF3DC;border-color:#E9CF8A;color:#6E5210}
+.omk-nav2 [data-strip="news"]{background:#E9F2E4;border-color:#BBD6AF;color:#3E6B33}
+.omk-nav2 [data-strip="ido"]{background:#E7F0F7;border-color:#B9D0E2;color:#2F5876}
+
+/* ───── 3つのページ（visit.html・news.html・idobata.html） ───── */
+.mnp-hero{text-align:center;padding:0 20px 28px;background:var(--kinari)}
+.mnp-band{height:10px;margin:0 -20px 22px}
+.mnp-ic{width:64px;height:64px;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px}
+.mnp-ic svg{width:40px;height:40px}
+.mnp-k{margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--terra-dk)}
+.mnp-title{margin:2px 0 10px;font-family:var(--maru);font-weight:900;font-size:30px;letter-spacing:.12em}
+.mnp-lead{max-width:34em;margin:0 auto;font-size:15px;line-height:1.9;color:var(--sub)}
+.mnp-sec{max-width:760px;margin:0 auto;padding:26px 20px 64px}
+.mnp-cta{text-align:center;margin:18px 0 0}
+.mnp-cta .btn[aria-disabled="true"]{background:#CFC3B8;pointer-events:none}
+.mnp-small{font-size:12.5px;color:var(--sub);margin:10px 0 0;line-height:1.7}
+.mnp-empty{text-align:center;font-family:var(--maru);font-weight:700;font-size:17px;letter-spacing:.06em;color:var(--sub);padding:36px 12px;background:#fff;border-radius:18px;border:1.5px dashed var(--line)}
+.mnp-back{text-align:center;margin-top:28px;font-size:14px}
+.mnp-note{font-size:12.5px;color:var(--sub);text-align:center;margin:0 0 14px}
+/* 行ってきました */
+.vs-list{display:grid;gap:16px}
+.vs-c{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 #E6DCCB}
+.vs-pics{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#EFE8E4}
+.vs-pics::-webkit-scrollbar{display:none}
+.vs-pics img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start;display:block}
+.vs-pics.n2 img,.vs-pics.n3 img{flex-basis:86%}
+.vs-b{padding:14px 16px 16px}
+.vs-shop{margin:0;font-family:var(--maru);font-weight:700;font-size:16px;letter-spacing:.04em}
+.vs-shop a{color:var(--ink);text-decoration:none}
+.vs-text{margin:8px 0 10px;font-size:15px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.vs-by{margin:0;font-size:13px;color:var(--sub)}
+.vs-by a{margin-left:8px;white-space:nowrap;display:inline-block}
+.vs-filter{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#FBF3DC;font-size:14px}
+@media (min-width:721px){.vs-list{grid-template-columns:1fr 1fr;align-items:start}}
+/* ニュース */
+.nw-list{display:grid;gap:16px}
+.nw-c{background:#fff;border-radius:18px;padding:18px 18px 20px;box-shadow:0 1px 0 #E6DCCB}
+.nw-d{margin:0;font-size:13px;color:var(--sub);letter-spacing:.04em}
+.nw-t{margin:4px 0 8px;font-family:var(--maru);font-weight:700;font-size:19px;letter-spacing:.06em;line-height:1.5}
+.nw-body{font-size:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.nw-c img{display:block;width:100%;border-radius:12px;margin:12px 0 0}
+.nw-link{margin:12px 0 0}
+/* 井戸端会議 */
+.id-next{background:#fff;border-radius:20px;padding:22px 18px;text-align:center;box-shadow:0 1px 0 #E6DCCB;border-top:8px solid #8DB4D4}
+.id-next h2{margin:0 0 8px;font-size:14px;letter-spacing:.12em;color:var(--sub)}
+.id-when{margin:0;font-family:var(--maru);font-weight:900;font-size:24px;letter-spacing:.06em;line-height:1.5}
+.id-theme{margin:10px 0 0;font-size:15px;line-height:1.8;white-space:pre-wrap}
+.id-more{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;margin-top:16px;font-size:14px}
+.id-rules{margin-top:26px;background:#E7F0F7;border-radius:20px;padding:20px 20px 10px}
+.id-rules h2{margin:0 0 10px;font-family:var(--maru);font-size:18px;letter-spacing:.1em}
+.id-rules ul{margin:0;padding:0;list-style:none}
+.id-rules li{position:relative;padding:0 0 12px 22px;font-size:15px;line-height:1.8}
+.id-rules li::before{content:"";position:absolute;left:4px;top:.75em;width:8px;height:8px;border-radius:50%;background:#5F86A6}
+
+/* メニュー：ぐるりについて から下（説明のページ）は、淡い枠の中に少し小さく並べて分ける（2026-12-13 夜・G） */
+.gm-panel ul.gm-about{margin-top:18px;padding:4px 14px;background:#EFE8E4;border-radius:16px}
+.gm-panel ul.gm-about li:last-child{border-bottom:0}
+.gm-panel ul.gm-about li a{padding:11px 2px;font-size:14.5px;font-weight:500;color:var(--sub)}
+.gm-panel ul.gm-about li a[aria-current="page"],.gm-panel ul.gm-about li a:hover{color:var(--terra)}
+
+/* カードとページの写真（行ってきました・ニュース。2026-12-13 夜・G の写真） */
+.mn-pic.is-photo{position:relative;flex-basis:84px;background:#EFE8E4}
+.mn-pic.is-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mn-badge{position:absolute;left:6px;bottom:6px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(58,42,36,.25)}
+.mn-badge svg{width:19px;height:19px}
+@media (min-width:721px){.mn-pic.is-photo{flex-basis:110px}}
+.mnp-photo{max-width:760px;margin:0 auto -34px;padding:18px 0 0;position:relative}
+.mnp-photo img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:20px}
+.mnp-photo + .mnp-ic{position:relative;box-shadow:0 0 0 5px var(--kinari)}
+@media (max-width:720px){.mnp-photo img{aspect-ratio:16/9}}
