@@ -52,6 +52,33 @@
       var a = e.target.closest('.mn-c'); if (a) ga('minna_card', { link_type: a.getAttribute('data-mn') });
     });
   }
+  /* ───── 「近くのお店を見てみる」など #shops へのリンク：カード3枚は飛ばして、ぐるりクーポンがいちばん上に来るところへ（2026-12-13 夜・G） ─────
+     クーポンの帯が出ていないときは「お店をさがす」の見出しへ。お店の一覧の背景の色づけ（app.js）が #shops の section を使うので、id はそのまま */
+  if (page === 'index') {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var shopsTop = function () {
+      var b = document.getElementById('cp-banner');
+      return b && !b.hidden ? b : document.querySelector('.shops-hd');
+    };
+    var toShops = function (smooth) {
+      var t = shopsTop(); if (!t) return;
+      t.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' });
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+      var h = a.getAttribute('href');
+      if (h !== '#shops' && h !== 'index.html#shops') return;
+      e.preventDefault();
+      try { history.pushState(null, '', location.pathname + location.search + '#shops'); } catch (er) {}
+      toShops(true);
+    });
+    if (location.hash === '#shops' && !/[?&]shop=/.test(location.search)) {
+      var once = function () { toShops(false); };
+      setTimeout(once, 0);
+      document.addEventListener('gururi:shops', function () { setTimeout(once, 50); }, { once: true });
+    }
+  }
+
   if (['visit', 'news', 'idobata'].indexOf(page) < 0) return;
 
   /* ───── データ ───── */

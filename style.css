@@ -1313,3 +1313,6 @@ html.has-marche .nav [data-no-marche]{display:none}
   .mn-row{padding:4px 0 10px;margin:0;gap:20px}
   .mn-c{flex:1 1 0;max-width:none}
 }
+
+/* 「近くのお店を見てみる」の行き先（クーポンの帯・お店をさがすの見出し）の上に、少し余白 */
+#cp-banner,.shops-hd{scroll-margin-top:12px}
