@@ -1547,9 +1547,14 @@
     });
   }
 
-  var primary = CFG.sheetCsvUrl ? load(CFG.sheetCsvUrl) : Promise.reject();
+  // 2026-12-13 夜：ページを移るたびにお店のデータを読み直して待たせないよう、この画面を開いているあいだ（30分まで）は
+  // 一度読んだデータを使う（おみくじ・パズルのページがすぐ開くように）。トップは毎回新しく読む
+  var CSV_KEY = 'gururi_csv', csvOnTop = document.body.getAttribute('data-page') === 'index', cachedCsv = null;
+  if (!csvOnTop) { try { var cc = JSON.parse(sessionStorage.getItem(CSV_KEY) || 'null'); if (cc && Date.now() - cc.t < 30 * 60e3 && cc.text) cachedCsv = cc.text; } catch (e) {} }
+  var primary = cachedCsv ? Promise.resolve(cachedCsv) : (CFG.sheetCsvUrl ? load(CFG.sheetCsvUrl) : Promise.reject());
   primary.catch(function () { return load('data/shops.csv'); })
     .then(function (text) {
+      if (text !== cachedCsv) { try { sessionStorage.setItem(CSV_KEY, JSON.stringify({ t: Date.now(), text: text })); } catch (e) {} }
       window.GURURI_CSV_TEXT = text;   // ぐるりマルシェ（marche.js）が、読み直さずに数えられるように（2026-12-13）
       shops = toShops(parseCSV(text));
       if (/[?&]check=search\b/.test(location.search)) setTimeout(runSearchCheck, 300);

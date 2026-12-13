@@ -1348,3 +1348,16 @@ html.has-marche .nav [data-no-marche]{display:none}
 }
 html:not([lang="ja"]) .c-hero h1{font-size:clamp(24px,3.4vw,36px)}
 #game:has(.omk-inline:not([hidden])) > .mnp-small{display:none}
+
+/* 間をつめる（2026-12-13 夜・G）
+   ・行ってきました・ニュース・井戸端会議：上の説明と、下の中身のあいだ
+   ・掲載について：つづくまとまり（「こんなお悩みは」→「ぐるりができること」など）のあいだ */
+.mnp-hero{padding-bottom:16px}
+.mnp-sec{padding-top:6px}
+.jn-sec + .jn-sec{padding-top:24px}
+@media (max-width:720px){.jn-sec + .jn-sec{padding-top:8px}.jn-sec:has(+ .jn-sec){padding-bottom:28px}}
+/* ぐるりについて（スマホ）：「いつもの道に、寄り道をひとつ。」を、下のロゴ・文と同じ左にそろえる */
+@media (max-width:720px){
+  .c-hero-in{justify-content:flex-start}
+  .c-hero h1{width:100%;text-align:left}
+}

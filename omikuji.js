@@ -323,12 +323,13 @@
   document.addEventListener('gururi:shops', function () {
     if (INLINE || pendingOpen) { pendingOpen = false; open(); }
   });
+  if (INLINE && window.GURURI_SHOPS) open();   // お店のデータを先に読み終えていたとき
 })();
 
 // スライドパズルは、開くときにはじめて読み込む（2026-12-08・G「重くなるのは避けたい」）。
 // ページを開くたびに puzzle.js を読まなくてよいように。puzzle.js を直したら、ここの版の数字も上げる。
 (function () {
-  var SRC = 'puzzle.js?v=20261213a';
+  var SRC = 'puzzle.js?v=20261213b';
   var onIndex = document.body.getAttribute('data-page') === 'index';
   var HERE = document.body.getAttribute('data-page') === 'puzzle';   // 2026-12-13 夜：パズルのページ（puzzle.html）
   var loading = null;
@@ -351,5 +352,6 @@
   document.addEventListener('gururi:shops', function () {   // パズルのページで、お店を読み込んだら開く
     if (HERE) openIt();
   });
+  if (HERE && window.GURURI_SHOPS) openIt();
 })();
 
