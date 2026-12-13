@@ -1271,9 +1271,10 @@ html.omk-open .kini-toast{z-index:230}
 .id-rules li::before{content:"";position:absolute;left:4px;top:.75em;width:8px;height:8px;border-radius:50%;background:#5F86A6}
 
 /* メニュー：ぐるりについて から下（説明のページ）は、淡い枠の中に少し小さく並べて分ける（2026-12-13 夜・G） */
-.gm-panel ul.gm-about{margin-top:18px;padding:4px 14px;background:#EFE8E4;border-radius:16px}
+.gm-panel ul.gm-about{margin-top:18px;padding:2px 16px;background:#F1EAE3;border-radius:16px}
 .gm-panel ul.gm-about li:last-child{border-bottom:0}
-.gm-panel ul.gm-about li a{padding:11px 2px;font-size:14.5px;font-weight:500;color:var(--sub)}
+/* 2026-12-13 夜・G：付属に見えないよう、文字は上と同じ大きさ・太さ・色に。淡い枠で区分けだけ分かるように */
+.gm-panel ul.gm-about li a{padding:14px 2px;font-size:16px;font-weight:700;color:var(--ink)}
 .gm-panel ul.gm-about li a[aria-current="page"],.gm-panel ul.gm-about li a:hover{color:var(--terra)}
 
 /* カードとページの写真（行ってきました・ニュース。2026-12-13 夜・G の写真） */
@@ -1325,7 +1326,14 @@ html.has-marche .nav [data-no-marche]{display:none}
 .omk-inline .omk-box{width:min(440px,100%);max-height:none;margin:0 auto;opacity:1;transform:none;background:#fff;box-shadow:0 1px 0 #E6DCCB,0 6px 20px rgba(58,42,36,.06)}
 .pz.omk-inline .omk-box{background:radial-gradient(120% 80% at 50% 0%,#FFF8EE 0%,#fff 60%)}
 /* 帯：いまのページの項目は、少し濃く */
-.omk-nav2 a[aria-current="page"]{border-width:2px;font-weight:900;box-shadow:inset 0 -2px 0 rgba(58,42,36,.12)}
+/* 帯：いまのページの項目は、その項目の色のまま少し濃く（2026-12-13 夜・G：上のタブの「いまのページ」のオレンジの下線が、帯にもかかっていたのを直す） */
+.omk-nav2 a{box-shadow:0 2px 0 rgba(58,42,36,.12)}
+.nav .omk-nav2 a[data-strip][aria-current="page"]{border-width:2px;font-weight:900}
+.nav .omk-nav2 a[data-strip="visit"][aria-current="page"]{background:#F6E6B4;border-color:#C9A24A}
+.nav .omk-nav2 a[data-strip="news"][aria-current="page"]{background:#D9EACF;border-color:#7FAF6E}
+.nav .omk-nav2 a[data-strip="ido"][aria-current="page"]{background:#D5E5F2;border-color:#7EA3C2}
+.nav .omk-nav2 a[data-strip="omikuji"][aria-current="page"]{background:#F4D9B0;border-color:#C99450}
+.nav .omk-nav2 a[data-strip="puzzle"][aria-current="page"]{background:#D3E5C6;border-color:#7FAF6E}
 /* × などに、指で押したあと緑の枠が残らないように（キーボードで動かしたときだけ枠を出す） */
 .omk-x:focus:not(:focus-visible),.omk-btn:focus:not(:focus-visible),.gr-act:focus:not(:focus-visible){outline:none}
 
