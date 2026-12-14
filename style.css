@@ -1406,3 +1406,15 @@ html[lang="ja"] .town-lead,html[lang="ja"] .town-list h3,html[lang="ja"] .town-l
   .home-town h2{font-size:21px}
   .home-town p{font-size:15px}
 }
+
+/* 2026-12-14b：運営者のカードは絵なし（G）。間を詰める */
+.tcard-one{display:block;text-align:center;max-width:640px;padding:40px 40px 34px}
+.tcard-one .t-links{justify-content:center}
+.town{padding-top:48px}
+@media (max-width:760px){
+  .tcard-one{padding:30px 22px 26px}
+  .town{padding-top:20px}
+}
+/* 2026-12-14c：運営者のリンクは縦に2つ（G） */
+.tcard-one .t-links{flex-direction:column;align-items:center;gap:2px;margin-top:12px !important}
+
