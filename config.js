@@ -20,7 +20,6 @@ window.GURURI_CONFIG = {
   contactForms: { listing: "https://docs.google.com/forms/d/e/1FAIpQLSfdMa8aA5nn5EDFijTpxJwlCVVUxTxnHaRNCn2i6mzQHG5xKg/viewform?usp=pp_url&entry.1301850130=%E6%8E%B2%E8%BC%89%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6", sponsor: "https://docs.google.com/forms/d/e/1FAIpQLSfdMa8aA5nn5EDFijTpxJwlCVVUxTxnHaRNCn2i6mzQHG5xKg/viewform?usp=pp_url&entry.1301850130=%E5%8D%94%E8%B3%9B%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6", other: "https://docs.google.com/forms/d/e/1FAIpQLSfdMa8aA5nn5EDFijTpxJwlCVVUxTxnHaRNCn2i6mzQHG5xKg/viewform?usp=pp_url&entry.1301850130=%E3%81%9D%E3%81%AE%E3%81%BB%E3%81%8B" },
   contactFallback: "https://ykt5da.s.gy/ask-torimich",
   torimichHome: "https://ykt5da.s.gy/torimich-explore",
-  latteInstagram: "https://ykt5da.s.gy/seibu-cafe",
 
   // 「わざのひと」への案内（上のメニューと、ページ下の紹介）を出すかどうか。
   // 出すときは false を true に書き換えるだけ（2026-11-20・G決定：わざのひとが整うまで隠す）
