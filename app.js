@@ -521,6 +521,42 @@
     return v || s[field];
   }
 
+  /* 紹介文を畳む（2026-12-15・G：2週間の試し。UI・UXの点検 12/14 の案）
+     ・カードの紹介文を TEXT_CLAMP 行までにし、続きは「続きを読む」で開く（もう一度押すと閉じる）
+     ・確かめる数字：お店をさがすの75%まで見た割合／お店へのリンクが押された回数／text_more（shop_name）
+     ・やめるときは TEXT_CLAMP を 0 にする（全文が出る今までの形に戻る） */
+  var TEXT_CLAMP = 4;
+  function setupTextMore(root) {
+    if (!TEXT_CLAMP || !root) return;
+    root.querySelectorAll('.text-wrap').forEach(function (w) {
+      var p = w.querySelector('.text'), b = w.querySelector('.text-more');
+      if (!p || !b || b.getAttribute('aria-expanded') === 'true') return;
+      p.classList.add('is-clamp');
+      b.hidden = p.scrollHeight <= p.clientHeight + 2;
+    });
+  }
+  function openText(w, open) {
+    var p = w.querySelector('.text'), b = w.querySelector('.text-more');
+    if (!p || !b) return;
+    p.classList.toggle('is-clamp', !open);
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.textContent = T(open ? 'text.less' : 'text.more');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.text-more');
+    if (!b) return;
+    var w = b.closest('.text-wrap'), open = b.getAttribute('aria-expanded') !== 'true';
+    openText(w, open);
+    if (open) {
+      var c = b.closest('article'), si = c ? Number(c.getAttribute('data-shop-i')) : -1;
+      try { if (typeof gtag === 'function') gtag('event', 'text_more', { shop_name: shops[si] ? shops[si].name : '' }); } catch (x) {}
+    } else {
+      var art = b.closest('article'); if (art && art.getBoundingClientRect().top < 0) art.scrollIntoView({ block: 'start' });
+    }
+  });
+  var clampTimer;
+  window.addEventListener('resize', function () { clearTimeout(clampTimer); clampTimer = setTimeout(function () { setupTextMore(document.getElementById('shop-grid')); }, 200); });
+
   function card(s) {
     var st = STYLE[s.genre];
     var sub = loc(s, 'sub'), kind = loc(s, 'kind'), text = loc(s, 'text');
@@ -569,7 +605,9 @@
     if (nameTr && nameTr !== s.name) h += '<p class="origname" lang="ja">' + esc(s.name) + '</p>';
     if (sub) h += '<p class="subname">' + esc(sub) + '</p>';
     h += '<p class="meta">' + esc(kind || W(s.genre)) + (place ? '｜' + place : '') + '</p>';
-    if (text) h += '<p class="text">' + esc(text) + '</p>';
+    // 2026-12-15（UI・UXの点検・G：2週間の試し）：紹介文は4行までにして「続きを読む」で開く。4行に収まるときはボタンを出さない
+    if (text) h += '<div class="text-wrap"><p class="text' + (TEXT_CLAMP ? ' is-clamp' : '') + '">' + esc(text) + '</p>' +
+      (TEXT_CLAMP ? '<button type="button" class="text-more" aria-expanded="false" hidden>' + esc(T('text.more')) + '</button>' : '') + '</div>';
     if (info.length) h += '<ul class="info">' + info.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
     // お客様対応の備考は、日本語以外のときだけ出す（「歓迎」などの表示はしない）
     if (I18N.lang !== 'ja' && s.abroad !== 'no') {
@@ -896,6 +934,7 @@
     if (key !== batchKey) { batchKey = key; batches = FIRST_BATCHES; }
     var tiles = layoutTiles(list, batches);
     grid.innerHTML = tiles.html;
+    setupTextMore(grid);
     shownCount = tiles.shown;
     spWatch(grid);
     setupSliders();
@@ -1501,6 +1540,7 @@
     if (qIn && qIn.value) { qIn.value = ''; state.q = ''; if (qX) qX.hidden = true; }
     render();
     var el = revealShop(i); if (!el) return;
+    var tw = el.querySelector && el.querySelector('.text-wrap'); if (tw) openText(tw, true);   // 送るリンクで来た方には、紹介文を全部見せる
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setTimeout(function () {
       el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });

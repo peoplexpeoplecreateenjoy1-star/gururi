@@ -1418,3 +1418,30 @@ html[lang="ja"] .town-lead,html[lang="ja"] .town-list h3,html[lang="ja"] .town-l
 /* 2026-12-14c：運営者のリンクは縦に2つ（G） */
 .tcard-one .t-links{flex-direction:column;align-items:center;gap:2px;margin-top:12px !important}
 
+
+/* 2026-12-15：UI・UXの点検（12/14）の直し */
+/* ③ 掲載についての申し込みの帯：ブランドの決まりどおりテラコッタの地に白（コントラスト 4.5 以上） */
+.cta-in{background:var(--terra)}
+/* ⑤ ぐるりについて の小見出しの色（小さな文字は濃いテラコッタ） */
+.t-role{color:var(--terra-dk)}
+/* ② スマホの最初の画面の一行を読みやすく（2行になってもよい） */
+@media (max-width:720px){.hero-copy h1 .h1-kicker{font-size:13px;letter-spacing:.02em;line-height:1.5}}
+/* ① パソコンでは2段目の帯を折り返して、全部見えるように（横に送れないマウスでも見つけられる） */
+@media (min-width:900px){
+  .omk-nav2{flex-wrap:wrap;overflow-x:visible;row-gap:8px}
+  .omk-nav2,.omk-nav2.has-more,.omk-nav2.has-less,.omk-nav2.has-less.has-more,.omk-nav2.has-less:not(.has-more){-webkit-mask-image:none;mask-image:none}
+}
+/* ④ 押す場所を44px以上に */
+.omk-nav2 button{min-height:44px}
+@media (max-width:720px){.hd-in .lang{min-height:44px}.menu-btn{width:44px;height:44px}}
+.ft-cols ul{row-gap:0}
+.ft-cols a{display:inline-flex;align-items:center;min-height:36px;padding:0 2px}
+@media (max-width:720px){.ft-cols ul{row-gap:0}}
+/* ⑤ 英語・韓国語・中国語では、日本語の言葉の一覧（ことばから）を出さない（押すと日本語で検索するため） */
+html:not([lang="ja"]) .ft-words{display:none}
+
+/* 2026-12-15：紹介文を4行で畳む（2週間の試し。app.js の TEXT_CLAMP） */
+.text.is-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+.text-more{display:inline-flex;align-items:center;min-height:44px;margin:0 0 2px;padding:0 2px;border:0;background:none;color:var(--terra-dk);font-family:var(--maru);font-weight:700;font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
+.text-more[hidden]{display:none}
+.text-more:focus-visible{outline:3px solid rgba(94,154,78,.6);outline-offset:2px;border-radius:4px}
