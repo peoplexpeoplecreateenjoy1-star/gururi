@@ -1,0 +1,46 @@
+<svg viewBox="0 0 640 210" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 202c90-18 150 4 240-6s150-18 240-6 120 10 160 2" stroke="#B85C38" stroke-width="12"/>
+<path d="M0 202c90-18 150 4 240-6s150-18 240-6 120 10 160 2" stroke="#F7F2EA" stroke-width="2" stroke-dasharray="6 9"/>
+<g stroke="#3A2A24" stroke-width="2.4">
+<!-- お店（日よけ） -->
+<path d="M30 112h78v62H30z" fill="#fff"/>
+<path d="M24 112l8-20h74l8 20z" fill="#fff"/>
+<path d="M44 92l-4 20M60 92v20M76 92v20M92 92l4 20" stroke="#B85C38" stroke-width="4"/>
+<path d="M44 140h22v34H44z" fill="#F2DDD0"/>
+<path d="M80 136h16v14H80z" fill="#E4B54A" stroke-width="2"/>
+<!-- パン屋さん -->
+<path d="M132 128h58v46h-58z" fill="#fff"/>
+<path d="M126 130l35-28 35 28" fill="#fff"/>
+<circle cx="161" cy="120" r="7" fill="#F2DDD0"/>
+<path d="M150 148h20v26h-20z" fill="#fff"/>
+<path d="M176 146h10v12h-10z" fill="#E4B54A" stroke-width="2"/>
+<!-- 高校（時計と旗） -->
+<path d="M226 100h120v74H226z" fill="#fff"/>
+<path d="M266 76h40v24h-40z" fill="#fff"/>
+<circle cx="286" cy="88" r="7" fill="#F7F2EA"/>
+<path d="M286 84v4l3 2" stroke-width="1.8"/>
+<path d="M240 116h16v14h-16zM262 116h16v14h-16zM294 116h16v14h-16zM316 116h16v14h-16zM240 140h16v14h-16zM316 140h16v14h-16z" fill="#E2EEDC" stroke-width="1.8"/>
+<path d="M274 148h24v26h-24z" fill="#F2DDD0"/>
+<path d="M356 174V60" />
+<path d="M356 62h22l-6 7 6 7h-22" fill="#5E9A4E" stroke="#5E9A4E"/>
+<path d="M262 154h8v10h-8z" fill="#E4B54A" stroke-width="1.6"/>
+<!-- 大学（屋根と柱） -->
+<path d="M398 110l58-30 58 30z" fill="#fff"/>
+<path d="M404 110h104v12H404z" fill="#fff"/>
+<path d="M416 122v46M436 122v46M476 122v46M496 122v46" />
+<path d="M450 140h12v28h-12z" fill="#F2DDD0"/>
+<path d="M398 168h116v6H398z" fill="#fff"/>
+<circle cx="456" cy="98" r="5" fill="#F7F2EA"/>
+<path d="M482 142h8v10h-8z" fill="#E4B54A" stroke-width="1.6"/>
+<!-- まちの施設 -->
+<path d="M548 118h76v56h-76z" fill="#fff"/>
+<path d="M548 118h76v14h-76z" fill="#5E9A4E" stroke="#3A2A24"/>
+<path d="M560 146h52v28h-52z" fill="#CFE3EE" stroke-width="2"/>
+<path d="M586 146v28" stroke-width="2"/>
+<path d="M600 136h10v8h-10z" fill="#E4B54A" stroke-width="1.6"/>
+</g>
+<circle cx="208" cy="150" r="13" fill="#5E9A4E"/><path d="M208 163v12" stroke="#3A2A24" stroke-width="2.4"/>
+<circle cx="380" cy="146" r="11" fill="#8DB46E"/><path d="M380 157v17" stroke="#3A2A24" stroke-width="2.4"/>
+<circle cx="530" cy="152" r="10" fill="#5E9A4E"/><path d="M530 162v12" stroke="#3A2A24" stroke-width="2.4"/>
+<circle cx="120" cy="40" r="5" fill="#D46A3C"/><circle cx="420" cy="34" r="4" fill="#E4B54A"/><circle cx="560" cy="58" r="5" fill="#5E9A4E"/>
+</svg>

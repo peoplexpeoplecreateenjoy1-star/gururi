@@ -546,7 +546,7 @@
     if (s.coupon) badge += '<span class="cp-tag">' + TICKET + '<span>' + esc(T('coupon.tag')) + '</span></span>';
     var ctrl = '';
     if (s.photos.length > 1) {
-      // 前後の写真ボタンと、何枚目かの点（2026-11-20・ラテさんの意見：見逃した写真をすぐ見返せるように）
+      // 前後の写真ボタンと、何枚目かの点（2026-11-20：見逃した写真をすぐ見返せるように）
       ctrl = '<button type="button" class="ph-nav ph-prev" aria-label="' + esc(T('photo.prev')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
         + '<button type="button" class="ph-nav ph-next" aria-label="' + esc(T('photo.next')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'
         + '<span class="ph-dots" aria-hidden="true">' + s.photos.map(function (p, i) { return '<i' + (i === 0 ? ' class="is-on"' : '') + '></i>'; }).join('') + '</span>';
@@ -557,7 +557,7 @@
     var place = s.city
       ? '<a class="map-link" href="' + esc(mapUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(T('map.aria', { name: s.name, city: W(s.city) })) + '">' + PIN + esc(W(s.city)) + '</a>'
       : '';
-    // このお店を家族や友だちに送る（2026-11-20・ラテさんの提案：「あの人と行きたいな」で誘いやすく）。矢印のマーク
+    // このお店を家族や友だちに送る（2026-11-20：「あの人と行きたいな」で誘いやすく）。矢印のマーク
     // 気になる（2026-12-03・G）：しおりの印と、押した人の数（Instagramの「いいね」の数のように。0のときは数を出さない）。右に「送る」
     //   写真の右上は、季節の飾り（12月のリボンなど）と重なるので使わない
     var kOn = kiniHas(s.name);
@@ -1333,7 +1333,7 @@
         '</dl>' +
         '<p class="cp-show">' + esc(T('coupon.show')) + '</p>' +
       '</div>' +
-      // 使い方（いつ・どうやって）2026-12-06：ラテさんの意見。スクショ・ぐるりのInstagramのストーリーでもOK。予約のあるお店もないお店も同じ書き方。予約のあるお店もないお店も同じ書き方
+      // 使い方（いつ・どうやって）2026-12-06：スクショ・ぐるりのInstagramのストーリーでもOK。予約のあるお店もないお店も同じ書き方。予約のあるお店もないお店も同じ書き方
       '<div class="cp-how"><h3>' + esc(T('coupon.how')) + '</h3><ol>' +
         '<li><b>' + esc(T('coupon.whenH')) + '</b><span>' + esc(T('coupon.when')) + '</span></li>' +
         '<li><b>' + esc(T('coupon.wayH')) + '</b><span>' + esc(T('coupon.way')) + '</span>' +
