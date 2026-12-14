@@ -1,43 +1,537 @@
-公開,店名,サブ名,ジャンル,種類,市,紹介文,くわしい情報,タグ,リンク1の名前,リンク1のURL,リンク2の名前,リンク2のURL,写真
+公開,店名,サブ名,ジャンル,種類,市,紹介文,くわしい情報,タグ,リンク1の名前,リンク1のURL,リンク2の名前,リンク2のURL,写真,トップの写真,地図のURL,サブ名_en,種類_en,紹介文_en,くわしい情報_en,サブ名_ko,種類_ko,紹介文_ko,くわしい情報_ko,サブ名_zh,種類_zh,紹介文_zh,くわしい情報_zh,海外の方の対応,お客様対応の備考,お客様対応の備考_en,お客様対応の備考_ko,お客様対応の備考_zh,店名_en,クーポン,クーポンの特典,クーポンの条件,クーポンの特典_en,クーポンの条件_en,クーポンの特典_ko,クーポンの条件_ko,クーポンの特典_zh,クーポンの条件_zh,新着・更新,新着・更新の日,並び順,お店からの最終更新日,おすすめのお店1,おすすめのひとこと1,おすすめのお店2,おすすめのひとこと2,おすすめのお店3,おすすめのひとこと3,おすすめのひとこと1_en,おすすめのひとこと1_ko,おすすめのひとこと1_zh,おすすめのひとこと2_en,おすすめのひとこと2_ko,おすすめのひとこと2_zh,おすすめのひとこと3_en,おすすめのひとこと3_ko,おすすめのひとこと3_zh,おみくじ,パズル,パズルの写真
 公開,mao-chai.cafe,,パン・お菓子,お菓子,西東京市,"卵を使わないお菓子のテイクアウト専門店です。
 大人になってから卵アレルギーになり、ノンエッグでお菓子を作り始めました。
 卵アレルギーの方はもちろん、いつもよりちょっとヘルシーなお菓子が食べたい方、ぜひmao-chai.cafeにいらしてください。
-11月中旬からはレープクーヘンの販売が始まります！",,,Instagram,https://www.instagram.com/mao_chai.cafe,,,
+レープクーヘンなどのクリスマス菓子もご用意しております！",,,Instagram,https://www.instagram.com/mao_chai.cafe,,,"mao-chai.cafe/Screenshot_20261016-150902_Gallery - mao m.jpg
+mao-chai.cafe/Screenshot_20261016-150354_Gallery - mao m.jpg
+mao-chai.cafe/20261118-224004-3.jpg
+mao-chai.cafe/IMG_6019.jpg
+mao-chai.cafe/IMG_6020.jpg","mao-chai.cafe/Screenshot_20261016-150902_Gallery - mao m.jpg
+mao-chai.cafe/Screenshot_20261016-150354_Gallery - mao m.jpg
+mao-chai.cafe/IMG_6019.jpg
+mao-chai.cafe/IMG_6020.jpg",https://maps.app.goo.gl/UsU1YksAbPNzNkaHA,,sweets,"This is a take-out specialty shop for egg-free sweets.
+
+I developed an egg allergy as an adult, and started making egg-free sweets.
+
+Whether you have an egg allergy or simply want a slightly healthier treat, please visit mao-chai.cafe.
+
+We also have Christmas sweets such as gingerbread available!",,,과자,"계란을 사용하지 않는 과자의 테이크 아웃 전문점입니다.
+어른이 되고 나서 알 알레르기가 되어, 논에그로 과자를 만들기 시작했습니다.
+계란 알레르기 분은 물론, 평소보다 조금 건강한 과자가 먹고 싶은 분, 꼭 mao-chai.cafe에 오세요.
+강간 쿠헨 등의 크리스마스 과자도 준비하고 있습니다!",,,糖果,"這是一家專營無蛋甜點的外帶店。
+
+成年後對雞蛋過敏，於是開始製作無蛋甜點。
+
+無論您是對雞蛋過敏，還是只是想吃點更健康的甜點，都歡迎參觀 mao-chai.cafe。
+
+我們還提供聖誕甜點，例如薑餅！",,可能,,,,,,,,,,,,,,,更新,2026/12/01,1,2026/12/01,,,,,,,,,,,,,,,,,参加,
 公開,soeur,ベーグルカフェ,食事・カフェ,カフェ,西東京市,"ベーグル、ベーグルサンド、キャロットケーキ、焼き菓子、ベーグル屋が作るバインミーサンド（月に1.2回）月1でラテアート教室も開催！
 西東京市の中町でベーグル屋を10年間やっていて、そのベーグル屋がひばりヶ丘にカフェをオープンしました。
 駐輪場の併設はありませんので、あらかじめ駅の方の駐輪場をご利用になった上でお越しください。","西東京市ひばりが丘2-13-21
 ひばりヶ丘駅から徒歩6分ほど
 営業時間 11:00〜17:00
-定休日 月・火・金",,Instagram,https://www.instagram.com/soeur_cafe,,,
-公開,橋本商店,,雑貨・ギフト,小売業,西東京市,ハンドメイドの帆布バッグと婦人靴の販売を行っております。お客様のご要望に合う商品をご提案しますのでお気軽にお声掛けください。,,,Instagram,https://www.instagram.com/hashimoto.shouten,,,
-公開,ChanQ Coffee,ちゃんく,雑貨・ギフト,コーヒー焙煎店,西東京市,コーヒー初心者大歓迎。コーヒー豆の種類も豊富でそれぞれの豆のドリップバッグもご用意してます。コーヒーに詳しくない方でも丁寧に説明するので気軽にいらっしてください。贈る相手やご予算を伝えていただければ、おひとりおひとりに寄り添いながら、ぴったりの一杯やギフトをお選びします。,,,公式サイト,https://chanqcoffee.com/,,,
-公開,こはるびより,ふぉとスタジオ,暮らし,フォトスタジオ,新座市,"こはるびよりふぉとスタジオは、西武池袋線ひばりヶ丘駅北口から徒歩8分。
-赤ちゃんの成長記録や七五三、成人式、ご家族写真、大切なわんちゃん・ねこちゃんとの撮影まで幅広く対応。
-プライベート感のある空間で、人見知りやイヤイヤ期のお子さまも安心。大切な時間を写真というかたちで、そっと未来へ残します。",,,Instagram,https://www.instagram.com/koharubiyoriphoto.tsugumi,,,
+定休日 月・火・金",,Instagram,https://www.instagram.com/soeur_cafe,,,"soeur/IMG_5926.jpeg, soeur/IMG_5930.jpg, soeur/IMG_5934.jpg, soeur/038A697C-7404-484D-9CFF-0C1ABE0F6331.jpg, soeur/IMG_4454.JPG","soeur/IMG_5926.jpeg, soeur/IMG_5930.jpg, soeur/IMG_5934.jpg, soeur/038A697C-7404-484D-9CFF-0C1ABE0F6331.jpg, soeur/IMG_4454.JPG",https://maps.app.goo.gl/Z123kZuqySfKuGiA8,Bagel Cafe,Cafe,"Bagels, bagel sandwiches, carrot cake, baked goods, and banh mi sandwiches made by the bagel shop (1-2 times a month). Latte art classes are also held once a month!
+
+The bagel shop, which has been operating in Nakamachi, Nishitokyo City for 10 years, has now opened a cafe in Hibarigaoka.
+
+There is no bicycle parking area on-site, so please use the bicycle parking area near the station before coming.","2-13-21 Hibarigaoka, Nishitokyo City
+Approximately 6 minutes' walk from Hibarigaoka Station
+Opening Hours: 11:00 AM - 5:00 PM
+Closed: Mondays, Tuesdays, and Fridays",베이글 카페,카페,"베이글, 베이글 샌드, 캐럿 케이크, 구운 과자, 베이글 가게가 만드는 바인미 샌드 (월에 1.2회) 월 1에서 라떼 아트 교실도 개최!
+니시도쿄시의 나카마치에서 베이글 가게를 10년간 해 왔고, 그 베이글 가게가 히바리가오카에 카페를 오픈했습니다.
+주륜장의 병설은 없으므로, 미리 역 쪽의 주륜장을 이용한 다음에 와 주세요.","니시도쿄시 히바리가오카 2-13-21
+히바리가오카역에서 도보 6분 정도
+영업시간 11:00~17:00
+정기 휴일 월 · 불 · 금",貝果咖啡館,咖啡店,"這家貝果店每月供應1-2次貝果、貝果三明治、胡蘿蔔蛋糕、烘焙食品和越南法國三明治。此外，每月還會舉辦一次拉花課程！
+
+這家在西東京市中町經營了10年的貝果店，現在在雲雀丘開設了一家咖啡館。
+
+店內沒有自行車停車位，請在來之前先將自行車停放在車站附近的自行車停車處。","地址：西東京市日羽丘2-13-21
+
+距離日羽丘站步行約6分鐘
+
+營業時間：上午11:00 - 下午5:00
+
+休息日：週一、週二、週五",可能,,,,,,,,,,,,,,,,,17,2026/10/01,,,,,,,,,,,,,,,,,,
+公開,橋本商店,,雑貨・ギフト,小売業,西東京市,ハンドメイドの帆布バッグと婦人靴の販売を行っております。お客様のご要望に合う商品をご提案しますのでお気軽にお声掛けください。,,,Instagram,https://www.instagram.com/hashimoto.shouten,,,"橋本商店/IMG_6031.jpg, 橋本商店/IMG_6033.jpg, 橋本商店/IMG_6032.jpg, 橋本商店/IMG_6034.jpg, 橋本商店/IMG_6035.jpg","橋本商店/IMG_6031.jpg, 橋本商店/IMG_6033.jpg, 橋本商店/IMG_6032.jpg, 橋本商店/IMG_6034.jpg, 橋本商店/IMG_6035.jpg",https://maps.app.goo.gl/uv9HGntJPgRNYjew6,,Retail,"We sell handmade canvas bags and women's shoes. Please feel free to contact us, and we will suggest products that meet your needs.",,,소매업,핸드 메이드 범포 가방과 여성 신발의 판매를 실시하고 있습니다. 고객의 요구에 맞는 상품을 제안하므로 부담없이 말씀해주십시오.,,,零售,我們銷售手工帆布包和女鞋。歡迎隨時聯絡我們，我們會根據您的需求推薦產品。,,可能,,,,,,,,,,,,,,,,,23,2026/10/01,,,,,,,,,,,,,,,,,,
+公開,ChanQ Coffee,ちゃんく,雑貨・ギフト,コーヒー焙煎店,西東京市,コーヒー初心者大歓迎。コーヒー豆の種類も豊富でそれぞれの豆のドリップバッグもご用意してます。コーヒーに詳しくない方でも丁寧に説明するので気軽にいらっしてください。贈る相手やご予算を伝えていただければ、おひとりおひとりに寄り添いながら、ぴったりの一杯やギフトをお選びします。,,,公式サイト,https://chanqcoffee.com/,,,"ChanQ Coffee/IMG_5827.jpeg, ChanQ Coffee/IMG_5826.jpeg, ChanQ Coffee/IMG_7249.jpg","ChanQ Coffee/IMG_5827.jpeg, ChanQ Coffee/IMG_5826.jpeg, ChanQ Coffee/IMG_7249.jpg",https://maps.app.goo.gl/zy8RUvLrdNezsCrD7,Chunk,Coffee roasting shop,"Coffee beginners are very welcome. We have a wide variety of coffee beans, and we also offer drip bags for each type of bean. Even if you're not familiar with coffee, we'll explain everything carefully, so please feel free to come by. If you tell us who you're giving the gift to and your budget, we'll work closely with you to help you choose the perfect cup of coffee or gift.",,짱,커피 로스팅점,"커피 초보자 환영합니다. 커피 콩의 종류도 풍부하고 각각의 콩의 드립 백도 준비하고 있습니다. 커피에 자세하지 않은 분이라도 정중하게 설명하므로 부담없이 방문해 주세요. 주는 상대나 예산을 전해 주시면, 혼자 한 사람에게 다가가면서, 딱 한잔이나 선물을 선택합니다.",,區塊,咖啡烘焙店,我們非常歡迎咖啡新手。我們提供種類繁多的咖啡豆，每種咖啡豆都有對應的滴漏咖啡包。即使您對咖啡一竅不通，我們也會耐心細緻地為您講解，歡迎隨時光臨。如果您告訴我們收禮者是誰以及您的預算，我們將與您密切合作，幫助您挑選最合適的咖啡或禮物。,,可能,,,,,,,,,,,,,,,,,14,2026/11/07,,,,,,,,,,,,,,,,,参加,
+公開,"こはるびより
+ふぉとスタジオ",こはるびよりふぉとすたじお,暮らし,フォトスタジオ,新座市,"新座市、西東京市、東久留米市の県境でひばりヶ丘駅から徒歩8分のところにある、フォトスタジオです。
+ファミリーから企業さままでご依頼いただいてます。
+ご家族での記念の撮影を貸切で撮影いたします。
+着物の撮影などにも対応しており、着付け師さんや美容師さんもお呼びしてるので、安心してご利用ください。出張撮影や、お着物のレンタルのみも可能です。","平日10時から19時まで
+土日祝10時から20時まで
+着付けなど行う場合は9時から受付可能です。
+定休日は不定休です。",,公式サイト,https://koharubiyoriphoto.wixsite.com/koharubiyori-photo,Instagram,https://www.instagram.com/koharubiyoriphoto.tsugumi?rpxt=MWVtbWd5MnRwOWVjZg%3D%3D&utm_source=qr,"こはるびよりふぉとスタジオ/428233A9-73F1-459F-BA60-1D6350A655D42M3A0021 - TAKASHIMA TSUGUMI (1).jpeg, こはるびよりふぉとスタジオ/1EA24180-CBA0-4204-BFA1-3C4E62A0301A125A3645 - TAKASHIMA TSUGUMI.jpeg, こはるびよりふぉとスタジオ/3X9A9879 のコピー - TAKASHIMA TSUGUMI.jpeg, こはるびよりふぉとスタジオ/3X9A7362 - TAKASHIMA TSUGUMI.jpeg, こはるびよりふぉとスタジオ/125A4175 - TAKASHIMA TSUGUMI.jpeg","こはるびよりふぉとスタジオ/428233A9-73F1-459F-BA60-1D6350A655D42M3A0021 - TAKASHIMA TSUGUMI (1).jpeg, こはるびよりふぉとスタジオ/1EA24180-CBA0-4204-BFA1-3C4E62A0301A125A3645 - TAKASHIMA TSUGUMI.jpeg, こはるびよりふぉとスタジオ/3X9A9879 のコピー - TAKASHIMA TSUGUMI.jpeg, こはるびよりふぉとスタジオ/3X9A7362 - TAKASHIMA TSUGUMI.jpeg, こはるびよりふぉとスタジオ/125A4175 - TAKASHIMA TSUGUMI.jpeg",https://maps.app.goo.gl/1yp8zjCPTt2zGzVP7?g_st=ic,Koharubiyori Photo Studio,Photo studio,"This photo studio is located an 8-minute walk from Hibarigaoka Station, on the border of Niiza City, Nishitokyo City, and Higashikurume City.
+
+We accept requests from families and corporations alike.
+
+We offer private, exclusive family photo shoots.
+
+We also offer kimono photography, and we have kimono dressers and beauticians available, so you can use our services with peace of mind. On-location shoots and kimono rentals are also available.","Weekdays 10:00 AM to 7:00 PM
+Weekends and holidays 10:00 AM to 8:00 PM
+For services such as kimono dressing, appointments are accepted from 9:00 AM.
+Closed on irregular days.",코하루비보다 푸와 스타지오,사진 스튜디오,"신자시, 니시도쿄시, 히가시쿠루메시의 현경에서 히바리가오카역에서 도보 8분 거리에 있는, 포토 스튜디오입니다.
+패밀리로부터 기업 그대로 의뢰해 주시고 있습니다.
+가족의 기념 촬영을 전세로 촬영합니다.
+기모노의 촬영 등에도 대응하고 있어, 옷차림 선생님이나 미용사씨도 부르고 있으므로, 안심하고 이용해 주세요. 출장 촬영이나 기모노 대여만 가능합니다.","평일 10시부터 19시까지
+토, 일, 공휴일 10시부터 20시까지
+착용 등 실시하는 경우는 9시부터 접수 가능합니다.
+정기 휴일은 부정기입니다.",小春日賴照相館,攝影工作室,"這間攝影工作室位於新座市、西東京市和東久留米市交界處，距離雲雀丘站步行僅需8分鐘。
+
+我們接受家庭和企業客戶的預約。
+
+我們提供私人專屬的家庭攝影服務。
+
+我們也提供和服攝影服務，並配備和服服裝師和美容師，讓您安心享受我們的服務。此外，我們也提供外景拍攝和和服租賃服務。","平日 10:00 - 19:00
+
+週末及假日 10:00 - 20:00
+
+和服穿著等服務需預約，預約時間為上午9:00起。
+
+不定期休息。",不可,日本語が話せる方は対応可能です。,We can assist those who speak Japanese.,일본어를 할 수 있는 분은 대응 가능합니다.,我們可以幫助那些會說日語的人。,Koharubiyoriphotostudio,出す,お問い合わせ時にぐるりを見てきた方は500円引,"初めてご来店の方のみ
+1グループにつき1回",Mentioning that you saw this on Gururi when you inquire will get you a 500 yen discount.,"For first-time customers only
+One time per group",문의시 빙글빙글을 본 사람은 500 엔 할인,"처음 방문하시는 분만
+그룹당 1회",詢問時提及您是在 Gururi 上看到此資訊的，即可享有 500 日圓的折扣。,"僅限首次光臨的顧客
+
+每組限用一次",更新,2026/12/01,3,2026/12/01,,,,,,,,,,,,,,,,,,
 公開,SoloBread,ソロブレッド,パン・お菓子,パン屋,新座市,"道産小麦「ゆめちから」や「TYPE-ER」を使用し、すべての生地に自家培養酵母を配合し、低温長時間発酵で小麦の風味を生かしたパンを製造しております。また、無調整豆乳とココナッツオイルの動物性不使用のパンも製造しております。
-さらに、原材料には卵、マーガリン、ショートニング、イーストフードは使っておりません。",,,公式サイト,http://solobread.shopinfo.jp,,,
-公開,じびえ,,食事・カフェ,飲食,西東京市,ジビエを食べたい方、またはお酒をゆっくり飲みたい方お待ちしております！楽しいママがいるよ！,,,予約サイト,https://docs.google.com/forms/d/e/1FAIpQLSe8AK2PYMqG9HLhXrKyXtIZRd5J3dOrIexXcbeRCnMzQORYOA/viewform,Facebook,https://www.facebook.com/share/19KqiXbhxF/,
-公開,墨庵,ひばりがおか教室,教室・体験,書道教室,新座市,"文字にコンプレックスがある方も安心な少人数制の教室です。
+さらに、原材料には卵、マーガリン、ショートニング、イーストフードは使っておりません。",,,公式サイト,http://solobread.shopinfo.jp,,,"SoloBread/IMG_5939.jpeg, SoloBread/IMG_5940.jpeg, SoloBread/IMG_5941.jpeg, SoloBread/IMG_5938.jpeg, SoloBread/IMG_5938 2.jpeg","SoloBread/IMG_5939.jpeg, SoloBread/IMG_5940.jpeg, SoloBread/IMG_5941.jpeg, SoloBread/IMG_5938.jpeg, SoloBread/IMG_5938 2.jpeg",https://maps.app.goo.gl/DJUZwmeNwDS8rPfP7,Solo Bread,bakery,"We use Hokkaido-grown wheat varieties such as ""Yumechikara"" and ""TYPE-ER,"" incorporate our own cultured yeast into all our doughs, and produce bread that brings out the flavor of the wheat through low-temperature, long-term fermentation. We also produce bread made with unsweetened soy milk and coconut oil, free of animal products.
+
+Furthermore, we do not use eggs, margarine, shortening, or yeast food in our ingredients.",,솔로 브레드,빵집,"도산 밀 「유메치로부터」나 「TYPE-ER」를 사용해, 모든 천에 자가 배양 효모를 배합해, 저온 장시간 발효로 밀의 풍미를 살린 빵을 제조하고 있습니다. 또한 무조정 두유와 코코넛 오일의 동물성 미사용 빵도 제조하고 있습니다.
+또한 원재료에는 계란, 마가린, 쇼트닝, 이스트 푸드는 사용하고 있지 않습니다.",,Solo麵包,麵包店,"我們選用北海道產的小麥品種，例如“夢力”和“TYPE-ER”，並在所有麵團中加入我們自家培養的酵母，通過低溫長時間發酵，充分展現小麥的天然風味。此外，我們也生產以無糖豆漿和椰子油為原料，不含任何動物成分的麵包。
+
+而且，我們的原料中不使用雞蛋、人造奶油、起酥油或酵母營養劑。",,可能,,,,,,,,,,,,,,,,,22,2026/10/01,,,,,,,,,,,,,,,,,,
+公開,じびえ,,食事・カフェ,飲食,西東京市,ジビエを食べたい方、またはお酒をゆっくり飲みたい方お待ちしております！楽しいママがいるよ！,,,予約サイト,https://docs.google.com/forms/d/e/1FAIpQLSe8AK2PYMqG9HLhXrKyXtIZRd5J3dOrIexXcbeRCnMzQORYOA/viewform,Facebook,https://www.facebook.com/share/19KqiXbhxF/,"じびえ/IMG_3473.jpg, じびえ/IMG_3254.jpg","じびえ/IMG_3473.jpg, じびえ/IMG_3254.jpg",https://maps.app.goo.gl/AP5agMLrGCr18PgA9,,Eating and drinking,We welcome anyone who wants to enjoy some game meat or have a relaxing drink! We have a fun mama here!,,,식음료,"지비에를 먹고 싶은 분, 또는 술을 천천히 마시고 싶은 분 기다리고 있습니다! 재미있는 엄마가 있어!",,,飲食,歡迎任何想品嚐野味或小酌一杯的人！我們這裡有個風趣幽默的媽媽！,,可能,,,,,,,,,,,,,,,,,20,2026/10/01,,,,,,,,,,,,,,,,,,
+公開,墨庵ひばりがおか教室,,教室・体験,書道教室,新座市,"文字にコンプレックスがある方も安心な少人数制の教室です。
 いざという時にしっかりと書ける文字を身につけて、あなたの生涯続く魅力にしませんか？
 飽きやすい方、集中するのが苦手な方も大歓迎です！
-楽しみながら一緒にお稽古していきましょう！",,,Instagram,https://www.instagram.com/bokuan_hibari,公式サイト,https://bokuan-shodo.com/info.html,
-公開,米粉パンの店,コイガクボ保谷店,パン・お菓子,パン屋,西東京市,国産の米粉を使い、もっちもちの米粉パンや焼菓子を作っています！！,,,Instagram,https://www.instagram.com/koigakubo.hoooya,,,
-公開,正心道空手,ひばりヶ丘道場,教室・体験,空手道場,西東京市,正心道では組手なしの空手の型専門の道場です。その為、ケガなく安心・安全に稽古が出来ます。また子供の生徒さんは個人レッスンからスタートで不安なく始められます。,,,Instagram,https://www.instagram.com/hibariseishindo,公式サイト,https://seishindo-hibari.jimdofree.com/,
+楽しみながら一緒にお稽古していきましょう！","〒352-0035 埼玉県新座市栗原5-10-10　ハイツ長田Ⅱ 302号室
+営業時間 火・水・金　9:50〜18:40 / 土　9:50〜15:00 / 日　9:50〜12:00（午前のみ）
+定休日 月・木",,Instagram,https://www.instagram.com/bokuan_hibari,公式サイト,https://bokuan-shodo.com/info.html,"墨庵ひばりがおか教室/IMG_5876.JPG, 墨庵ひばりがおか教室/IMG_5875.JPG","墨庵ひばりがおか教室/IMG_5876.JPG, 墨庵ひばりがおか教室/IMG_5875.JPG",https://maps.app.goo.gl/zai9auzfJNUoM4479,,Calligraphy Class,"This small-group class is perfect for those who feel self-conscious about their handwriting.
+
+Why not acquire the ability to write confidently when it matters, and make it a lifelong asset?
+
+Those who get bored easily or have trouble concentrating are also welcome!
+
+Let's have fun learning together!","〒352-0035 5-10-10 Kurihara, Niiza City, Saitama Prefecture, Heights Nagata II, Room 302
+Business Hours: Tuesday, Wednesday, Friday 9:50 AM - 6:40 PM / Saturday 9:50 AM - 3:00 PM / Sunday 9:50 AM - 12:00 PM (morning only)
+Closed: Monday, Thursday",,서예 교실,"문자에 컴플렉스가 있는 분도 안심인 소인수제의 교실입니다.
+만일의 때에 제대로 쓸 수 있는 문자를 익히고, 당신의 평생 계속되는 매력으로 하지 않겠습니까?
+질리기 쉬운 분, 집중하는 것이 약한 분도 대환영입니다!
+즐기면서 함께 연습하자!","〒352-0035 사이타마현 신자시 구리하라 5-10-10 하이츠 나가타Ⅱ 302호실
+영업 시간 화·수·금 9:50~18:40 / 토 9:50~15:00 / 일 9:50~12:00(오전만)
+정기 휴일 월 · 나무",,書法課,"這門小班課程非常適合那些對自己字跡缺乏自信的人。
+
+何不培養在重要場合自信書寫的能力，讓它成為您終身受益的技能呢？
+
+我們也歡迎容易感到無聊或難以集中註意力的人參加！
+
+讓我們一起快樂學習吧！","〒352-0035 埼玉縣新座市栗原5-10-10 永田高地II 302室
+
+營業時間：週二、週三、週五 9:50 - 18:40 / 週六 9:50 - 15:00 / 週日 9:50 - 12:00（僅限上午）
+
+休息日：週一、週四",不可,,,,,,,,,,,,,,,更新,2026/12/01,7,2026/12/01,,,,,,,,,,,,,,,,,,
+公開,"米粉パンの店
+コイガクボ保谷店",,パン・お菓子,パン屋,西東京市,国産の米粉を使い、もっちもちの米粉パンや焼菓子を作っています！！,,,Instagram,https://www.instagram.com/koigakubo.hoooya,,,"米粉パンの店コイガクボ保谷店/IMG_5943.jpeg, 米粉パンの店コイガクボ保谷店/IMG_4514 - atsushi kobayashi.jpeg","米粉パンの店コイガクボ保谷店/IMG_5943.jpeg, 米粉パンの店コイガクボ保谷店/IMG_4514 - atsushi kobayashi.jpeg",https://maps.app.goo.gl/sZp6ZzNznJXSpBWC8,,bakery,We use domestically produced rice flour to make chewy rice flour bread and baked goods!,,,빵집,국산 쌀가루를 사용하여 떡 떡의 쌀가루 빵과 구운 과자를 만들고 있습니다! !,,,麵包店,我們使用國產米粉製作有嚼勁的米粉麵包和烘焙食品！,,可能,ボディランゲージ,Body language,바디 랭귀지,肢體語言,,,,,,,,,,,,,18,2026/10/01,,,,,,,,,,,,,,,,,,
+公開,"正心道空手
+ひばりヶ丘道場",,教室・体験,空手道場,西東京市,正心道では組手なしの空手の型専門の道場です。その為、ケガなく安心・安全に稽古が出来ます。また子供の生徒さんは個人レッスンからスタートで不安なく始められます。,,,Instagram,https://www.instagram.com/hibariseishindo,公式サイト,https://seishindo-hibari.jimdofree.com/,"正心道空手ひばりヶ丘道場/IMG_4481.JPG, 正心道空手ひばりヶ丘道場/IMG_4482.JPG, 正心道空手ひばりヶ丘道場/IMG_4484.jpg, 正心道空手ひばりヶ丘道場/IMG_4483.JPG","正心道空手ひばりヶ丘道場/IMG_4481.JPG, 正心道空手ひばりヶ丘道場/IMG_4482.JPG, 正心道空手ひばりヶ丘道場/IMG_4484.jpg, 正心道空手ひばりヶ丘道場/IMG_4483.JPG",https://maps.app.goo.gl/VirP4kY6uLbLGFtQ6,,Karate dojo,"Seishindo is a dojo specializing in karate kata (forms) and does not include sparring. Therefore, training is safe and secure, without the risk of injury. Children can also start with individual lessons, allowing them to begin without any worries.",,,가라테 도장,"정심도에서는 조수 없는 가라데의 형 전문의 도장입니다. 그 때문에, 부상 없이 안심·안전하게 연습을 할 수 있습니다. 또 아이의 학생은 개인 레슨부터 시작으로 불안 없이 시작됩니다.",,,空手道道場,誠心道場專注於空手道套路（型），不進行實戰練習。因此，訓練安全可靠，沒有受傷的風險。孩子也可以從一對一課程開始，讓他們安心入門。,,可能,,,,,,,,,,,,,,,,,21,2026/10/01,,,,,,,,,,,,,,,,,,
 公開,Dream Share Atelier,,食事・カフェ,アトリエ・飲食,新座市,"オシャレなハンドメイド作品が並び、ワークショップもできるアートカフェ。本物のお花やベネチアンガラスのアクセサリーがつくれたり、さまざまなイベントも開催。
 平日は10:30-14:00ランチ営業もしています。
 土日は予約制。
-ひばりヶ丘駅からバスで10分ほど。駐車場あり。",,,Instagram,https://www.instagram.com/dream_share_atelier,公式サイト,https://mycreation-flower.com/pages/dream-share-atelier,
-公開,100円レンタカー,新座ひばりが丘店,暮らし,レンタカー / 自動車修理,新座市,"埼玉県新座市でレンタカーをお探しの方にお得な情報を配信しています。当店では10分100円から利用いただける100円レンタカーのサービスで地域の皆様のカーライフをお手伝いしています。創業70年を迎える、地域に密着した老舗の自動車修理工場が運営しています。創業100年を目指して日々頑張っています！
-旅行や仕事、買い物、運搬なんでもご利用ください！",,,予約サイト,https://100yen-rentacar.jp/base/detail/242,,,
+ひばりヶ丘駅からバスで10分ほど。駐車場あり。",,,Instagram,https://www.instagram.com/dream_share_atelier,公式サイト,https://mycreation-flower.com/pages/dream-share-atelier,"Dream Share Atelier/IMG_5852.JPG, Dream Share Atelier/IMG_5853.JPG, Dream Share Atelier/IMG_5854.JPG, Dream Share Atelier/IMG_5855.JPG, Dream Share Atelier/IMG_5856.JPG","Dream Share Atelier/IMG_5852.JPG, Dream Share Atelier/IMG_5853.JPG",https://maps.app.goo.gl/pLQDXbSBeamtADHJ6,,Studio and Restaurant,"An art cafe featuring stylish handmade items and offering workshops. You can create accessories using real flowers and Venetian glass, and various events are held.
+
+Lunch is served on weekdays from 10:30 to 14:00.
+
+Reservations are required on weekends.
+
+Approximately a 10-minute bus ride from Hibarigaoka Station. Parking available.",,,아틀리에・음식,"멋진 핸드메이드 작품이 늘어서 워크숍도 할 수 있는 아트 카페. 진짜 꽃과 베네치안 유리 액세서리가 만들어지거나 다양한 이벤트도 개최.
+평일에는 10:30-14:00 점심 영업도 하고 있습니다.
+주말은 예약제.
+히바리가오카역에서 버스로 10분 정도. 주차장 있음.",,,工作室和餐廳,"藝術咖啡館，出售時尚的手工藝品並提供工作坊。您可以親手製作鮮花和威尼斯玻璃飾品，這裡還會舉辦各種活動。
+
+平日午餐供應時間為 10:30 至 14:00。
+
+週末需提前預約。
+
+距離日羽丘站約 10 分鐘巴士車程。提供停車位。",,可能,,,,,,,,,,,,,,,,,19,2026/10/01,,,,,,,,,,,,,,,,,,
+公開,"100円レンタカー
+新座ひばりが丘店",,暮らし,レンタカー / 自動車修理,新座市,"埼玉県新座市でレンタカーをお探しの方にお得な情報を配信しています。当店では10分100円から利用いただける100円レンタカーのサービスで地域の皆様のカーライフをお手伝いしています。創業70年を迎える、地域に密着した老舗の自動車修理工場が運営しています。創業100年を目指して日々頑張っています！
+旅行や仕事、買い物、運搬なんでもご利用ください！",,,予約サイト,https://100yen-rentacar.jp/base/detail/242,,,100円レンタカー新座ひばりが丘店/IMG_5810.jpg,,https://maps.app.goo.gl/gHe7usY1qbA3aifc8,,Car rental / Car repair,"We're providing great deals for those looking for a rental car in Niiza City, Saitama Prefecture. Our 100-yen rental car service, starting from 100 yen for 10 minutes, helps support the car needs of the local community. We're operated by a long-established, community-focused auto repair shop celebrating our 70th anniversary. We're working hard every day towards our 100th anniversary!
+
+Please use our service for travel, work, shopping, transportation, anything!",,,렌터카 / 자동차 수리,"사이타마현 신자시에서 렌터카를 찾는 분에게 유익한 정보를 전달하고 있습니다. 저희 가게에서는 10분 100엔부터 이용하실 수 있는 100엔 렌터카의 서비스로 지역의 여러분의 카 라이프를 돕고 있습니다. 창업 70년을 맞이하는, 지역에 밀착한 노포의 자동차 수리 공장이 운영하고 있습니다. 창업 100년을 목표로 날마다 노력하고 있습니다!
+여행이나 일, 쇼핑, 운반 뭐든지 이용해 주세요!",,,汽車租賃/汽車維修,"我們為在埼玉縣新座市租車的顧客提供超值優惠。我們的百元租車服務，10分鐘起租僅需100日元，旨在滿足當地社區的用車需求。我們是一家歷史悠久、紮根社區的汽車修理廠，今年正值70週年。我們正努力奮鬥，期待著百年華誕！
+
+歡迎使用我們的服務，無論是旅行、工作、購物、出行，或其他任何用途！",,不可,,,,,,,,,,,,,,,,,26,2026/10/01,,,,,,,,,,,,,,,,,,
 公開,美容室マキシム,,暮らし,美容室,西東京市,"西東京市の美容室マキシムでは、ナチュラルを一番大切にして、お客様の個性に合わせた、様々なニュアンスを作り出していきます。
 アジアンテイストなおしゃれな小物が並ぶ店内はバリアフリーで、車椅子、ベビーカー、でそのまま店内へ。
-無国籍な空間のお店です。",,,公式サイト,http://hibari-maxime.com,,,
-公開,こんぺい陶,陶芸教室,教室・体験,工芸,西東京市,"土に触れて、自由に形を創り、色をつけて遊ぶ自分の時間を過ごしてみませんか？
+無国籍な空間のお店です。",,,公式サイト,http://hibari-maxime.com,,,美容室マキシム/IMG_5811.jpeg,美容室マキシム/IMG_5811.jpeg,https://maps.app.goo.gl/CpNHR2a6Wv7unXh86,,beauty salon,"At Maxim, a hair salon in Nishitokyo City, we prioritize naturalness above all else, creating a variety of nuances tailored to each customer's individuality.
+The salon, adorned with stylish Asian-inspired accessories, is barrier-free, allowing wheelchair and stroller access directly.
+It's a salon with a truly international atmosphere.",,,미용실,"니시 도쿄시의 미용실 맥심에서는, 내츄럴을 제일 소중히 해, 손님의 개성에 맞춘, 다양한 뉘앙스를 만들어 갑니다.
+아시안테이스트인 세련된 소품이 늘어선 점내는 배리어 프리로, 휠체어, 유모차, 그대로 점내에.
+무국적인 공간의 가게입니다.",,,美容院,"位於西東京的Maxim美髮沙龍，始終將自然美放在第一位，為每位顧客量身打造專屬的個性造型。
+
+沙龍裝潢時尚，充滿亞洲風情，並設有無障礙通道，方便輪椅和嬰兒車直接進入。
+
+這裡擁有真正國際化的氛圍。",,可能,,,,,,,,,,,,,,,,,25,2026/10/01,,,,,,,,,,,,,,,,,,
+公開,こんぺい陶,こんぺいとう,教室・体験,陶芸教室,西東京市,"土に触れて、自由に形を創り、色をつけて遊ぶ自分の時間を過ごしてみませんか？
 こんぺい陶では普段使いの器から、時計やオブジェ、傘立てなど、インテリアも作れます。
-あなたのイメージを形にして、暮らしのなかで楽しんで使ってみましょう！",,,公式サイト,https://tougei.studio/,,,
-公開,ブーランジェリー・ビアリッツ,,パン・お菓子,パン屋,西東京市,地域の皆さまに気に入っていただけるよう、幅広いジャンルのパンを取り扱っています。価格を抑えながらも、手間暇かけて丁寧に作っております。小さなお子様からご年配の方まで、幅広い世代に気軽に通っていただけるよう工夫を重ねて頑張っています！,,現金のみ,,,,,
+あなたのイメージを形にして、暮らしのなかで楽しんで使ってみましょう！",,,公式サイト,https://tougei.studio/,,,"こんぺい陶/20261121-111559-1.jpg
+こんぺい陶/IMG_4863.JPG
+こんぺい陶/IMG_4936.JPG","こんぺい陶/IMG_4863.JPG
+こんぺい陶/IMG_4936.JPG",https://maps.app.goo.gl/HQFyfFYCwQkCTehaA,Konpeito (Japanese sugar candy),Pottery class,"Why not spend some time playing with clay, freely shaping it and adding color?
+
+At Konpeito, you can create everything from everyday tableware to interior items like clocks, sculptures, and umbrella stands.
+
+Turn your ideas into reality and enjoy using them in your daily life!",,안녕하세요,도예 교실,"흙을 만지고, 자유롭게 모양을 만들어, 색을 붙이고 놀는 자신의 시간을 보내 보지 않겠습니까?
+곤페 도자기는 평상시 사용의 그릇으로부터, 시계나 오브제, 우산 세우 등 인테리어도 만들 수 있습니다.
+당신의 이미지를 형태로, 생활 속에서 즐겨 사용해 봅시다!",,金平糖（日本糖果）,陶藝課,"何不花點時間玩玩黏土，自由塑形，盡情塗色呢？
+
+在金平陶藝，您可以製作各種各樣的作品，從日常餐具到鐘錶、雕塑、傘架等室內裝飾品，應有盡有。
+
+將您的創意變為現實，讓它們為您的日常生活增添樂趣！",,不可,簡単な日本語必須,Basic Japanese is required.,간단한 일본어 필수,需要具備基本的日語能力。,Konpeitou,,,,,,,,,,更新,2026/12/01,6,2026/12/01,,,,,,,,,,,,,,,,,,
+公開,ブーランジェリー・ビアリッツ,,パン・お菓子,パン屋,西東京市,地域の皆さまに気に入っていただけるよう、幅広いジャンルのパンを取り扱っています。価格を抑えながらも、手間暇かけて丁寧に作っております。小さなお子様からご年配の方まで、幅広い世代に気軽に通っていただけるよう工夫を重ねて頑張っています！,,現金のみ,,,,,"ブーランジェリー・ビアリッツ/IMG_5954.jpeg, ブーランジェリー・ビアリッツ/IMG_5956.jpeg, ブーランジェリー・ビアリッツ/IMG_5955.jpeg, ブーランジェリー・ビアリッツ/IMG_5957.jpeg, ブーランジェリー・ビアリッツ/IMG_5958.jpeg","ブーランジェリー・ビアリッツ/IMG_5954.jpeg, ブーランジェリー・ビアリッツ/IMG_5956.jpeg, ブーランジェリー・ビアリッツ/IMG_5955.jpeg, ブーランジェリー・ビアリッツ/IMG_5957.jpeg, ブーランジェリー・ビアリッツ/IMG_5958.jpeg",https://maps.app.goo.gl/qRh9YSCRXEDTHeUZ8,,bakery,"We offer a wide variety of breads to please everyone in the community. While keeping prices down, we put time and effort into making each loaf carefully. We strive to create a welcoming atmosphere for people of all ages, from young children to the elderly!",,,빵집,"지역의 여러분에게 마음에 드실 수 있도록, 폭넓은 장르의 빵을 취급하고 있습니다. 가격을 억제하면서도 수고 시간에 걸쳐 정중하게 만들고 있습니다. 어린 아이부터 노인까지 폭넓은 세대에 부담없이 다닐 수 있도록 궁리를 거듭해 노력하고 있습니다!",,,麵包店,我們提供種類繁多的麵包，以滿足社區每個人的需求。在保持價格實惠的同時，我們用心製作每一條麵包。我們致力於為所有年齡層的人們，從孩童到老人，營造溫馨舒適的氛圍！,,可能,現金のみ（円）,Cash only (yen),현금만(엔),只收現金（日圓）,,,,,,,,,,,,,24,2026/10/01,,,,,,,,,,,,,,,,,,
 公開,ombres douces,,雑貨・ギフト,ギフトショップ,西東京市,"日頃、頑張っている人が、ふらっと立ち寄って花に癒されたり、可愛いものにときめいたり、ワークショップに没頭することでリフレッシュしたり、このお店が、みなさんの心休まる場になればと思っています。
 自分へのご褒美にも、大切な方への贈りものにも、きっとぴったりのものが見つかります。
-ご来店を心よりお待ちしています！",,,Instagram,https://www.instagram.com/ombresdouces,,,
-公開,クラクフ,手創りかばん工房,雑貨・ギフト,かばん,西東京市,お客様の顔を思い描きながら自分の手で創ったものを直接お客様にお届けしています。ぜひ、お気軽にいらしてください。,,,公式サイト,http://www.krakow.jpn.com/,,,
-公開,稲毛屋,,食事・カフェ,飲食,西東京市,小さな子どもたちも安心して食べられるように、新鮮な状態の「国産鶏」だけを仕入れています。店頭でサッと買って帰れるスタイルなので、どんな格好でも気兼ねなくお立ち寄りいただけます。,,現金のみ,紹介ページ,https://sites.google.com/view/torimich/gururi-j,,,
+ご来店を心よりお待ちしています！",,,Instagram,https://www.instagram.com/ombresdouces,,,"ombres douces/IMG_6055.jpeg, ombres douces/IMG_6056.jpeg, ombres douces/IMG_6057.jpeg, ombres douces/IMG_6058.jpeg, ombres douces/IMG_6059.jpeg","ombres douces/IMG_6055.jpeg, ombres douces/IMG_6056.jpeg, ombres douces/IMG_6057.jpeg, ombres douces/IMG_6058.jpeg, ombres douces/IMG_6059.jpeg",https://maps.app.goo.gl/8Cb4j4vF87SQo97J6,,Gift shop,"We hope this shop will be a place where hard-working people can drop by, find solace in flowers, be delighted by cute things, or refresh themselves by immersing themselves in workshops.
+
+You're sure to find the perfect item, whether it's a treat for yourself or a gift for someone special.
+
+We look forward to your visit!",,,선물 숍,"평소 열심히 하고 있는 사람이, 푹 들러 꽃에 치유되거나, 귀여운 것에 설레거나, 워크숍에 몰두하는 것으로 리프레쉬 하거나, 이 가게가, 여러분의 마음 쉬는 장소가 된다고 생각하고 있습니다.
+자신에게의 보상에도, 소중한 분에게의 선물에도, 분명 딱 맞는 것이 발견됩니다.
+내점을 진심으로 기다리고 있습니다!",,,禮品店,"我們希望這家店能成為辛勤工作的人們可以駐足休憩的地方，讓他們在鮮花中尋覓慰藉，在可愛的小物件中感受愉悅，或透過參與工作坊放鬆身心。
+
+無論您是想犒賞自己，還是為特別的人挑選禮物，您一定能在這裡找到心儀之物。
+
+期待您的光臨！",,可能,,,,,,,,,,,,,,,,,15,2026/10/01,,,,,,,,,,,,,,,,,,
+公開,"手創りかばん工房
+クラクフ",,雑貨・ギフト,かばん,西東京市,お客様の顔を思い描きながら自分の手で創ったものを直接お客様にお届けしています。ぜひ、お気軽にいらしてください。,,,公式サイト,http://www.krakow.jpn.com/,,,"クラクフ/IMG_6291.jpg, クラクフ/IMG_6292.jpg","クラクフ/IMG_6291.jpg, クラクフ/IMG_6292.jpg",https://maps.app.goo.gl/HLuwJyYJB3CjarrF9,,bag,"I create each item by hand, keeping the customer's face in mind, and deliver it directly to them. Please feel free to come by.",,,가방,고객의 얼굴을 마음껏 그리면서 자신의 손으로 만든 것을 직접 고객에게 전달하고 있습니다. 꼭 부담없이 오십시오.,,,包包,我親手製作每一件商品，始終以顧客的喜好為出發點，並直接送到府上。歡迎隨時光臨。,,可能,,,,,,,,,,,,,,,,,16,2026/10/01,,,,,,,,,,,,,,,,,,
+公開,稲毛屋,,食事・カフェ,飲食,西東京市,小さな子どもたちも安心して食べられるように、新鮮な状態の「国産鶏」だけを仕入れています。店頭でサッと買って帰れるスタイルなので、どんな格好でも気兼ねなくお立ち寄りいただけます。,,現金のみ,,,,,"稲毛屋/IMG_4562.JPG, 稲毛屋/IMG_4765.JPG","稲毛屋/IMG_4562.JPG, 稲毛屋/IMG_4765.JPG",https://maps.app.goo.gl/wFASWTEDhNq8qg7f9,,Eating and drinking,"We only source fresh, domestically raised chicken so that even young children can eat with peace of mind. Our shop offers a quick and easy buy-and-go style, so feel free to stop by no matter what you're wearing.",,,식음료,"어린 아이들도 안심하고 먹을 수 있도록 신선한 상태의 ""국산 닭""만을 구입하고 있습니다. 매장에서 빨리 사서 돌아갈 수 있는 스타일이므로, 어떤 모습이라도 귀찮게 들러 받을 수 있습니다.",,,飲食,我們只選用新鮮的國產雞肉，即使是小朋友也能放心食用。本店提供便利的即買即走服務，無論您穿什麼，都歡迎隨時光臨。,,可能,現金のみ（円）,Cash only (yen),현금만(엔),只收現金（日圓）,,,,,,,,,,,,,27,2026/10/01,,,,,,,,,,,,,,,,,,
+公開,DAICHI cafe,,食事・カフェ,カフェ,西東京市,"地元野菜と自家焙煎珈琲のお店です
+街の小さなカフェでゆったりと♪
+皆さまのご来店お待ちしています★","〒188-0011 東京都西東京市田無町７丁目１６−２５
+営業時間 11:00～19:00（L.O.18:00）
+定休日 日・月定休日（臨時休業あり）",,Instagram,https://www.instagram.com/muguet_daichicafe?srtk=MWU2ZzMxc29jbnM5,,,"DAICHI cafe/IMG_6379.JPG
+DAICHI cafe/IMG_3844.jpg
+DAICHI cafe/0B4AA3FCA4A195DFC2A492465C7C3D5843397ED6.JPEG
+DAICHI cafe/IMG_7175.jpg
+DAICHI cafe/IMG_6105.JPG","DAICHI cafe/IMG_6379.JPG
+DAICHI cafe/IMG_3844.jpg
+DAICHI cafe/0B4AA3FCA4A195DFC2A492465C7C3D5843397ED6.JPEG
+DAICHI cafe/IMG_7175.jpg
+DAICHI cafe/IMG_6105.JPG",https://maps.app.goo.gl/K9gzC1qxyYc9YuBJ6,,Cafe,"We are a shop specializing in local vegetables and home-roasted coffee.
+Relax and unwind in our small neighborhood cafe♪
+We look forward to your visit! ★","7-16-25 Tanashi-cho, Nishitokyo-shi, Tokyo 188-0011
+Business Hours: 11:00 AM - 7:00 PM (Last Order 6:00 PM)
+Closed: Sundays and Mondays (occasional temporary closures)",,카페,"현지 야채와 자가 볶은 커피의 가게입니다.
+도시의 작은 카페에서 느긋하게 ♪
+여러분의 내점 기다리고 있습니다 ★","〒188-0011 도쿄도 니시도쿄시 다나초 7초메 16-25
+영업시간 11:00～19:00（L.O.18:00）
+정기 휴일 일・월 정기 휴일(임시 휴업 있음)",,咖啡店,"我們是專營本地蔬菜和自家烘焙咖啡的店家。
+
+歡迎光臨我們溫馨的社區咖啡館，放鬆身心♪
+
+期待您的光臨！ ★","東京都西東京市田無町7-16-25 郵遞區號：188-0011
+
+營業時間：上午11:00 - 下午7:00（最後點餐時間下午6:00）
+
+休息日：週日、週一（偶爾會臨時休息）",可能,,,,,,,,,,,,,,,新着,2026/11/12,12,2026/11/12,,,,,,,,,,,,,,,,,,
+公開,ANNE’S GARDEN,,パン・お菓子,焼き菓子,西東京市,旬の地元野菜やハーブをたっぷりと使用したからだに優しいデリカテッセンや、厳選した上質な素材を用いて丁寧な手仕事で焼き上げた香り高く風味豊かな焼き菓子など販売している小さなお店です。,"東京都西東京市南町５丁目１５−３ ジュマペールタカノ １Ｆ
+営業時間 Open 11:00~17:00 (Cafe LO 16:00)
+定休日 日曜、月曜（不定休）",,Instagram,https://www.instagram.com/annes_87garden?srtk=MWQzN2o4a2tvanhxYw==,公式サイト,https://annes87garden.com/,"ANNE’S GARDEN/IMG_6525.jpg, ANNE’S GARDEN/IMG_6528.jpg, ANNE’S GARDEN/IMG_6524.jpg, ANNE’S GARDEN/IMG_6526.jpg, ANNE’S GARDEN/IMG_6527.jpg","ANNE’S GARDEN/IMG_6525.jpg, ANNE’S GARDEN/IMG_6528.jpg, ANNE’S GARDEN/IMG_6524.jpg, ANNE’S GARDEN/IMG_6526.jpg, ANNE’S GARDEN/IMG_6527.jpg",https://maps.app.goo.gl/2wiNBbSeyX3pYyKf8,,Baked goods,"This small shop sells healthy delicatessen items made with plenty of seasonal local vegetables and herbs, as well as fragrant and flavorful baked goods carefully crafted by hand using carefully selected, high-quality ingredients.","5-15-3 Minamicho, Nishitokyo City, Tokyo, Japan Je Mappelle Takano 1F
+Opening Hours: 11:00 AM - 5:00 PM (Cafe Last Order 4:00 PM)
+Closed: Sundays and Mondays (irregular closures)",,구운 과자,"제철의 현지 야채나 허브를 듬뿍 사용한 몸에 상냥한 데리카테센이나, 엄선한 상질의 소재를 이용해 정중한 수공예로 구운 향기 높게 풍미 풍부한 구운 과자 등 판매하고 있는 작은 가게입니다.","도쿄도 니시도쿄시 미나미마치 5초메 15-3 주마페르 타카노 1F
+영업시간 Open 11:00~17:00 (Cafe LO 16:00)
+정기휴일 일요일, 월요일(부정기)",,烘焙食品,這家小店出售用大量當地時令蔬菜和香草製成的健康熟食，以及用精心挑選的優質食材手工製作的香氣撲鼻、味道鮮美的烘焙食品。,"日本東京都西東京市南町5-15-3 Je Mappelle Takano 1樓
+
+營業時間：上午11:00 - 下午5:00（咖啡廳最後點餐時間下午4:00）
+
+休息日：週日、週一（不定期休息）",可能,,,,,,出す,10%引き,"テイクアウトの商品が、合わせて1,000円（税込）以上のときに使えます",10% off,"This offer is valid when your takeout order totals 1,000 yen (including tax) or more.",10% 할인,"테이크 아웃 상품이 함께 1,000 엔 (세금 포함) 이상일 때 사용할 수 있습니다",九折優惠,此優惠適用於外送訂單總額達到1000日圓（含稅）或以上的情況。,新着,2026/11/12,10,2026/11/13,,,,,,,,,,,,,,,,,,
+公開,風薫る神社なおきち,,食事・カフェ,カフェ,西東京市,"田無神社の境内に
+珈琲屋台がやって来ました。
+これから苔生す、小さなお店です。
+
+今日出会うその人、その場
+その薫りを吸って
+自由に、ご機嫌に。
+「今ここ」と「これから」を紡いでいく
+旅のようなお店です。
+
+季節のおやつもご用意しています。
+風薫るひと時を、ごゆっくりどうぞ。","東京都西東京市田無町３丁目７−４
+営業時間 10時ごろ～17時ごろまで
+定休日 なし　(雨が降っていたら休むことがあります)",,Instagram,https://www.instagram.com/jinjya_naokichi?rpxt=ZnR6eDl5c2xiYmYw,,,"風薫る神社なおきち/IMG_6539.jpg, 風薫る神社なおきち/IMG_6545.jpg, 風薫る神社なおきち/IMG_6540.jpg, 風薫る神社なおきち/IMG_6541.jpg, 風薫る神社なおきち/IMG_6543.jpg","風薫る神社なおきち/IMG_6539.jpg, 風薫る神社なおきち/IMG_6545.jpg, 風薫る神社なおきち/IMG_6540.jpg, 風薫る神社なおきち/IMG_6541.jpg, 風薫る神社なおきち/IMG_6543.jpg",https://maps.app.goo.gl/nhnKdc9srKiGkK1X9,,Cafe,"A coffee stall has arrived on the grounds of Tanashi Shrine.
+
+It's a small shop that will soon be covered in moss.
+
+Breathe in the scents of the people and places you encounter today, and enjoy yourself freely and happily.
+
+It's a shop like a journey, weaving together ""the here and now"" and ""the future.""
+
+Seasonal treats are also available.
+
+Please enjoy a moment of refreshing breezes at your leisure.","3-7-4 Tanashi-cho, Nishitokyo City, Tokyo
+Business Hours: Approximately 10:00 AM to 5:00 PM
+Closed: None (May close if it's raining)",,카페,"타나미 신사의 경내에
+커피 포장마차가 왔습니다.
+앞으로 이끼, 작은 가게입니다.
+
+오늘 만나는 그 사람, 그 자리
+그 향기를 빨아
+자유롭게, 기분 좋게.
+'지금 여기'와 '지금부터'를 간다.
+여행 같은 가게입니다.
+
+계절 간식도 준비되어 있습니다.
+풍향하는 한 때를, 천천히 부디.","도쿄도 니시도쿄시 다나초 3가 7-4
+영업시간 10시경~17시경까지
+정기 휴일 없음 (비가 내리면 쉬는 경우가 있습니다)",,咖啡店,"田無神社內新開了一家咖啡攤。
+
+這是一家小店，不久就會被青苔覆蓋。
+
+盡情呼吸今日所遇之人、所處之景的氣息，自由自在地享受片刻的寧靜。
+
+這家店如同旅程，將「此時此地」與「未來」交織在一起。
+
+店內也提供時令特供。
+
+請您悠閒地享受片刻的清風拂面。","東京都西東京市田無町3-7-4
+
+營業時間：約上午10:00至下午5:00
+
+休息日：無（如遇雨天可能休息）",可能,,,,,,,,,,,,,,,新着,2026/11/12,13,2026/11/12,,,,,,,,,,,,,,,,,,
+公開,C-Porte,,食事・カフェ,発酵ランチ,西東京市,"国産の白米と自然農法で育てた大きな胚芽の玄米をブレンドしています♪
+手作りの麴発酵調味料を使用した数種のおかずや自家製ぬか漬け、フルーツ酵素シロップとの麹の発酵ドレッシングの生サラダ。
+外装はモルタル造形でフランスの石壁風に。内装もDIYで施されています。
+(フリーWi-Fi、コンセントあり)","〒202-0001 東京都西東京市ひばりが丘１丁目６−１７ １７C-Porte
+営業時間 11:30~ Lo.17:00 (18:00)
+定休日 火、水、木、月",,Googleマップ,https://maps.app.goo.gl/iPsDTgBDieDpcXMz6?g_st=ic,ランチ予約,https://line.me/R/ti/p/@502dnokq,"C-Porte/20261117-013605-1.jpg
+C-Porte/20261117-013605-2.jpg
+C-Porte/20261117-013605-3.jpg
+C-Porte/20261117-013605-4.jpg
+C-Porte/20261117-013605-5.jpg","C-Porte/20261117-013605-1.jpg
+C-Porte/20261117-013605-2.jpg
+C-Porte/20261117-013605-3.jpg
+C-Porte/20261117-013605-4.jpg
+C-Porte/20261117-013605-5.jpg",https://maps.app.goo.gl/44hcHfUf2F9BNx1x9,,Fermented Lunch,"We blend domestically produced white rice with brown rice grown using natural farming methods, featuring large germs.
+We offer several side dishes using homemade koji-fermented seasonings, homemade pickled vegetables, and fresh salads with koji-fermented dressing and fruit enzyme syrup.
+The exterior is made of mortar, giving it a French stone wall look. The interior has also been renovated by DIY.
+(Free Wi-Fi and power outlets available)","1-6-17 Hibarigaoka, Nishitokyo City, Tokyo 202-0001, Japan
+17C-Porte
+Business Hours: 11:30 AM - Last Order 5:00 PM (6:00 PM)
+Closed: Tuesdays, Wednesdays, Thursdays, Mondays",,발효 점심,"국산의 백미와 자연농법으로 기른 큰 배아의 현미를 블렌드 하고 있습니다♪
+수제 국수 발효 조미료를 사용한 여러 가지 반찬과 수제 쌀겨 절임, 과일 효소 시럽과 누룩 발효 드레싱의 생 샐러드.
+외장은 모르타르 조형으로 프랑스의 석벽풍에. 인테리어도 DIY로되어 있습니다.
+(무료 Wi-Fi, 콘센트 있음)","〒202-0001 도쿄도 니시도쿄시 히바리가오카 1가 6-17 17C-Porte
+영업시간 11:30~ Lo.17:00 (18:00)
+정기 휴일 불, 물, 나무, 달",,發酵午餐,"我們選用國產白米和以天然耕作方式種植、胚芽較大的糙米混合烹調。
+
+我們提供多種配菜，包括自製米曲發酵調味料、自製醃菜以及搭配米曲發酵醬汁和果酶糖漿的新鮮沙拉。
+
+餐廳外牆採砂漿砌築，呈現法式石牆的質感。內部也經過了DIY翻新。
+
+（提供免費Wi-Fi和電源插座）","日本東京都西東京市雲雀丘1-6-17，郵遞區號：202-0001
+
+17C-Porte
+
+營業時間：上午11:30 - 最後點餐時間下午5:00（下午6:00）
+
+休息日：週二、週三、週四、週一",可能,,,,,,,,,,,,,,,新着,2026/11/17,5,2026/11/17,,,,,,,,,,,,,,,,,,
+公開,Cafe Restaurant LaVet,,食事・カフェ,レストラン,西東京市,"野菜を食べて笑顔になれるレストラン
+○ ひばりヶ丘駅南口徒歩６分
+○ 女性シェフが提供するフレンチ
+○ こだわりの野菜料理
+○ ヒューガルデン生ビールあります
+○ ワイン・ウイスキー・日本酒などお酒が充実
+○ カウンターでの一人飲みが人気
+○ 女子会・デートが楽しめる
+○ お子様連れ大歓迎","〒202-0001 東京都西東京市ひばりが丘１丁目６−４ 萩原マンション １０１
+営業時間 ランチ 11:00~ 15:00 (L.O 14:30)、ディナー 17:00~23:00 (L.O 22:30)
+定休日 水曜日",,Instagram,https://www.instagram.com/caferestaurant_lavet?mdxt=bHhpcHBkdGgzNWJn,,,"Cafe Restaurant LaVet/20261117-013643-1.jpg
+Cafe Restaurant LaVet/20261117-013643-2.jpg
+Cafe Restaurant LaVet/20261117-013643-3.jpg
+Cafe Restaurant LaVet/20261117-013643-4.jpg
+Cafe Restaurant LaVet/20261117-013643-5.jpg","Cafe Restaurant LaVet/20261117-013643-1.jpg
+Cafe Restaurant LaVet/20261117-013643-2.jpg
+Cafe Restaurant LaVet/20261117-013643-3.jpg
+Cafe Restaurant LaVet/20261117-013643-4.jpg
+Cafe Restaurant LaVet/20261117-013643-5.jpg",https://maps.app.goo.gl/eQAnXdX8XJT4zTbt5,,restaurant,"A restaurant where you can smile while eating vegetables
+○ 6-minute walk from Hibarigaoka Station South Exit
+○ French cuisine served by a female chef
+○ Carefully prepared vegetable dishes
+○ Hoegaarden draft beer available
+○ Wide selection of alcoholic beverages including wine, whiskey, and sake
+○ Popular for solo drinking at the counter
+○ Perfect for girls' nights out and dates
+○ Children welcome","1-6-4 Hibarigaoka, Nishitokyo City, Tokyo 202-0001, Japan, Hagiwara Mansion 101
+Business Hours: Lunch 11:00~15:00 (Last Order 14:30), Dinner 17:00~23:00 (Last Order 22:30)
+Closed: Wednesdays",,레스토랑,"야채를 먹고 웃는 레스토랑
+○ 히바리가오카역 남쪽 출입구 도보 6분
+○ 여성 요리사가 제공하는 프렌치
+○ 조건의 야채 요리
+○ 휴가 덴 생 맥주 있습니다
+○ 와인·위스키·일본술 등 술이 충실
+○ 카운터에서 혼자 마시는 것이 인기
+○ 여자회・데이트를 즐길 수 있다
+○ 어린이 동반 환영","〒202-0001 도쿄도 니시도쿄시 히바리가오카 1가 6-4 하기와라 아파트 101
+영업시간 점심 11:00~ 15:00 (L.O 14:30), 저녁 17:00~23:00 (L.O 22:30)
+정기 휴일 수요일",,餐廳,"讓你邊吃蔬菜邊微笑的餐廳
+
+○ 從日羽丘站南口步行6分鐘
+
+○ 女廚師掌匙的法式料理
+
+○ 精心烹調的蔬菜料理
+
+○ 提供福佳生啤
+
+○ 提供豐富的酒水選擇，包括葡萄酒、威士忌和清酒
+
+○ 吧台是獨自小酌的理想場所
+
+○ 非常適合閨蜜聚會和情侶約會
+
+○ 歡迎兒童光臨","日本東京都西東京市雲雀丘1-6-4，萩原大樓101室（郵編：202-0001）
+
+營業時間：午餐 11:00～15:00（最後點餐時間 14:30），晚餐 17:00～23:00（最後點餐時間 22:30）
+
+休息日：週三",可能,,,,,,,,,,,,,,,新着,2026/11/17,11,2026/11/17,,,,,,,,,,,,,,,,,,
+公開,なっちゃんち｜ごちそう豚汁のカフェ,,食事・カフェ,カフェ,西東京市,"田無神社鳥居の向かい。
+
+ごちそう豚汁とジェラート。
+ハンドメイドと、小さなイベント。
+
+人、食、想いで、
+日常にHappyを。
+
+駐輪場｜授乳室｜おむつ替え｜フラット席","〒188-0011 東京都西東京市田無町２丁目１６−１０ 1F
+営業時間 10:00～17:00｜金曜のみ21:00まで
+定休日 不定休",,Instagram,https://www.instagram.com/natchanchi_0424?hvrq=YnE1dW5kYmF1eHk3,,,"なっちゃんち｜ごちそう豚汁のカフェ/20261125-175510-1.jpg
+なっちゃんち｜ごちそう豚汁のカフェ/20261125-175510-2.jpg
+なっちゃんち｜ごちそう豚汁のカフェ/20261125-175510-3.jpg
+なっちゃんち｜ごちそう豚汁のカフェ/20261125-175510-4.jpg
+なっちゃんち｜ごちそう豚汁のカフェ/20261125-175510-5.jpg","なっちゃんち｜ごちそう豚汁のカフェ/20261125-175510-1.jpg
+なっちゃんち｜ごちそう豚汁のカフェ/20261125-175510-2.jpg
+なっちゃんち｜ごちそう豚汁のカフェ/20261125-175510-3.jpg
+なっちゃんち｜ごちそう豚汁のカフェ/20261125-175510-4.jpg
+なっちゃんち｜ごちそう豚汁のカフェ/20261125-175510-5.jpg",https://maps.app.goo.gl/GKC2VAhg3R5ZAnBs9,,Cafe,"Across from the torii gate of Tanashi Shrine.
+
+Delicious pork miso soup and gelato.
+
+Handmade goods and small events.
+
+People, food, and memories,
+bringing happiness to everyday life.
+
+Bicycle parking | Nursing room | Diaper changing | Flat seating","1F, 2-16-10 Tanashi-cho, Nishitokyo-shi, Tokyo 188-0011
+Business Hours: 10:00 AM - 5:00 PM | Fridays only until 9:00 PM
+Closed: Irregular holidays",,카페,"타나미 신사 도리이 맞은편.
+
+잔치 돼지 국물과 젤라토.
+핸드메이드와 작은 이벤트.
+
+사람, 음식, 마음,
+일상 해피를.
+
+주륜장 | 수유실 | 기저귀 교체 | 플랫 좌석","〒188-0011 도쿄도 니시도쿄시 다나초 2가 16-10 1F
+영업시간 10:00～17:00｜금요일만 21:00까지
+정기 휴일 부정기",,咖啡店,"位於田無神社鳥居對面。
+
+美味的豬肉味噌湯和義式冰淇淋。
+
+手工製品和小型活動。
+
+人、美食和回憶，
+
+為日常生活帶來幸福。
+
+自行車停車處 | 母嬰室 | 尿布更換區 | 平躺座椅","東京都西東京市田無町2-16-10 1樓 郵編：188-0011
+
+營業時間：上午10:00 - 下午5:00 | 週五延長至晚上9:00
+
+休息日：不定期休息",可能,,,,,,,,,,,,,,,新着,2026/11/25,8,2026/11/25,,,,,,,,,,,,,,,,,,
+公開,日用品茶屋 たいやぎ,,パン・お菓子,たい焼きと日用品,西東京市,"日用品とたい焼きのお店です。
+あんこだけじゃないバラエティ豊かなたい焼きと、店主がセレクトした日用品雑貨のお店です。薄皮で軽やかな食感のたい焼きは、月・火・土曜日は小麦粉の皮生地、木・金曜日は米粉の皮生地でお楽しみいただけます。","〒202-0015 東京都西東京市保谷町３丁目２４−１
+営業時間 平日11:00〜18:00ごろ / 土曜11:00〜16:00ごろ
+定休日 水・日・祝",,Instagram,https://www.instagram.com/taiyagiyaita?gwpx=bWgwdGN3amJvcGZm,,,"日用品茶屋 たいやぎ/20261125-175722-1.jpg
+日用品茶屋 たいやぎ/20261125-175722-2.jpg","日用品茶屋 たいやぎ/20261125-175722-1.jpg
+日用品茶屋 たいやぎ/20261125-175722-2.jpg",https://maps.app.goo.gl/C5GCEY9Hj7ynynyk7,,Taiyaki and daily necessities,"This is a shop selling daily necessities and taiyaki (fish-shaped cakes filled with sweet bean paste).
+
+We offer a wide variety of taiyaki, not just those filled with sweet bean paste, and a selection of daily necessities and miscellaneous goods chosen by the owner. Our taiyaki have a thin, light crust; on Mondays, Tuesdays, and Saturdays, we use wheat flour dough, and on Thursdays and Fridays, we use rice flour dough.","3-24-1 Hoya-cho, Nishitokyo-shi, Tokyo 202-0015
+Business Hours: Weekdays 11:00 AM - 6:00 PM / Saturdays 11:00 AM - 4:00 PM
+Closed: Wednesdays, Sundays, and public holidays",,타이야키와 일용품,"일용품과 타이야키의 가게입니다.
+앙코만이 아닌 버라이어티 풍부한 타이야키와, 점주가 셀렉트 한 일용품 잡화의 가게입니다. 얇은 피부로 경쾌한 식감의 타이야키는 월·화·토요일은 밀가루의 가죽 원단, 나무·금요일은 쌀가루의 가죽 원단에서 즐길 수 있습니다.","〒202-0015 도쿄도 니시도쿄시 호야초 3가 24-1
+영업시간 평일 11:00~18:00경 / 토요일 11:00~16:00경
+정기휴일 물・일・축",,鯛魚燒和日用品,"這是一家販售日用品和鯛魚燒（一種魚形糕點，內餡是甜豆沙）的店。
+
+我們提供各種鯛魚燒，不只是甜豆沙餡的，還有店主精心挑選的各種日用品和雜貨。我們的鯛魚燒皮薄而酥脆；週一、週二和週六使用小麥粉麵團，週四和週五使用米粉麵團。","東京都西東京市保屋町3-24-1 郵編：202-0015
+
+營業時間：週一至週五 11:00 - 18:00 / 週六 11:00 - 16:00
+
+休息日：週三、週日及假日",可能,,,,,,,,,,,,,,,新着,2026/11/25,2,2026/11/25,,,,,,,,,,,,,,,,,,
+公開,ブレッツァ珈琲,,食事・カフェ,コーヒー豆,西東京市,"西東京市の外れにあるコーヒー豆の焙煎工房です。
+世界のコーヒー産地から輸入されるコーヒー豆の原料（生豆）を直火式の焙煎機で深煎りから浅煎りまで煎り分けて、お客様の多様な好みにお応え出来るように心掛けております。
+
+特別なコーヒーではなく、目指しているのは寄り添うコーヒーです。
+是非お気軽にご来店ください。","〒202-0002 東京都西東京市ひばりが丘北２丁目７−１８
+営業時間 10:00〜18:00
+定休日 日曜日と第二水曜日",,Instagram,https://www.instagram.com/brezza_coffee?gwpx=eTAwbzBtM3FtaW85,,,"ブレッツァ珈琲/20261128-124106-1.jpg
+ブレッツァ珈琲/20261128-124106-2.jpg
+ブレッツァ珈琲/20261128-124106-3.jpg
+ブレッツァ珈琲/20261128-124106-4.jpg
+ブレッツァ珈琲/20261128-124106-5.jpg","ブレッツァ珈琲/20261128-124106-1.jpg
+ブレッツァ珈琲/20261128-124106-2.jpg
+ブレッツァ珈琲/20261128-124106-3.jpg
+ブレッツァ珈琲/20261128-124106-4.jpg
+ブレッツァ珈琲/20261128-124106-5.jpg",https://maps.app.goo.gl/f919vMykxosTr1HAA,,coffee beans,"This is a coffee bean roasting workshop located on the outskirts of Nishitokyo City.
+
+We roast raw coffee beans (green beans) imported from coffee-producing regions around the world using a direct-fire roasting machine, ranging from dark to light roasts, striving to meet the diverse preferences of our customers.
+
+We don't aim for a special kind of coffee; we aim for a coffee that resonates with you.
+
+Please feel free to visit us.","2-7-18 Hibarigaoka Kita, Nishitokyo City, Tokyo 202-0002
+Business Hours: 10:00 AM - 6:00 PM
+Closed: Sundays and the second Wednesday of each month",,커피 콩,"니시 도쿄시 밖에있는 커피 콩의 로스팅 공방입니다.
+세계의 커피 산지에서 수입되는 커피 콩의 원료(생두)를 직화식 로스팅기로 볶은 것부터 얕은 볶음까지 볶아 나누어 고객의 다양한 취향에 응할 수 있도록 유의하고 있습니다.
+
+특별한 커피가 아니라, 목표로 하는 것은 다가오는 커피입니다.
+부디 부담없이 내점해 주세요.","〒202-0002 도쿄도 니시도쿄시 히바리가오카키타 2가 7-18
+영업시간 10:00~18:00
+정기 휴일 일요일과 두 번째 수요일",,咖啡豆,"這是位於西東京郊區的一家咖啡豆烘焙工坊。
+
+我們使用直火式烘焙機，烘焙從世界各地咖啡產區進口的生咖啡豆（綠豆），烘焙程度從深烘焙到淺烘焙不等，力求滿足顧客多樣化的口味偏好。
+
+我們追求的不是某種特定的咖啡，而是能與您產生共鳴的咖啡。
+
+歡迎您隨時光臨。","東京都西東京市雲雀丘北2-7-18 郵編：202-0002
+
+營業時間：上午10:00 - 下午6:00
+
+休息日：週日及每月第二個週三",可能,,,,,,,,,,,,,,,新着,2026/11/28,9,2026/11/28,,,,,,,,,,,,,,,,,,
+公開,そろタッチ新座片山校,そろたっちにいざかたやま,教室・体験,タブレット式暗算教室,新座市,"そろタッチとは、そろばんの仕組みをタブレットで応用した新しい暗算学習法です！
+数字を珠の形に置きかえ映像処理するイメージ（そろばん式）暗算をゲーム感覚で学びます。","埼玉県新座市片山１丁目１２−１７（ドリー厶シェアアトリエ2階）
+営業時間 毎週火曜15時30分/16時30分　各回50分
+定休日 月、水、木、金、土、日（大会やイベント以外）
+ドリー厶シェアアトリエの駐車場をご利用ください",現金のみ,Instagram,https://www.instagram.com/sorotouch_katayama?cnvx=ams5NGtqa3JranVu,公式サイト,https://www.sorotouch.jp/,"そろタッチ新座片山校/20261208-144814-1.jpg
+そろタッチ新座片山校/20261208-144814-2.jpg
+そろタッチ新座片山校/20261208-144814-3.jpg
+そろタッチ新座片山校/20261208-144814-4.jpg
+そろタッチ新座片山校/20261208-144814-5.jpg",,https://www.google.com/maps/search/?api=1&query=%E3%81%9D%E3%82%8D%E3%82%BF%E3%83%83%E3%83%81%E6%96%B0%E5%BA%A7%E7%89%87%E5%B1%B1%E6%A0%A1%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E6%96%B0%E5%BA%A7%E5%B8%82%E7%89%87%E5%B1%B1%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%91%EF%BC%92%E2%88%92%EF%BC%91%EF%BC%97%EF%BC%88%E3%83%89%E3%83%AA%E3%83%BC%E5%8E%B6%E3%82%B7%E3%82%A7%E3%82%A2%E3%82%A2%E3%83%88%E3%83%AA%E3%82%A82%E9%9A%8E%EF%BC%89,Let's go to Sorotatchi Katayama,Tablet-based mental arithmetic classes,"Sorotouch is a new mental arithmetic learning method that applies the principles of the abacus to a tablet!
+
+It uses image processing (abacus style) to replace numbers with the shapes of beads, allowing you to learn mental arithmetic in a game-like way.","1-12-17 Katayama, Niiza City, Saitama Prefecture (Dream Share Atelier 2nd Floor)
+Opening Hours: Every Tuesday 3:30 PM / 4:30 PM (50 minutes each session)
+Closed: Monday, Wednesday, Thursday, Friday, Saturday, Sunday (except for competitions and events)
+Please use the Dream Share Atelier parking lot.",곧 타카야마,태블릿 식 암산 교실,"슬로우 터치란, 주판의 구조를 타블렛으로 응용한 새로운 암산 학습법입니다!
+숫자를 주름의 형태로 바꾸어 영상 처리하는 이미지(주판식) 암산을 게임 감각으로 배웁니다.","사이타마현 신자시 카타야마 1가 12-17
+영업시간 매주 화요일 15시 30분/16시 30분 각회 50분
+정기휴일 월, 물, 나무, 금, 토, 일(대회나 이벤트 이외)
+돌리가 쉐어 아틀리에 주차장을 이용하십시오.",我們去索羅塔奇片山吧,以平板電腦為基礎的心算課程,"Sorotouch 是全新的心算學習方法，它將算盤的原理應用在平板電腦上！
+
+它採用影像處理技術（類似算盤），用珠子的形狀代替數字，讓您以遊戲化的方式學習心算。","地址：埼玉縣新座市片山1-12-17（Dream Share Atelier 2樓）
+
+營業時間：每週二下午3:30/4:30（每堂課50分鐘）
+
+休息日：週一、週三、週四、週五、週六、週日（比賽和活動除外）
+
+請使用Dream Share Atelier停車場。",可能,日本語が分かるお子さまと保護者さま,Children who understand Japanese and their guardians,일본어를 아는 어린이와 보호자,懂日語的孩子和他們的監護人,Sorotouch niizakatayama,,,,,,,,,,新着,2026/12/08,4,2026/12/08,Dream Share Atelier,美味しいランチがいただけます。お教室としてだけではなく、個人のイベント利用にも使用させて頂いています。,"こはるびより
+ふぉとスタジオ",子ども達や家族の記念日に利用しています。子どもの自由な笑顔、ありのままの表情をステキに可愛く撮影してくれます,SoloBread,オープン当初、パンの自動販売機!?と興味津々で購入しました。パンの生地自体の味が美味しい、パン屋さんです。,You can enjoy a delicious lunch here. It's used not only for classes but also for private events.,"맛있는 점심을 드실 수 있습니다. 교실로서 뿐만이 아니라, 개인의 이벤트 이용에도 사용시키고 받고 있습니다.",您可以在這裡享用美味的午餐。這裡不僅用於授課，也用於舉辦私人活動。,We use this service for special occasions for our children and family. They beautifully and adorably capture our children's free smiles and natural expressions.,"아이들과 가족의 기념일에 이용하고 있습니다. 아이의 자유로운 미소, 있는 그대로의 표정을 멋지게 귀엽게 촬영해 줍니다",我們會在孩子和家人的特殊場合使用這項服務。他們能捕捉到孩子們燦爛的笑容和自然的表情，拍得非常漂亮可愛。,"When it first opened, I was intrigued by the bread vending machine and bought some bread! This bakery has delicious bread dough.","오픈 당초, 빵의 자동판매기!?와 흥미진진하게 구입했습니다. 빵 원단 자체의 맛이 맛있는 빵집입니다.",這家店剛開幕的時候，我被麵包自動販賣機吸引住了，就買了一些麵包！這家麵包店的麵包麵團非常好吃。,,,

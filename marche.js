@@ -179,6 +179,11 @@
   load().then(function (t) {
     shops = shuffle(pick(t));
     remember(shops.length); show(shops.length > 0);
+    // 2026-12-15（SEOの点検）：載るお店が0軒のあいだは、marche.html の head に noindex がある。
+    // 1軒目が載ったら、ここで外す（Google が読み直すときのため）。ただし Google は最初の HTML の noindex を見て
+    // 読むのをやめることがあるので、1軒目が載ったら marche.html の noindex の1行を消し、sitemap.xml に戻す（手順はノート）。
+    var rb = document.querySelector('meta[name="robots"][data-until-marche]');
+    if (rb && shops.length) { rb.parentNode.removeChild(rb); try { console.info('[ぐるりマルシェ] お店が載ったので noindex を外しました。marche.html の noindex の行を消し、sitemap.xml に戻してください。'); } catch (e) {} }
     loading.hidden = true;
     render();
   }).catch(function () {
