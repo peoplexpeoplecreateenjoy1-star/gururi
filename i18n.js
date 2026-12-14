@@ -463,7 +463,7 @@
     'town.t2.p': ['習い事の施設などに。', 'At places for lessons and more.', '배움터 등에.', '才藝教室等地方。'],
     'town.t3.h': ['地域の学校', 'Local schools', '지역 학교', '在地學校'],
     'town.t3.p': ['近くの学校にも、<wbr>貼っていただいています。', 'Schools nearby kindly put them up, too.', '가까운 학교에도 붙어 있습니다.', '附近的學校也幫忙張貼。'],
-    'town.close': ['通りがかりに見かけたら、<wbr>QRコードから<wbr>のぞいてみてください。<br>ご協力くださっている<wbr>みなさまに、<wbr>心から感謝しています。', 'If you spot one on your way, take a peek through the QR code.<br>We are truly grateful to everyone who helps.', '지나가다 보시면 QR코드로 살짝 들여다봐 주세요.<br>협력해 주시는 모든 분께 진심으로 감사드립니다.', '路過時看到的話，歡迎掃描 QR 碼看看。<br>由衷感謝每一位協助我們的人。'],
+    'town.close': ['通りがかりに見かけたら、<wbr>QRコードから<wbr>のぞいてみてください。', 'If you spot one on your way, take a peek through the QR code.', '지나가다 보시면 QR코드로 살짝 들여다봐 주세요.', '路過時看到的話，歡迎掃描 QR 碼看看。'],
     'ht.h': ['まちのあちこちに、<wbr>ぐるりのポスター', 'GURURI posters, all around town', '마을 곳곳에 구루리 포스터', '街區各處的 GURURI 海報'],
     'ht.p': ['地域のお店や施設、<wbr>学校のご協力で、<wbr>貼っていただいています。', 'Local shops, everyday places, and schools kindly put them up for us.', '지역 가게와 시설, 학교의 협력으로 붙어 있습니다.', '在在地店家、設施與學校的協助下張貼。'],
     'ht.link': ['ぐるりについて', 'About GURURI', '구루리에 대해', '關於 GURURI'],
