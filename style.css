@@ -1445,3 +1445,6 @@ html:not([lang="ja"]) .ft-words{display:none}
 .text-more{display:inline-flex;align-items:center;min-height:44px;margin:0 0 2px;padding:0 2px;border:0;background:none;color:var(--terra-dk);font-family:var(--maru);font-weight:700;font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
 .text-more[hidden]{display:none}
 .text-more:focus-visible{outline:3px solid rgba(94,154,78,.6);outline-offset:2px;border-radius:4px}
+
+/* 2026-12-16：カードはぐるっと回る（minna.js）。前と後ろの写しは、パソコンの横並びでは出さない */
+@media (min-width:721px){.mn-c.is-clone{display:none}}

@@ -15,36 +15,77 @@
   function ga(name, p) { try { if (typeof gtag === 'function') gtag('event', name, p || {}); } catch (e) {} }
   var page = document.body.getAttribute('data-page');
 
-  /* ───── トップ：カード3枚（スマホは横にすべらせる・5秒ごとに自動で右へ。2026-12-13 夜・G） ─────
-     指でさわったり、画面から外れているあいだは止める。動きを減らす設定の方には自動で動かさない。パソコン（3枚横並び）では動かさない */
+  /* ───── トップ：カード（スマホは横にすべらせる・5秒ごとに自動で右へ。2026-12-13 夜・G） ─────
+     2026-12-16（G）：ぐるっと回る形に。最後のカードの次は1枚目（指でも自動でも）。最初のカードから左へも、最後のカードへ回る。
+     しくみ：カードの写し（見えるが読み上げ・Tabでは止まらない）を前と後ろにひとそろいずつ置き、すべり終わったら、
+     まん中のひとそろいの同じカードへ、見た目の変わらない位置に移る。カードの枚数が増えても、そのまま回る（点の数もカードの数に合わせる）。
+     指でさわったり、画面から外れているあいだは止める。動きを減らす設定の方には自動で動かさない。パソコン（横並び）では写しを出さず、動かさない */
   var row = document.getElementById('mn-row'), dots = document.getElementById('mn-dots');
   if (row && dots) {
-    var spans = dots.querySelectorAll('span'), cards = row.querySelectorAll('.mn-c');
-    var cur = 0, timer = null, resume = null, visible = true;
+    var real = Array.prototype.slice.call(row.querySelectorAll('.mn-c'));
+    var N = real.length;
+    if (dots.children.length !== N) dots.innerHTML = real.map(function (c, i) { return '<span' + (i ? '' : ' class="is-on"') + '></span>'; }).join('');
+    var spans = dots.querySelectorAll('span');
+    var clone = function (c) {
+      var k = c.cloneNode(true);
+      k.classList.add('is-clone'); k.setAttribute('aria-hidden', 'true'); k.setAttribute('tabindex', '-1');
+      k.querySelectorAll('[id]').forEach(function (x) { x.removeAttribute('id'); });
+      return k;
+    };
+    if (N > 1) {
+      var before = document.createDocumentFragment(), after = document.createDocumentFragment();
+      real.forEach(function (c) { before.appendChild(clone(c)); after.appendChild(clone(c)); });
+      row.insertBefore(before, real[0]);
+      row.appendChild(after);
+    }
+    var all = function () { return Array.prototype.slice.call(row.querySelectorAll('.mn-c')).filter(function (c) { return c.offsetParent !== null; }); };
+    var timer = null, resume = null, visible = true, touching = false, settle = null;
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var slides = function () { return row.scrollWidth > row.clientWidth + 4; };
+    var slides = function () { return N > 1 && row.scrollWidth > row.clientWidth + 4; };
     var near = function () {
-      var mid = row.getBoundingClientRect().left + row.clientWidth / 2, best = 0, bd = 1e9;
-      cards.forEach(function (c, i) { var r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      var mid = row.getBoundingClientRect().left + row.clientWidth / 2, best = 0, bd = 1e9, cs = all();
+      cs.forEach(function (c, i) { var r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
       return best;
     };
-    var mark = function () { cur = near(); spans.forEach(function (s, i) { s.classList.toggle('is-on', i === cur); }); };
+    var leftOf = function (c) { return c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2; };
+    var jump = function (c) {   // 見た目を変えずに移る（すべらせない）
+      var sb = row.style.scrollBehavior; row.style.scrollBehavior = 'auto';
+      row.scrollLeft = leftOf(c);
+      row.style.scrollBehavior = sb;
+    };
+    var mark = function () { var i = near() % N; spans.forEach(function (s, j) { s.classList.toggle('is-on', j === i); }); };
+    var home = function () {   // 写しのところで止まっていたら、まん中のひとそろいの同じカードへ
+      if (!slides()) return;
+      var cs = all(); if (cs.length < N * 3) return;
+      var i = near(); if (i >= N && i < N * 2) return;
+      jump(cs[N + (i % N)]);
+    };
     var go = function (i) {
-      var c = cards[i]; if (!c) return;
-      row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+      var cs = all(), c = cs[i]; if (!c) return;
+      row.scrollTo({ left: leftOf(c), behavior: still ? 'auto' : 'smooth' });
     };
     var stop = function () { clearInterval(timer); timer = null; };
     var start = function () {
       stop();
       if (still || !slides() || !visible || document.hidden) return;
-      timer = setInterval(function () { go((near() + 1) % cards.length); }, 5000);
+      timer = setInterval(function () { home(); go(near() + 1); }, 5000);
     };
     var pause = function () { stop(); clearTimeout(resume); resume = setTimeout(start, 8000); };
-    row.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    var settled = function () { if (!touching) { home(); mark(); } };
+    row.addEventListener('scroll', function () {
+      window.requestAnimationFrame(mark);
+      clearTimeout(settle); settle = setTimeout(settled, 160);
+    }, { passive: true });
+    if ('onscrollend' in window) row.addEventListener('scrollend', function () { clearTimeout(settle); settled(); });
+    row.addEventListener('touchstart', function () { touching = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (ev) { row.addEventListener(ev, function () { touching = false; clearTimeout(settle); settle = setTimeout(settled, 160); }, { passive: true }); });
     ['touchstart', 'pointerdown', 'wheel', 'focusin'].forEach(function (ev) { row.addEventListener(ev, pause, { passive: true }); });
     row.addEventListener('mouseenter', stop); row.addEventListener('mouseleave', start);
     document.addEventListener('visibilitychange', start);
-    window.addEventListener('resize', start);
+    var place = function () { if (slides()) { var cs = all(); if (cs.length >= N * 3) jump(cs[N + (near() % N)]); } mark(); };
+    window.addEventListener('resize', function () { place(); start(); });
+    window.addEventListener('load', place);
+    place();
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; start(); }, { threshold: 0.3 }).observe(row);
     } else start();
