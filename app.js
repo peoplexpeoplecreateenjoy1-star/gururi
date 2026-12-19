@@ -1686,3 +1686,41 @@
       var ld = document.getElementById('shop-loading'); ld.setAttribute('data-i18n', 'error'); ld.textContent = T('error');
     });
 })();
+
+// スマホで、見出しは真ん中・文は左ぞろえのまとまりを、まとまりごと真ん中に置く（2026-12-19・G「左に寄りすぎ？」）
+// 行の折り返しは変えない：いちばん長い行の右と左の空きをそろえるだけ（左右の margin を同じだけずらす。幅は変わらない）
+// 対象：ぐるりについての「こんなお店、あったんだ。」の文・「目指している景色」の文・「大切にしていること」の3つのカード
+(function () {
+  // カードは1枚ずつ（離れて並ぶので、01・02・03 の位置が数px ちがっても目立たない。1枚ごとの釣り合いを優先）
+  var GROUPS = ['.intro-c .intro-body', '.view-tx', '.vcard-body'];
+  function shiftOf(e) {
+    var cs = window.getComputedStyle(e);
+    if ((cs.writingMode || '').indexOf('vertical') === 0) return 0;   // 縦書きのときはしない
+    var r = e.getBoundingClientRect();
+    var cl = r.left + (parseFloat(cs.paddingLeft) || 0), cr = r.right - (parseFloat(cs.paddingRight) || 0);
+    var minL = Infinity, maxR = -Infinity, w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      if (!n.nodeValue.trim()) continue;
+      var rg = document.createRange(); rg.selectNodeContents(n);
+      var qs = rg.getClientRects();
+      for (var i = 0; i < qs.length; i++) { if (qs[i].width < 1) continue; if (qs[i].left < minL) minL = qs[i].left; if (qs[i].right > maxR) maxR = qs[i].right; }
+    }
+    return isFinite(maxR) ? Math.floor(((cr - maxR) - (minL - cl)) / 2) : 0;
+  }
+  function run() {
+    GROUPS.forEach(function (sel) {
+      var els = [].slice.call(document.querySelectorAll(sel)); if (!els.length) return;
+      els.forEach(function (e) { e.style.marginLeft = ''; e.style.marginRight = ''; });
+      if (window.innerWidth > 720) return;
+      var shs = els.map(shiftOf);
+      els.forEach(function (e, i) { var sh = shs[i]; if (sh > 2) { e.style.marginLeft = sh + 'px'; e.style.marginRight = (-sh) + 'px'; } });
+    });
+  }
+  var tm = null;
+  function later() { clearTimeout(tm); tm = setTimeout(run, 120); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  window.addEventListener('load', run);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  window.addEventListener('resize', later);
+  document.addEventListener('gururi:lang', later);
+})();
