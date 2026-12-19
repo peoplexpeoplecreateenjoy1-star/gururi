@@ -1,2 +1,5 @@
 id,デザインの名前,テーマ,開始日,終了日,確認用のページ,メモ
-december,12月：シティポップのクリスマス,クリスマス,2026-12-01,2026-12-31,https://gururi.torimich.com/?season=december,2026-11-23 G確認
+december,12月：シティポップのクリスマス,クリスマス,2026-12-01,2026-12-25,https://gururi.torimich.com/?season=december,2026-11-23 G確認
+nenmatsu,年の瀬：お正月の準備,年末（しめ縄・門松・鏡餅・よいお年を）,2026-12-26,2026-12-31,https://gururi.torimich.com/?season=nenmatsu,2026-12-19 G依頼
+shogatsu,お正月：あけましておめでとう,お正月（門松・しめ縄・鏡餅・凧・梅・初日の出・初みくじ）＋1月の花水木,2027-01-01,2027-01-07,https://gururi.torimich.com/?season=shogatsu,2026-12-19 G依頼
+january,1月：冬の空と花水木,冬の澄んだ空・花水木の冬芽と赤い実・ひよどり,2027-01-08,2027-01-31,https://gururi.torimich.com/?season=january,2026-12-19 G依頼
