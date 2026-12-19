@@ -87,12 +87,17 @@
     var SK = 'gururi_strip_x';
     var keep = function () { try { sessionStorage.setItem(SK, String(Math.round(row.scrollLeft))); } catch (x) {} };
     var x0 = null; try { x0 = sessionStorage.getItem(SK); } catch (x) {}
+    // 2026-12-20・G：いま開いているページの項目（おみくじ・パズル・ニュースなど）があるときは、いつもその項目を真ん中へ
+    //   （右上のメニューから開いたときも、帯の外に隠れないように）。端の項目は、すべれるところまで。ないページ（お店をさがすなど）は、覚えた位置へ
     var put = function () {
-      if (x0 !== null) row.scrollLeft = Number(x0) || 0;
-      else { var h = row.querySelector('[aria-current="page"]'); if (h) row.scrollLeft = Math.max(0, h.offsetLeft - row.clientWidth / 2 + h.offsetWidth / 2); }
+      var h = row.querySelector('[aria-current="page"]');
+      if (h) row.scrollLeft = Math.max(0, Math.min(row.scrollWidth - row.clientWidth, h.offsetLeft - (row.clientWidth - h.offsetWidth) / 2));
+      else if (x0 !== null) row.scrollLeft = Number(x0) || 0;
       edge();
     };
     put(); requestAnimationFrame(put);
+    window.addEventListener('load', put);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(put);   // 文字の読み込みで幅が変わったあとも
     row.addEventListener('scroll', keep, { passive: true });
     row.addEventListener('click', keep);
   }

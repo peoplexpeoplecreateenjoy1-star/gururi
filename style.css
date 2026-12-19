@@ -1502,3 +1502,5 @@ html .intro.intro-s h2{font-size:32px;letter-spacing:.14em;margin-bottom:10px}
 .omk-nav2 [data-strip="omikuji"]:hover,.omk-nav2 [data-strip="visit"]:hover{background:#F3DACD}
 .nav .omk-nav2 a[data-strip="news"][aria-current="page"]{background:#F6E6B4;border-color:#C9A24A}
 .nav .omk-nav2 a[data-strip="omikuji"][aria-current="page"],.nav .omk-nav2 a[data-strip="visit"][aria-current="page"]{background:#F1D3C4;border-color:#C27A5C}
+/* 2026-12-20・G：いま開いているページの項目は、帯の真ん中で止まるように（ほかの項目は、今までどおり左端にそろえて止まる） */
+.omk-nav2 [aria-current="page"]{scroll-snap-align:center}
