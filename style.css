@@ -1484,3 +1484,12 @@ html .intro.intro-s h2{height:auto;max-width:none;writing-mode:horizontal-tb;fon
 @media (max-width:720px){.intro-s + .wave + .shops{padding-top:6px}}
 /* ぐるりについて：移した紹介文は、ボタンがないので段落のあいだを元のまま（最後から2つめの段落の余白を付けない） */
 .intro.intro-c .intro-body > p{margin-bottom:0}
+/* 2026-12-19・G「文字の大きさに緩急がない」：ロゴと「こんなお店、あったんだ。」を大きく（本文はそのまま） */
+.hd .brand img{height:48px}
+.hd .brand .brand-area{font-size:19px}
+@media (max-width:720px){.hd .brand img{height:40px}.hd .brand .brand-area{font-size:16px}}
+@media (max-width:385px){.hd .brand img{height:35px}.hd .brand .brand-area{font-size:14px}}
+@media (max-width:440px){html:not([lang="ja"]) .hd .brand img{height:34px}html:not([lang="ja"]) .hd .brand .brand-area{font-size:13px}}
+html .intro.intro-s h2{font-size:32px;letter-spacing:.14em;margin-bottom:10px}
+@media (max-width:720px){html .intro.intro-s h2{font-size:25px;letter-spacing:.1em}}
+@media (max-width:360px){html .intro.intro-s h2{font-size:22px}}
