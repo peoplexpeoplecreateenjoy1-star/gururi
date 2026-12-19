@@ -231,6 +231,18 @@
   }
   function townW(svg) { var ft = document.querySelector('.ft'); if (ft) ft.insertBefore(el('div', 's-town', svg), ft.firstChild); }
   function headW(cls, html) { var hd = document.querySelector('.hd'); if (hd) hd.appendChild(el('div', cls, html || '')); }
+  function bandW(cls) {   // 写真のすぐ下の、文字のない帯
+    var after = document.querySelector('.hero') || document.querySelector('.c-hero, .jn-hero');
+    if (after && after.parentNode) after.parentNode.insertBefore(el('div', cls), after.nextSibling);
+  }
+  function markH2() {   // ページの中の見出しの上に、小さな季節の印（縦書き・ページのいちばん下・プライバシーの文などには付けない）
+    [].forEach.call(document.querySelectorAll('main h2, section h2'), function (h) {
+      if (h.closest && h.closest('.ft, footer, .pp-doc, .ct-card, .omk-box, [role="dialog"]')) return;
+      var cs = window.getComputedStyle(h);
+      if ((cs.writingMode || '').indexOf('vertical') === 0) return;
+      h.classList.add('s-mk', cs.textAlign === 'center' ? 's-mk-c' : 's-mk-l');
+    });
+  }
 
   var SVGW = function (vb, inner, par) { return '<svg viewBox="' + vb + '"' + (par ? ' preserveAspectRatio="' + par + '"' : '') + ' xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>'; };
 
@@ -330,17 +342,21 @@
     + '<g fill="#C8362E"><circle cx="310" cy="96" r="2.4"/><circle cx="520" cy="100" r="2.4"/><circle cx="778" cy="96" r="2.4"/></g>', 'xMidYMax slice');
 
   function january(withNewYear) {
-    if (!withNewYear) fallW('s-fall-j', ['dot', 'dot', 'glint'], 14, 9);
     headW('s-dogwood', DOGWOOD);
     if (!withNewYear) {
+      fallW('s-fall-j', ['flake', 'dot', 'saz', 'flake', 'glint', 'dot', 'saz'], 30, 18);
+      headW('s-dogwood s-dogwood-l', DOGWOOD);
       swapTiles(JTILES);
       flyer(BIRD, 's-bird');
+      bandW('s-band-j');
+      markH2();
       townW(TOWN_J);
     }
   }
   function shogatsu() {
     january(true);
-    fallW('s-fall-s', ['ume', 'ume', 'dot'], 18, 11);
+    fallW('s-fall-s', ['ume', 'umew', 'kin', 'ume', 'dot', 'umew', 'kin'], 30, 18);
+    markH2();
     headW('s-shime', SHIME);
     swapTiles(STILES);
     flyer(KITE, 's-kite');
@@ -348,7 +364,8 @@
     townW(TOWN_S);
   }
   function nenmatsu() {
-    fallW('s-fall-n', ['dot'], 10, 6);
+    fallW('s-fall-n', ['dot', 'flake', 'kin', 'dot'], 22, 14);
+    markH2();
     headW('s-shime s-shime-half', SHIME);
     swapTiles(NTILES);
     flyer(BIRD, 's-bird');
@@ -452,14 +469,31 @@
 
   ready(rare);
 
-  var CAT = '<svg viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg">'
-    + '<path class="t-tail" d="M22 34C10 30 6 18 12 10" stroke="#5A4A42" stroke-width="5" stroke-linecap="round" fill="none"/>'
-    + '<ellipse cx="50" cy="40" rx="30" ry="14" fill="#5A4A42"/>'
-    + '<g class="t-legs-a" fill="#5A4A42"><rect x="28" y="46" width="6" height="18" rx="3"/><rect x="62" y="46" width="6" height="18" rx="3"/></g>'
-    + '<g class="t-legs-b" fill="#4A3C35"><rect x="36" y="46" width="6" height="18" rx="3"/><rect x="70" y="46" width="6" height="18" rx="3"/></g>'
-    + '<circle cx="86" cy="30" r="13" fill="#5A4A42"/><path d="M76 22l2-12 8 8zM92 18l6-9 2 12z" fill="#5A4A42"/>'
-    + '<circle cx="90" cy="28" r="2" fill="#F3D27A"/><circle cx="96" cy="28" r="2" fill="#F3D27A"/>'
-    + '<path d="M93 33l-1.6 1.6M93 33l1.6 1.6" stroke="#F2A0A0" stroke-width="1.4" stroke-linecap="round"/></svg>';
+  // 猫（2026-12-19 G：もっとかわいく）。茶トラ・まるい顔・大きな目・ほっぺ。途中で立ち止まって、こちらを見て首をかしげる
+  var CAT = '<svg viewBox="0 0 130 92" xmlns="http://www.w3.org/2000/svg">'
+    + '<g class="t-heart"><path d="M112 9c-2.4-3.6-7.4-1.4-6 2.4L112 17l6-5.6c1.4-3.8-3.6-6-6-2.4z" fill="#F07C8E"/></g>'
+    + '<g class="t-cat-body">'
+    + '<g class="t-tail"><path d="M34 56C16 54 10 40 15 27c2.6-6.6 10-6.4 10-.6" stroke="#F2AE6B" stroke-width="8" stroke-linecap="round" fill="none"/>'
+    + '<path d="M34 56C16 54 10 40 15 27c2.6-6.6 10-6.4 10-.6" stroke="#DD8A45" stroke-width="8" stroke-dasharray="3 7" fill="none"/></g>'
+    + '<g class="t-legs-b" fill="#E39A57"><rect x="44" y="62" width="9" height="17" rx="4.5"/><rect x="76" y="62" width="9" height="17" rx="4.5"/></g>'
+    + '<ellipse cx="60" cy="60" rx="30" ry="17" fill="#F2AE6B"/>'
+    + '<path d="M48 45c2.4 5 2.4 9 0 13M58 44c2.4 5 2.4 10 0 14M68 45c2.4 5 2.4 9 0 13" stroke="#E08E48" stroke-width="3.4" stroke-linecap="round" fill="none"/>'
+    + '<ellipse cx="68" cy="68" rx="16" ry="8" fill="#FFF6EC"/>'
+    + '<g class="t-legs-a" fill="#F2AE6B"><rect x="36" y="64" width="9.5" height="18" rx="4.75"/><rect x="68" y="64" width="9.5" height="18" rx="4.75"/></g>'
+    + '<g fill="#FFF6EC"><ellipse cx="40.8" cy="81" rx="5.4" ry="3.2"/><ellipse cx="72.8" cy="81" rx="5.4" ry="3.2"/></g>'
+    + '<g class="t-cat-head">'
+    + '<path d="M80 33L81 11l17 13z" fill="#F2AE6B"/><path d="M84 28l1-10 8.4 6.6z" fill="#F7B8B8"/>'
+    + '<path d="M118 33l1-22-17 13z" fill="#F2AE6B"/><path d="M114 28l-1-10-8.4 6.6z" fill="#F7B8B8"/>'
+    + '<ellipse cx="99" cy="40" rx="23" ry="20" fill="#F2AE6B"/>'
+    + '<path d="M93 22v6M99 21v7.4M105 22v6" stroke="#E08E48" stroke-width="2.6" stroke-linecap="round"/>'
+    + '<ellipse cx="99" cy="49" rx="12" ry="8.4" fill="#FFF6EC"/>'
+    + '<g class="t-cat-eye"><ellipse cx="90" cy="39" rx="3.8" ry="4.8" fill="#3A2A24"/><ellipse cx="108" cy="39" rx="3.8" ry="4.8" fill="#3A2A24"/>'
+    + '<circle cx="91.4" cy="37.2" r="1.6" fill="#fff"/><circle cx="109.4" cy="37.2" r="1.6" fill="#fff"/><circle cx="89" cy="41" r=".8" fill="#fff"/><circle cx="107" cy="41" r=".8" fill="#fff"/></g>'
+    + '<ellipse cx="84.6" cy="47" rx="4" ry="2.4" fill="#F7A1A8" fill-opacity=".75"/><ellipse cx="113.4" cy="47" rx="4" ry="2.4" fill="#F7A1A8" fill-opacity=".75"/>'
+    + '<path d="M97 45.4h4l-2 2.4z" fill="#E98A9A"/>'
+    + '<path d="M99 47.8q-1.8 3-4.4 1.4M99 47.8q1.8 3 4.4 1.4" stroke="#3A2A24" stroke-width="1.2" fill="none" stroke-linecap="round"/>'
+    + '<path d="M86 50l-9 1.4M86.4 52.4l-8 3.4M112 50l9 1.4M111.6 52.4l8 3.4" stroke="#C49A74" stroke-width=".9" stroke-linecap="round"/>'
+    + '</g></g></svg>';
   var OWL = '<svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">'
     + '<path d="M8 92h64" stroke="#6B4F3F" stroke-width="5" stroke-linecap="round"/>'
     + '<g class="t-owl-b"><path d="M16 30l-2-16 12 8M64 30l2-16-12 8" fill="#8A6A50"/>'
@@ -492,8 +526,12 @@
       else if (kind === 'sparrow') box = el('div', 't-rare t-sparrow', '<span>' + SPARROW + '</span><span>' + SPARROW + '</span>');
       else box = el('div', 't-rare t-cat', CAT);
       document.body.appendChild(box);
+      if (kind === 'cat') {   // 画面のまんなかあたりで、立ち止まってこちらを見る
+        setTimeout(function () { box.classList.add('is-pause'); }, 6200);
+        setTimeout(function () { box.classList.remove('is-pause'); }, 9000);
+      }
       try { if (typeof window.gtag === 'function') window.gtag('event', 'rare_event', { kind: kind, time_of_day: tod }); } catch (e) {}
-      setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 16000);
+      setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, kind === 'cat' ? 19000 : 16000);
     }, want ? 800 : 4000 + Math.random() * 10000);
   }
 })();
