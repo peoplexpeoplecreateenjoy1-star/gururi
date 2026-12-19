@@ -296,12 +296,12 @@
         var c = document.createElement('canvas'), ctx = c.getContext('2d');
         ctx.font = '900 60px ' + F;
         var lines = wrapName(ctx, o.name, W - 240).slice(0, 3);
-        var f = curF, top = f ? 210 : 0;      // 運勢の分だけ、写真を下げる（2026-12-19）
+        // 並び（2026-12-19・G）：題・日にち → 運勢 → ことば → ラッキーカラーとアイテム → お店の写真・名前（文字の見た目は変えず、順番だけ）
+        var f = curF, top = f ? 270 : 0;      // 運勢・ことば・ラッキーの分だけ、写真を下げる
         var px = 190, py = 290 + top, ps = W - 380;
         var nameY = py + ps + 92, LH = 74;
         var metaY = nameY + (lines.length - 1) * LH + 62;
-        var luckY = metaY + (f ? 70 : 0);
-        var by = luckY + 110;                 // ロゴとアドレスの行
+        var by = metaY + 110;                 // ロゴとアドレスの行
         var H = Math.max(1440, by + 130);
         c.width = W; c.height = H; ctx = c.getContext('2d');
         ctx.fillStyle = '#F7F2EA'; ctx.fillRect(0, 0, W, H);
@@ -315,6 +315,8 @@
           var rk = rankText(f); ctx.fillStyle = '#C8362E'; ctx.font = '900 ' + (I18N.lang === 'ja' || I18N.lang === 'zh' ? (rk.length > 2 ? 40 : 52) : 22) + 'px ' + F;
           ctx.textBaseline = 'middle'; ctx.fillText(rk, W / 2, 332); ctx.textBaseline = 'alphabetic';
           ctx.fillStyle = '#3A2A24'; ctx.font = '700 30px ' + F; ctx.fillText(T('omk.m' + f.r + 'abc'[f.m]), W / 2, 436);
+          // ラッキーカラーとラッキーアイテム（前と同じ1行の文字のまま、ことばのすぐ下へ。2026-12-19・G）
+          ctx.fillStyle = '#9C4A2A'; ctx.font = '700 30px ' + F; ctx.fillText(T('omk.color') + '：' + T('omk.c' + f.c) + '　' + T('omk.item') + '：' + itemText(o), W / 2, 500);
         }
         ctx.save(); rr(ctx, px, py, ps, ps, 36); ctx.clip();
         if (ph) { var m = Math.min(ph.width, ph.height); ctx.drawImage(ph, (ph.width - m) / 2, (ph.height - m) / 2, m, m, px, py, ps, ps); }
@@ -323,7 +325,6 @@
         ctx.fillStyle = '#3A2A24'; ctx.font = '900 60px ' + F;
         lines.forEach(function (l, i) { ctx.fillText(l, W / 2, nameY + i * LH); });
         ctx.fillStyle = '#7A6A60'; ctx.font = '700 32px ' + F; ctx.fillText(o.meta, W / 2, metaY);
-        if (f) { ctx.fillStyle = '#9C4A2A'; ctx.font = '700 30px ' + F; ctx.fillText(T('omk.color') + '：' + T('omk.c' + f.c) + '　' + T('omk.item') + '：' + itemText(o), W / 2, luckY); }
         // 区切りの点線
         ctx.strokeStyle = '#EAD9C8'; ctx.lineWidth = 3; ctx.setLineDash([8, 10]); ctx.beginPath(); ctx.moveTo(260, by - 62); ctx.lineTo(W - 260, by - 62); ctx.stroke(); ctx.setLineDash([]);
         var url = 'gururi.torimich.com';
