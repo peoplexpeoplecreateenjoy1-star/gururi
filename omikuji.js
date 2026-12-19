@@ -54,11 +54,12 @@
   var NEWS = '<svg class="omk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h13v12a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-4 0"/><path d="M7 9h7M7 12h7M7 15h4"/></svg>';
   var IDO = '<svg class="omk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13h14v6.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5z"/><path d="M5 16h14"/><path d="M6 13V8M18 13V8M4 8h16"/><path d="M12 8v3"/><path d="M8.5 2.5h4a1.5 1.5 0 0 1 1.5 1.5v.5a1.5 1.5 0 0 1-1.5 1.5H11l-1.5 1.2V6H8.5A1.5 1.5 0 0 1 7 4.5V4a1.5 1.5 0 0 1 1.5-1.5z"/></svg>';
   var STRIP = [
+    // 2026-12-19・G：行ってきましたがまだ0件のあいだは、更新のあるニュースを2番目に（クーポン・ニュース・おみくじ…）
     { key: 'coupon', label: 'strip.coupon', icon: CPN, attr: 'data-strip-coupon' },
-    { key: 'visit', label: 'nav.visit', icon: VISIT, href: 'visit.html' },
+    { key: 'news', label: 'nav.news', icon: NEWS, href: 'news.html' },
     { key: 'omikuji', label: 'strip.omikuji', icon: ICON, href: 'omikuji.html' },   // 2026-12-13 夜：ページに
     { key: 'puzzle', label: 'pz.name', icon: PZ, href: 'puzzle.html' },             // スライドパズル（puzzle.js）もページに
-    { key: 'news', label: 'nav.news', icon: NEWS, href: 'news.html' },
+    { key: 'visit', label: 'nav.visit', icon: VISIT, href: 'visit.html' },
     { key: 'ido', label: 'nav.ido', icon: IDO, href: 'idobata.html' }
   ];
   var nav = document.querySelector('.hd-in .nav'), row = null;
