@@ -344,7 +344,7 @@
   function january(withNewYear) {
     headW('s-dogwood', DOGWOOD);
     if (!withNewYear) {
-      fallW('s-fall-j', ['flake', 'dot', 'saz', 'flake', 'glint', 'dot', 'saz'], 30, 18);
+      fallW('s-fall-j', ['flake', 'dot', 'saz', 'flake', 'glint', 'dot', 'saz'], 20, 12);
       headW('s-dogwood s-dogwood-l', DOGWOOD);
       swapTiles(JTILES);
       flyer(BIRD, 's-bird');
@@ -355,7 +355,7 @@
   }
   function shogatsu() {
     january(true);
-    fallW('s-fall-s', ['ume', 'umew', 'kin', 'ume', 'dot', 'umew', 'kin'], 30, 18);
+    fallW('s-fall-s', ['ume', 'umew', 'kin', 'ume', 'dot', 'umew', 'kin'], 20, 12);
     markH2();
     headW('s-shime', SHIME);
     swapTiles(STILES);
@@ -364,7 +364,7 @@
     townW(TOWN_S);
   }
   function nenmatsu() {
-    fallW('s-fall-n', ['dot', 'flake', 'kin', 'dot'], 22, 14);
+    fallW('s-fall-n', ['dot', 'flake', 'kin', 'dot'], 15, 9);
     markH2();
     headW('s-shime s-shime-half', SHIME);
     swapTiles(NTILES);
