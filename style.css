@@ -966,6 +966,7 @@ html:not([lang="ja"]):not([lang="zh"]) .omk-rank span{font-size:14px;letter-spac
 .omk-paper-f .omk-pic{flex:0 0 88px;width:88px;max-width:none;margin:0;border-radius:10px}
 .omk-shop-tx{min-width:0}
 .omk-paper-f .omk-name{font-size:17px}
+.omk-paper-f .omk-name .nw{display:inline;white-space:normal}   /* 横並びの枠でも、長い店名は折り返す（ブーランジェリー・ビアリッツなど） */
 .omk-paper-f .omk-meta{margin:2px 0 0}
 .omk-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:300px;margin:8px auto 0}
 .omk-sub>button{min-width:0;padding:10px 8px;border-radius:999px;border:1.5px solid var(--terra);background:#fff;color:var(--terra-dk);font:700 14.5px var(--maru);letter-spacing:.04em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
