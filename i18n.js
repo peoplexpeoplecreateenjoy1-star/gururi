@@ -354,6 +354,8 @@
     'ct.none': ["ただいま、お問い合わせフォームを準備しています。<wbr>こちらの窓口からお願いいたします。", "Our inquiry form is being prepared. Please use this contact point for now.", "문의 양식을 준비 중입니다. 지금은 이 창구를 이용해 주세요.", "詢問表單正在準備中，目前請使用此窗口。"],
 
     'hero.copy': ['いつもの道に、寄り道をひとつ。', 'One small detour on your everyday path.', '늘 다니던 길에, 잠깐 들를 곳 하나.', '在熟悉的路上，多一個順道的去處。'],
+    'intro.s': ['こんなお店、あったんだ。', 'I never knew this shop was here.', '이런 가게가 있었구나.', '原來這裡有這樣的店。'],   // 2026-12-19：お店をさがすの短い紹介（B案）
+    'btn.about': ['ぐるりについて', 'About GURURI', '구루리 소개', '關於 GURURI'],
     'intro.title': ['こんなお店、<br>あったんだ。', 'I never knew<br>this shop was here.', '이런 가게가<br>있었구나.', '原來這裡<br>有這樣的店。'],
     'intro.p1': ['駅から少し歩けば、<span class=\"nw\">焼きたてのパンの香り。</span>', 'A short walk from the station, the smell of fresh-baked bread.', '역에서 조금만 걸으면, 갓 구운 빵 냄새.', '從車站走幾步，就聞到剛出爐的麵包香。'],
     'intro.p2': ['ていねいに淹れたコーヒーに、<span class=\"nw\">手しごとのかばん。</span>', 'Carefully brewed coffee, and handmade bags.', '정성껏 내린 커피에, 손으로 만든 가방.', '細心沖煮的咖啡，還有手工製作的包包。'],

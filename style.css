@@ -1471,3 +1471,16 @@ html:not([lang="ja"]) .ft-words{display:none}
 
 /* 2026-12-16：カードはぐるっと回る（minna.js）。前と後ろの写しは、パソコンの横並びでは出さない */
 @media (min-width:721px){.mn-c.is-clone{display:none}}
+
+/* 2026-12-19・G（B案）：お店をさがすの紹介を2行に。お店をさがしに来た方が、すぐお店に出会えるように（全文は ぐるりについて へ） */
+.intro.intro-s{display:block;max-width:760px;padding:40px 24px 12px;text-align:center}
+html .intro.intro-s h2{height:auto;max-width:none;writing-mode:horizontal-tb;font-size:22px;line-height:1.6;letter-spacing:.12em;margin:0 0 8px}
+.intro.intro-s p{font-size:15px;line-height:1.9;margin:0}
+.intro.intro-s p.intro-more{margin:6px 0 0;font-size:14px}
+@media (max-width:720px){.intro.intro-s{padding:28px 20px 6px}html .intro.intro-s h2{font-size:19px}.intro.intro-s p{font-size:14px}}
+/* 「ぐるりについて ›」のすぐ下に、行ってきましたのカルーセルが続くように（間延びしないよう、上の余白を詰める・G 2026-12-19） */
+.intro-s + .wave + .shops{padding-top:10px}
+.intro-s + .wave + .shops .mn{margin-top:0}
+@media (max-width:720px){.intro-s + .wave + .shops{padding-top:6px}}
+/* ぐるりについて：移した紹介文は、ボタンがないので段落のあいだを元のまま（最後から2つめの段落の余白を付けない） */
+.intro.intro-c .intro-body > p{margin-bottom:0}
