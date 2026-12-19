@@ -285,7 +285,7 @@
     'nav.news': ["ニュース", "News", "뉴스", "最新消息"],
     'nav.ido': ["井戸端会議", "Neighborhood chat", "동네 수다 모임", "鄰里閒聊會"],
     'mn.visit.p': ["ぐるりで知って寄ったお店の、<wbr>ひとことをお寄せください。<wbr>ぐるりとお店の力になります。", "Tell us a few words about a shop you visited after finding it on GURURI. It helps GURURI and the shop.", "구루리에서 알고 들른 가게에 대한 한마디를 보내 주세요. 구루리와 가게에 힘이 됩니다.", "請寫下一句話，分享您在 GURURI 得知後去過的店家。這會成為 GURURI 與店家的力量。"],
-    'mn.news.p': ["最新ニュースを<wbr>随時お知らせします。", "We share the latest news from time to time.", "최신 소식을 수시로 알려 드립니다.", "隨時為您帶來最新消息。"],
+    'mn.news.p': ["ぐるりのお知らせと、<wbr>Instagramの新しい投稿を<wbr>お届けします。", "GURURI news and our latest Instagram posts.", "구루리 소식과 Instagram 새 게시물을 전해 드립니다.", "為您帶來 GURURI 的消息與 Instagram 最新貼文。"],   // 2026-12-19・G：インスタの投稿も入るので
     'mn.ido.p': ["オンライン・お申し込みなし。<wbr>のぞくだけでも、どうぞ。", "Online, no sign-up. You're welcome to just listen in.", "온라인·신청 불필요. 구경만 하셔도 괜찮아요.", "線上・免報名。只是來看看也很歡迎。"],
     // 行ってきました（visit.html）
     'title.visit': ["行ってきました｜ひばりヶ丘のお店に寄った方のひとこと｜ぐるり ひばりヶ丘", "I went! | Words from people who visited shops in Hibarigaoka | GURURI Hibarigaoka", "다녀왔어요 | 히바리가오카의 가게에 들른 분들의 한마디 | 구루리 히바리가오카", "我去過了｜走訪雲雀丘店家的人們的一句話｜GURURI 雲雀丘"],

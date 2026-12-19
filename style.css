@@ -1493,3 +1493,12 @@ html .intro.intro-s h2{height:auto;max-width:none;writing-mode:horizontal-tb;fon
 html .intro.intro-s h2{font-size:32px;letter-spacing:.14em;margin-bottom:10px}
 @media (max-width:720px){html .intro.intro-s h2{font-size:25px;letter-spacing:.1em}}
 @media (max-width:360px){html .intro.intro-s h2{font-size:22px}}
+/* 2026-12-19・G：色はぐるりのテラコッタ・黄・緑（と井戸端会議の青）だけ。同じ色がとなり合わないように
+   上の帯：クーポン（テラコッタ）・ニュース（黄）・おみくじ（淡いテラコッタ）・パズル（緑）・行ってきました（淡いテラコッタ）・井戸端会議（青）
+   お店をさがすのカード：ニュース（黄）・行ってきました（テラコッタ）・井戸端会議（青） */
+.omk-nav2 [data-strip="news"]{background:#FBF3DC;border-color:#E9CF8A;color:#6E5210}
+.omk-nav2 [data-strip="news"]:hover{background:#F7EAC6}
+.omk-nav2 [data-strip="omikuji"],.omk-nav2 [data-strip="visit"]{background:#F8E7DE;border-color:#E3B6A2;color:#8A3E22}
+.omk-nav2 [data-strip="omikuji"]:hover,.omk-nav2 [data-strip="visit"]:hover{background:#F3DACD}
+.nav .omk-nav2 a[data-strip="news"][aria-current="page"]{background:#F6E6B4;border-color:#C9A24A}
+.nav .omk-nav2 a[data-strip="omikuji"][aria-current="page"],.nav .omk-nav2 a[data-strip="visit"][aria-current="page"]{background:#F1D3C4;border-color:#C27A5C}
