@@ -945,6 +945,28 @@ html.omk-open{overflow:hidden}
 .omk-meta{font-size:13px;color:var(--sub);margin:2px 0 0}
 .omk-msg{font-size:14.5px;line-height:1.7;margin:6px 0 12px}
 .omk-again{font-size:12.5px;color:var(--sub);margin:10px 0 0}
+/* 2026-12-19・G：ほんとうのおみくじ（運勢 → ことば → 寄り道・出会い・ひと休み → ラッキーカラーとアイテム → お店） */
+.omk-date{font-size:12px;color:var(--sub);letter-spacing:.14em;margin:4px 0 0}
+.omk-rank{width:96px;height:96px;margin:10px auto 4px;border-radius:50%;border:2.5px solid #C8362E;display:flex;align-items:center;justify-content:center;background:#FFFBF5}
+.omk-rank span{font-family:var(--maru);font-weight:900;font-size:34px;letter-spacing:.06em;color:#C8362E;line-height:1.1;text-align:center}
+html:not([lang="ja"]):not([lang="zh"]) .omk-rank span{font-size:14px;letter-spacing:.02em;padding:0 8px}
+.omk-rank-4 span{font-size:30px}
+.omk-fmsg{font-size:15px;line-height:1.8;margin:8px 0 12px;text-wrap:balance;word-break:auto-phrase}
+.omk-lines{margin:0 0 12px;padding:8px 2px;border-top:1px dashed #E2D3BE;border-bottom:1px dashed #E2D3BE;text-align:left;font-size:13.5px;line-height:1.8}
+.omk-lines div{display:flex;gap:10px}
+.omk-lines dt{flex:0 0 5.2em;color:var(--sub)}
+.omk-lines dd{margin:0}
+.omk-lucky{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.omk-lucky>div{background:#FFFBF5;border:1px solid #EFE2CF;border-radius:10px;padding:8px 6px}
+.omk-lucky p{margin:0;font-size:11.5px;color:var(--sub);letter-spacing:.06em}
+.omk-lucky b{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px;font-family:var(--maru);font-weight:700;font-size:15px;line-height:1.4}
+.omk-lucky i{flex:0 0 14px;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(58,42,36,.15)}
+.omk-via{font-size:13px;color:#9C4A2A;margin:0 0 8px;letter-spacing:.04em}
+.omk-shop{display:flex;gap:12px;align-items:center;text-align:left;background:#FFFBF5;border:1px solid #EFE2CF;border-radius:12px;padding:8px;margin:0 0 12px}
+.omk-paper-f .omk-pic{flex:0 0 88px;width:88px;max-width:none;margin:0;border-radius:10px}
+.omk-shop-tx{min-width:0}
+.omk-paper-f .omk-name{font-size:17px}
+.omk-paper-f .omk-meta{margin:2px 0 0}
 .omk-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:300px;margin:8px auto 0}
 .omk-sub>button{min-width:0;padding:10px 8px;border-radius:999px;border:1.5px solid var(--terra);background:#fff;color:var(--terra-dk);font:700 14.5px var(--maru);letter-spacing:.04em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .omk-sub>button:hover{background:#FFF8F2}

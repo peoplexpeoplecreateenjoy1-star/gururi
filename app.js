@@ -1641,7 +1641,7 @@
           }).map(function (o) {
             var s = o.s, lg = I18N.lang;
             var nameTr = (lg !== 'ja' && s.tr && s.tr[lg] && s.tr[lg].name) || (I18N.shopName ? I18N.shopName(s.name) : '') || (lg !== 'ja' && s.tr && s.tr.en && s.tr.en.name) || '';
-            return { i: o.i, orig: s.name, name: nameTr || s.name, meta: [loc(s, 'kind') || W(s.genre), W(s.city)].filter(Boolean).join('・'), photo: s.photos[0] ? photoSrc(s.photos[0]) : '' };
+            return { i: o.i, orig: s.name, name: nameTr || s.name, meta: [loc(s, 'kind') || W(s.genre), W(s.city)].filter(Boolean).join('・'), photo: s.photos[0] ? photoSrc(s.photos[0]) : '', genre: s.genre, kind: s.kind || '', text: s.text || '' };   // genre・kind・text：おみくじのラッキーアイテムを、お店の情報から決めるため（2026-12-19）
           });
         },
         // スライドパズル（puzzle.js）：参加しているお店と、パズルに使う写真（2026-12-07）

@@ -6,7 +6,13 @@
    - 出し方：毎回まったくのランダム。おみくじに出るお店すべてが同じ確率（プランで出やすさを変えることはしない）。
    - シートの「おみくじ」列：空欄＝参加。「出さない」と書いたお店は出ない。
    - 出たあと：お店のカードへ／気になる（カードのハートと同じ仕組み）・画像で保存・共有する（3つを同じ大きさで1列に。パズルと同じ並び。2026-12-07）。
-   - お店の一覧があるのはトップ（index.html）だけ。ほかのページの入り口は index.html#omikuji へ移って開く。 */
+   - お店の一覧があるのはトップ（index.html）だけ。ほかのページの入り口は index.html#omikuji へ移って開く。
+   - 2026-12-19・G：ほんとうのおみくじに。運勢（大吉〜末吉。凶はなし）→ 今日のことば → 寄り道・出会い・ひと休み →
+     ラッキーカラーとラッキーアイテム →「◯◯にちなんで」おすすめのお店。
+     ・お店は今までどおり全店が同じ確率。運勢とは別々に決める（運勢でお店を比べない）
+     ・ラッキーアイテムは、そのお店の店名・種類・紹介文に書いてあるものだけ（下の ITEMS）。見つからないときはジャンルの言葉。
+       間違った情報は出さない（G）。ラッキーカラーは運勢の一部で、お店のことは言わない
+     ・その日の結果（運勢・ことば・色・アイテム）は localStorage にいっしょに残し、開きなおしても同じものを出す */
 (function () {
   var I18N = window.GURURI_I18N;
   if (!I18N) return;
@@ -98,11 +104,88 @@
       '<button type="button" class="omk-x" data-omk-close aria-label="' + esc(T('omk.close')) + '"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="omk-in"></div></div>';
     return box.querySelector('.omk-in');
   }
-  var inner = null, cur = null, busy = false, lastFocus = null;
+  var inner = null, cur = null, curF = null, busy = false, lastFocus = null;
 
   function api() { return window.GURURI_SHOPS || null; }
   function pool() { var a = api(); return a ? a.omikuji() : []; }
   function byName(n) { var l = pool(); for (var i = 0; i < l.length; i++) if (l[i].name === n) return l[i]; return null; }
+
+
+  // ===== 運勢（2026-12-19・G）=====
+  // 出やすさ：大吉2割・中吉2割・小吉2割・吉2.5割・末吉1.5割（凶はなし）
+  var RANKW = [20, 20, 20, 25, 15];
+  // ラッキーアイテム：[日本語, English, 한국어, 中文, 探すことば…]。上ほど先に、店名・種類から探す。
+  // 店名・種類になければ、紹介文の中でいちばん先に出てくるもの（お店のいちばんの話題）を選ぶ
+  var ITEMS = [
+    ['米粉パン', 'Rice flour bread', '쌀가루 빵', '米粉麵包', '米粉パン'],
+    ['ベーグル', 'Bagels', '베이글', '貝果', 'ベーグル'],
+    ['たい焼き', 'Taiyaki', '붕어빵(다이야키)', '鯛魚燒', 'たい焼き', 'たいやき'],
+    ['豚汁', 'Pork miso soup', '돼지고기 된장국', '豬肉味噌湯', '豚汁'],
+    ['ジビエ', 'Game meat', '지비에', '野味', 'ジビエ', 'じびえ'],
+    ['国産の鶏', 'Japanese chicken', '국산 닭', '日本國產雞', '国産鶏', '国産の鶏'],
+    ['麹', 'Koji', '누룩(코지)', '麴', '麹', '麴'],
+    ['焼き菓子', 'Baked sweets', '구움과자', '烘焙點心', '焼き菓子', '焼菓子'],
+    ['パン', 'Bread', '빵', '麵包', 'パン'],
+    ['お菓子', 'Sweets', '과자', '點心', 'お菓子'],
+    ['ジェラート', 'Gelato', '젤라토', '義式冰淇淋', 'ジェラート'],
+    ['コーヒー', 'Coffee', '커피', '咖啡', 'コーヒー', '珈琲'],
+    ['野菜', 'Vegetables', '채소', '蔬菜', '野菜'],
+    ['器', 'Tableware', '그릇', '器皿', '器', '陶芸'],
+    ['かばん', 'Bags', '가방', '包包', 'かばん', '鞄', 'バッグ'],
+    ['花', 'Flowers', '꽃', '花', 'お花', '花屋', '花に', '花を', '生花', 'フラワー'],
+    ['ハンドメイド', 'Handmade things', '핸드메이드', '手作物', 'ハンドメイド'],
+    ['筆', 'Brush', '붓', '毛筆', '書道'],
+    ['暗算', 'Mental math', '암산', '心算', '暗算'],
+    ['そろばん', 'Abacus', '주판', '算盤', 'そろばん'],
+    ['空手', 'Karate', '가라테', '空手道', '空手'],
+    ['記念の写真', 'A memorial photo', '기념사진', '紀念照', 'フォトスタジオ', '写真館'],
+    ['クルマ', 'A car', '자동차', '汽車', 'レンタカー'],
+    ['ヘアスタイル', 'Hairstyle', '헤어스타일', '髮型', '美容室', 'ヘアサロン', '美容院'],
+    ['日用品', 'Daily goods', '생활용품', '日用品', '日用品']
+  ];
+  // 店名・種類・紹介文に何も見つからないとき：ジャンルの言葉（そのジャンルのお店なら、まちがいにならない言葉）
+  var GITEMS = {
+    'パン・お菓子': ['パンやお菓子', 'Bread or sweets', '빵이나 과자', '麵包或點心'],
+    '食事・カフェ': ['ごはんやお茶', 'A meal or a cup of tea', '식사나 차', '餐點或茶'],
+    '雑貨・ギフト': ['雑貨や贈りもの', 'Goods or a gift', '잡화나 선물', '雜貨或禮物'],
+    '教室・体験': ['習いごと', 'Learning something new', '배우기', '學習才藝'],
+    '暮らし': ['暮らしの手助け', 'A helping hand for daily life', '생활의 도움', '生活的好幫手']
+  };
+  var COLORS = ['#C8473D', '#C8873A', '#8DB255', '#7FB2DA', '#F0B3C2', '#E8B032', '#2E4A7A', '#EDE3CF'];
+  var NG = /フライパン|パンケーキ|パンダ|パンツ|パンフ|パンチ/g;   // 「パン」とまちがえないように
+  function itemFor(o) {
+    var strong = String(o.orig || '') + ' ' + String(o.kind || ''), text = String(o.text || '');
+    strong = strong.replace(NG, '　'); text = text.replace(NG, '　');
+    for (var i = 0; i < ITEMS.length; i++) for (var k = 4; k < ITEMS[i].length; k++) if (strong.indexOf(ITEMS[i][k]) >= 0) return i;
+    var best = -1, at = Infinity;
+    for (i = 0; i < ITEMS.length; i++) for (k = 4; k < ITEMS[i].length; k++) { var p = text.indexOf(ITEMS[i][k]); if (p >= 0 && p < at) { at = p; best = i; } }
+    return best >= 0 ? best : 'g';
+  }
+  function itemText(o) {
+    var n = { ja: 0, en: 1, ko: 2, zh: 3 }[I18N.lang] || 0, it = itemFor(o);
+    if (it === 'g') return (GITEMS[o.genre] || GITEMS['暮らし'])[n];
+    return ITEMS[it][n];
+  }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function newFortune() {
+    var x = Math.random() * 100, r = 0, acc = 0;
+    for (; r < RANKW.length; r++) { acc += RANKW[r]; if (x < acc) break; }
+    if (r >= RANKW.length) r = RANKW.length - 1;
+    return { r: r, m: rnd(2), l: [rnd(3), rnd(3), rnd(3)], c: rnd(COLORS.length) };
+  }
+  function okFortune(f) { return f && f.r >= 0 && f.r < 5 && f.l && f.l.length === 3 && f.c >= 0 && f.c < COLORS.length; }
+  function store(o, f) { try { localStorage.setItem(KEY, JSON.stringify({ d: jstDay(), name: o.orig, f: f })); } catch (e) {} }
+  function rankText(f) { return T('omk.r' + f.r); }
+  function fortuneHtml(o, f) {
+    var ab = 'abc';
+    return '<p class="omk-date">' + esc(T('omk.date', { date: dateText() })) + '</p>' +
+      '<div class="omk-rank omk-rank-' + f.r + '"><span>' + esc(rankText(f)) + '</span></div>' +
+      '<p class="omk-fmsg">' + esc(T('omk.m' + f.r + ab[f.m])) + '</p>' +
+      '<dl class="omk-lines">' + [1, 2, 3].map(function (n, j) { return '<div><dt>' + esc(T('omk.l' + n)) + '</dt><dd>' + esc(T('omk.l' + n + ab[f.l[j]])) + '</dd></div>'; }).join('') + '</dl>' +
+      '<div class="omk-lucky"><div><p>' + esc(T('omk.color')) + '</p><b><i style="background:' + COLORS[f.c] + '"></i>' + esc(T('omk.c' + f.c)) + '</b></div>' +
+      '<div><p>' + esc(T('omk.item')) + '</p><b>' + esc(itemText(o)) + '</b></div></div>' +
+      '<p class="omk-via">' + esc(T('omk.via', { item: itemText(o) })) + '</p>';
+  }
 
   function showReady() {
     inner.innerHTML = '<p class="omk-ttl">' + esc(T('omk.name')) + '</p><p class="omk-lead">' + T('omk.lead') + '</p>' +
@@ -114,15 +197,13 @@
   }
   // 店名は、空白のところで折り返す（「米粉パンの店 コイガクボ保谷店」が途中で切れないように）
   function nameHtml(n) { return String(n).split(/[\s\u3000]+/).filter(Boolean).map(function (w) { return '<span class="nw">' + esc(w) + '</span>'; }).join(' '); }
-  function showResult(o, again, unfold) {
-    cur = o;
+  function showResult(o, again, unfold, f) {
+    cur = o; curF = f;
     inner.innerHTML = '<p class="omk-ttl">' + esc(T('omk.name')) + '</p>' +
-      '<div class="omk-paper' + (unfold ? ' is-unfold' : '') + '">' +
-      '<div class="omk-pic">' + (o.photo ? '<img src="' + esc(o.photo) + '" alt="' + esc(T('photo.alt', { name: o.orig })) + '">' : '<img class="omk-nopic" src="assets/logo.svg" alt="">') + '</div>' +
-      '<p class="omk-lbl">' + esc(T(again ? 'omk.lblAgain' : 'omk.lbl')) + '</p>' +
-      '<p class="omk-name">' + nameHtml(o.name) + '</p>' + (o.name !== o.orig ? '<p class="omk-orig" lang="ja">' + esc(o.orig) + '</p>' : '') +
-      '<p class="omk-meta">' + esc(o.meta) + '</p>' +
-      '<p class="omk-msg">' + esc(T('omk.msg')) + '</p>' +
+      '<div class="omk-paper omk-paper-f' + (unfold ? ' is-unfold' : '') + '">' + fortuneHtml(o, f) +
+      '<div class="omk-shop"><div class="omk-pic">' + (o.photo ? '<img src="' + esc(o.photo) + '" alt="' + esc(T('photo.alt', { name: o.orig })) + '">' : '<img class="omk-nopic" src="assets/logo.svg" alt="">') + '</div>' +
+      '<div class="omk-shop-tx"><p class="omk-name">' + nameHtml(o.name) + '</p>' + (o.name !== o.orig ? '<p class="omk-orig" lang="ja">' + esc(o.orig) + '</p>' : '') +
+      '<p class="omk-meta">' + esc(o.meta) + '</p></div></div>' +
       '<button type="button" class="omk-btn" data-omk-go>' + esc(T('omk.card')) + '</button>' +
       '<div class="gr-acts"><button type="button" class="gr-act" data-kini="' + o.i + '" data-omk-kini aria-pressed="' + (api().isKini(o.orig) ? 'true' : 'false') + '">' + HEART + '<span>' + esc(T('omk.kini')) + '</span></button>' +
       '<button type="button" class="gr-act" data-omk-save>' + DL + '<span>' + esc(T('omk.save')) + '</span></button>' +
@@ -135,7 +216,8 @@
     if (!api()) { pendingOpen = true; return; }
     inner = frame();
     var v = saved(), o = v && byName(v.name);
-    if (o) showResult(o, true); else if (pool().length) showReady(); else showNone();
+    if (o) { var f = okFortune(v.f) ? v.f : newFortune(); if (!okFortune(v.f)) store(o, f); showResult(o, true, false, f); }   // 前の形で残っていた今日の結果にも、運勢を足す
+    else if (pool().length) showReady(); else showNone();
     box.hidden = false;
     // 押したところに自動で枠（緑の丸）が出ないよう、ボタンに自動で操作の位置を移さない（2026-12-13 夜・G）
     requestAnimationFrame(function () { box.classList.add('is-on'); });
@@ -154,13 +236,14 @@
     if (busy) return;
     var l = pool(); if (!l.length) return;
     busy = true;
-    var o = l[Math.floor(Math.random() * l.length)];   // 全店が同じ確率
-    try { localStorage.setItem(KEY, JSON.stringify({ d: jstDay(), name: o.orig })); } catch (e) {}
-    ga('omikuji_draw', { shop_name: o.orig });
+    var o = l[Math.floor(Math.random() * l.length)];   // 全店が同じ確率（運勢とは別々に決める）
+    var f = newFortune();
+    store(o, f);
+    ga('omikuji_draw', { shop_name: o.orig, fortune: ['daikichi', 'chukichi', 'shokichi', 'kichi', 'suekichi'][f.r], lucky_item: itemText(o) });
     var b = inner.querySelector('[data-omk-draw]'); if (b) b.disabled = true;
     var lead = inner.querySelector('.omk-lead'); if (lead) lead.textContent = T('omk.shaking');
     var stage = inner.querySelector('.omk-stage'), tb = stage && stage.querySelector('.omk-tube');
-    if (reduceMotion() || !tb || !tb.animate) { showResult(o, false, false); busy = false; return; }
+    if (reduceMotion() || !tb || !tb.animate) { showResult(o, false, false, f); busy = false; return; }
     tb.style.transformOrigin = '50% 50%'; tb.style.position = 'relative'; tb.style.zIndex = '2';
     var fall = document.createElement('div'); fall.className = 'omk-fall'; stage.insertBefore(fall, tb);
     var glow = document.createElement('div'); glow.className = 'omk-glow'; stage.insertBefore(glow, stage.firstChild);
@@ -178,7 +261,7 @@
         return anim(fall, [{ opacity: 1, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0) rotate(90deg) scale(1.3)' }], { duration: 520, easing: 'cubic-bezier(.3,.8,.3,1)' });
       })
       .then(function () { return wait(180); })
-      .then(function () { if (!box.hidden) showResult(o, false, true); busy = false; });   // 6. 紙が開く（CSS）
+      .then(function () { if (!box.hidden) showResult(o, false, true, f); busy = false; });   // 6. 紙が開く（CSS）
   }
 
   // ===== 画像で保存 =====
@@ -213,10 +296,12 @@
         var c = document.createElement('canvas'), ctx = c.getContext('2d');
         ctx.font = '900 60px ' + F;
         var lines = wrapName(ctx, o.name, W - 240).slice(0, 3);
-        var px = 150, py = 290, ps = W - 300;
+        var f = curF, top = f ? 210 : 0;      // 運勢の分だけ、写真を下げる（2026-12-19）
+        var px = 190, py = 290 + top, ps = W - 380;
         var nameY = py + ps + 92, LH = 74;
         var metaY = nameY + (lines.length - 1) * LH + 62;
-        var by = metaY + 110;                 // ロゴとアドレスの行
+        var luckY = metaY + (f ? 70 : 0);
+        var by = luckY + 110;                 // ロゴとアドレスの行
         var H = Math.max(1440, by + 130);
         c.width = W; c.height = H; ctx = c.getContext('2d');
         ctx.fillStyle = '#F7F2EA'; ctx.fillRect(0, 0, W, H);
@@ -225,6 +310,12 @@
         ctx.setLineDash([10, 10]); ctx.beginPath(); ctx.moveTo(110, 112); ctx.lineTo(W - 110, 112); ctx.stroke(); ctx.setLineDash([]);
         ctx.textAlign = 'center'; ctx.fillStyle = '#3A2A24'; ctx.font = '900 52px ' + F; ctx.fillText(T('omk.name'), W / 2, 196);
         ctx.fillStyle = '#7A6A60'; ctx.font = '700 30px ' + F; ctx.fillText(dateText(), W / 2, 246);
+        if (f) {   // 運勢（朱の丸の中に）と、ことば
+          ctx.strokeStyle = '#C8362E'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(W / 2, 330, 62, 0, Math.PI * 2); ctx.stroke();
+          var rk = rankText(f); ctx.fillStyle = '#C8362E'; ctx.font = '900 ' + (I18N.lang === 'ja' || I18N.lang === 'zh' ? (rk.length > 2 ? 40 : 52) : 22) + 'px ' + F;
+          ctx.textBaseline = 'middle'; ctx.fillText(rk, W / 2, 332); ctx.textBaseline = 'alphabetic';
+          ctx.fillStyle = '#3A2A24'; ctx.font = '700 30px ' + F; ctx.fillText(T('omk.m' + f.r + 'abc'[f.m]), W / 2, 436);
+        }
         ctx.save(); rr(ctx, px, py, ps, ps, 36); ctx.clip();
         if (ph) { var m = Math.min(ph.width, ph.height); ctx.drawImage(ph, (ph.width - m) / 2, (ph.height - m) / 2, m, m, px, py, ps, ps); }
         else { ctx.fillStyle = '#EFE3D0'; ctx.fillRect(px, py, ps, ps); }
@@ -232,6 +323,7 @@
         ctx.fillStyle = '#3A2A24'; ctx.font = '900 60px ' + F;
         lines.forEach(function (l, i) { ctx.fillText(l, W / 2, nameY + i * LH); });
         ctx.fillStyle = '#7A6A60'; ctx.font = '700 32px ' + F; ctx.fillText(o.meta, W / 2, metaY);
+        if (f) { ctx.fillStyle = '#9C4A2A'; ctx.font = '700 30px ' + F; ctx.fillText(T('omk.color') + '：' + T('omk.c' + f.c) + '　' + T('omk.item') + '：' + itemText(o), W / 2, luckY); }
         // 区切りの点線
         ctx.strokeStyle = '#EAD9C8'; ctx.lineWidth = 3; ctx.setLineDash([8, 10]); ctx.beginPath(); ctx.moveTo(260, by - 62); ctx.lineTo(W - 260, by - 62); ctx.stroke(); ctx.setLineDash([]);
         var url = 'gururi.torimich.com';
@@ -269,7 +361,7 @@
   // ===== 共有する（おみくじの画像に、ことばとアドレスを添えて。スマホは共有の画面、パソコンはコピー）=====
   var SITE = 'https://gururi.torimich.com/';
   function shareImage(o) {
-    var name = 'gururi_omikuji_' + jstDay() + '.png', text = T('omk.shareText', { name: o.name });
+    var name = 'gururi_omikuji_' + jstDay() + '.png', text = T('omk.shareText', { name: o.name, rank: curF ? rankText(curF) : '', item: itemText(o) });
     makeImage(o).then(function (c) {
       c.toBlob(function (blob) {
         var file = null; try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
@@ -315,7 +407,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
   document.addEventListener('gururi:lang', function () {
     drawStrip();
-    if (!box.hidden && cur && !busy) { var a = byName(cur.orig); if (a) showResult(a, !!saved()); }
+    if (!box.hidden && cur && !busy) { var a = byName(cur.orig); if (a) showResult(a, !!saved(), false, curF); }
   });
   // トップで、お店を読み込んだあと：index.html#omikuji で来たときは開く
   var pendingOpen = false;
