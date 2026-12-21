@@ -140,6 +140,10 @@
     if (withTime) { o.hour = '2-digit'; o.minute = '2-digit'; o.hour12 = false; }
     return new Intl.DateTimeFormat(LOC[I18N.lang] || 'ja-JP', o).format(t);
   }
+  // ニュースのリンクの決まった文言は、見ている言葉に合わせる（2026-12-21・UI・UXの点検。ほかの文言はそのまま）
+  var LT = { 'Instagramで見る': { en: 'See on Instagram', ko: 'Instagram에서 보기', zh: '在 Instagram 查看' },
+    '井戸端会議について': { en: 'About the neighborhood chat', ko: '동네 수다 모임 안내', zh: '關於鄰里閒聊會' } };
+  function ltext(t) { var m = LT[String(t || '').trim()]; return (m && m[I18N.lang]) || t; }
   function sname(ja) { return (I18N.shopName && I18N.shopName(ja)) || ja; }
   function photo(p) { return /^https?:\/\//i.test(p) ? p : 'photos/' + String(p).replace(/^\/?photos\//, '').split('/').map(encodeURIComponent).join('/'); }
   function safe(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
@@ -180,7 +184,7 @@
       return '<article class="nw-c" id="n' + (items.length - i) + '"><p class="nw-d"><time datetime="' + esc(n.d) + '">' + dateText(n.d) + '</time></p>' +
         '<h2 class="nw-t">' + esc(n.title) + '</h2>' + (n.body ? '<p class="nw-body">' + esc(n.body) + '</p>' : '') +
         (n.photo ? '<img src="' + esc(photo(n.photo)) + '" alt="" loading="lazy">' : '') +
-        (link ? '<p class="nw-link"><a href="' + esc(link) + '"' + (/^https?:/.test(link) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(n.linkText || link) + ' ›</a></p>' : '') +
+        (link ? '<p class="nw-link"><a href="' + esc(link) + '"' + (/^https?:/.test(link) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(ltext(n.linkText) || link) + ' ›</a></p>' : '') +
         '</article>';
     }).join('') + '</div>';
   }
