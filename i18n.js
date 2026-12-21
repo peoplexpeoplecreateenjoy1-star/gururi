@@ -107,7 +107,7 @@
     'pz.imgTitle': ["スライドパズル、完成！", "Slide puzzle complete!", "슬라이드 퍼즐 완성!", "滑動拼圖完成！"],
     'pz.shareText': ["ぐるり ひばりヶ丘のスライドパズルで、「{name}」の写真を完成させました。", "I completed a photo from “{name}” in the GURURI Hibarigaoka slide puzzle.", "구루리 히바리가오카 슬라이드 퍼즐로 「{name}」의 사진을 완성했어요.", "我在 GURURI 雲雀丘的滑動拼圖，完成了「{name}」的照片。"],
     // ページの説明文（検索結果に出る文）。?lang=en などのページで使う（2026-12-04）
-    'desc.index': ["ひばりヶ丘駅のまわりと西東京市（田無・保谷）・新座市の、カフェやパン屋、雑貨、教室など、暮らしのそばのお店を、お店の方の言葉で紹介します。クーポンのあるお店もさがせます。", "Cafés, bakeries, gifts and classes around Hibarigaoka, Nishitokyo and Niiza, introduced in the words of the people who run them.", "히바리가오카역 주변과 니시도쿄시(다나시·호야)·니자시의 카페, 빵집, 잡화, 교실 등 생활 가까이의 가게를 가게 분들의 말로 소개합니다. 쿠폰이 있는 가게도 찾을 수 있습니다.", "以店家自己的話語，介紹雲雀丘車站周邊與西東京市（田無・保谷）・新座市的咖啡館、麵包店、雜貨、教室等生活周遭的店家。也能找到有優惠券的店家。"],
+    'desc.index': ["西武池袋線ひばりヶ丘駅のまわりと西東京市（田無・保谷）・新座市の、カフェやパン屋、雑貨、教室など、暮らしのそばのお店を、お店の方の言葉で紹介します。クーポンのあるお店もさがせます。", "Cafés, bakeries, gifts and classes near Hibarigaoka Station (Seibu Ikebukuro Line) in Nishitokyo and Niiza, in the shop owners' own words.", "세이부 이케부쿠로선 히바리가오카역 주변과 니시도쿄시(다나시·호야)·니자시의 카페, 빵집, 잡화, 교실 등 생활 가까이의 가게를 가게 분들의 말로 소개합니다. 쿠폰이 있는 가게도 찾을 수 있습니다.", "以店家自己的話語，介紹西武池袋線雲雀丘車站周邊與西東京市（田無・保谷）・新座市的咖啡館、麵包店、雜貨、教室等生活周遭的店家。也能找到有優惠券的店家。"],
     'desc.concept': ["毎日通る道にも、まだ扉を開けたことのないお店があります。ぐるりは、そんなお店をひとつずつ紹介しているメディアです。", "Even along the streets you walk every day, there are shops whose doors you have yet to open. GURURI is a local media that introduces those shops, one by one.", "매일 지나는 길에도 아직 문을 열어 보지 않은 가게가 있습니다. 구루리는 그런 가게를 하나씩 소개하는 미디어입니다.", "即使是每天走過的路上，也有還沒推開過門的店。GURURI 是一家一家介紹這些店的媒體。"],
     'desc.join': ["ぐるり ひばりヶ丘は、ひばりヶ丘とその周りのお店に寄り添う、地域密着・伴走型のメディアです。ウェブ・SNS・ポスターの3つで、お店の魅力を地域の方に届けます。", "GURURI Hibarigaoka is a local media that walks alongside the shops in and around Hibarigaoka. Through our website, social media and posters, we share each shop's charm with people in the area.", "구루리 히바리가오카는 히바리가오카와 그 주변 가게에 함께하는 지역 밀착형 미디어입니다. 웹사이트, SNS, 포스터를 통해 가게의 매력을 지역 분들께 전합니다.", "GURURI 雲雀丘是陪伴雲雀丘及周邊店家的在地媒體。透過網站、社群媒體與海報，將店家的魅力傳達給地方上的人們。"],
     'desc.contact': ["ぐるり ひばりヶ丘へのお問い合わせの窓口です。掲載のこと、協賛のこと、そのほかのことも、お気軽にお寄せください。", "Contact GURURI Hibarigaoka about listings, sponsorship or anything else. Please feel free to get in touch.", "구루리 히바리가오카 문의 창구입니다. 게재, 협찬, 그 밖의 일도 편하게 문의해 주세요.", "GURURI 雲雀丘的聯絡窗口。關於刊登、贊助或其他事情，都歡迎與我們聯繫。"],
@@ -313,8 +313,8 @@
     'vs.all': ["すべて見る", "See all", "모두 보기", "查看全部"],
     'vs.of': ["{shop} に行ってきました", "Visits to {shop}", "{shop}에 다녀왔어요", "去過 {shop}"],
     // ニュース（news.html）
-    'title.news': ["ニュース｜ぐるり ひばりヶ丘", "News | GURURI Hibarigaoka", "뉴스 | 구루리 히바리가오카", "最新消息｜GURURI 雲雀丘"],
-    'desc.news': ["ぐるり ひばりヶ丘からのお知らせ。新しく載ったお店や、井戸端会議のことなど。", "News from GURURI Hibarigaoka — new shops, the neighborhood chat, and more.", "구루리 히바리가오카의 소식. 새로 실린 가게, 동네 수다 모임 등.", "GURURI 雲雀丘的消息：新刊登的店家、鄰里閒聊會等。"],
+    'title.news': ["ニュース｜西東京市・新座市のお店の新着｜ぐるり ひばりヶ丘", "News | New shops in Hibarigaoka, Nishitokyo & Niiza | GURURI", "뉴스 | 니시도쿄시·니자시 가게 소식 | 구루리 히바리가오카", "最新消息｜西東京市・新座市的店家新訊｜GURURI 雲雀丘"],
+    'desc.news': ["ひばりヶ丘（西東京市・新座市）のお店の新着と、ぐるり ひばりヶ丘からのお知らせ。新しく載ったお店や、Instagramの新しい投稿、井戸端会議のことなど。", "What's new at shops around Hibarigaoka (Nishitokyo and Niiza), and news from GURURI Hibarigaoka — new shops, our latest Instagram posts, the neighborhood chat, and more.", "히바리가오카(니시도쿄시·니자시) 가게 소식과 구루리 히바리가오카의 알림. 새로 실린 가게, Instagram 새 게시물, 동네 수다 모임 등.", "雲雀丘（西東京市・新座市）店家的最新消息，以及 GURURI 雲雀丘的通知：新刊登的店家、Instagram 新貼文、鄰里閒聊會等。"],
     'nw.lead': ["ぐるりからのお知らせです。", "News from GURURI.", "구루리의 소식입니다.", "來自 GURURI 的消息。"],
     'nw.empty': ["最新ニュースを<wbr>随時お知らせします。", "We share the latest news from time to time.", "최신 소식을 수시로 알려 드립니다.", "隨時為您帶來最新消息。"],
     'nw.ja': ["", "News is written in Japanese.", "소식은 일본어로 쓰여 있습니다.", "消息以日文撰寫。"],
