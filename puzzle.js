@@ -317,11 +317,18 @@
   }
 
   // ===== はじめる =====
+  // 2026-12-20・G（メンバープラスのミニゲーム）：まずお店を同じ確率で選び、そのお店の写真から1枚。
+  // 写真の枚数が多いお店ほど出やすくならないように（前は写真1枚ずつが同じ確率だった）
+  var lastShop = '';
   function pick() {
     var l = pool(); if (!l.length) return null;
-    var others = l.filter(function (o) { return o.photo !== last; });
-    var from = others.length ? others : l, o = from[Math.floor(Math.random() * from.length)];   // 前と違う写真を、同じ確率で
-    last = o.photo; return o;
+    var by = {}, names = [];
+    l.forEach(function (o) { if (!by[o.orig]) { by[o.orig] = []; names.push(o.orig); } by[o.orig].push(o); });
+    var ns = names.length > 1 ? names.filter(function (n) { return n !== lastShop; }) : names;
+    var ph = by[ns[Math.floor(Math.random() * ns.length)]];
+    var others = ph.filter(function (o) { return o.photo !== last; });
+    var from = others.length ? others : ph, o = from[Math.floor(Math.random() * from.length)];   // 前と違うお店・写真を、お店ごとに同じ確率で
+    last = o.photo; lastShop = o.orig; return o;
   }
   function nfd(src) {   // Macから入れたフォルダ名（濁点が分かれた形）でも読めるように
     try { var d = decodeURIComponent(src), n = d.normalize('NFD'); return n === d ? null : n.split('/').map(encodeURIComponent).join('/'); } catch (e) { return null; }

@@ -968,6 +968,7 @@ html:not([lang="ja"]):not([lang="zh"]) .omk-rank span{font-size:14px;letter-spac
 .omk-paper-f .omk-name{font-size:17px}
 .omk-paper-f .omk-name .nw{display:inline;white-space:normal}   /* 横並びの枠でも、長い店名は折り返す（ブーランジェリー・ビアリッツなど） */
 .omk-paper-f .omk-meta{margin:2px 0 0}
+.omk-intro{font-size:13px;line-height:1.65;color:var(--sub);margin:6px 0 0;text-align:left}   /* メンバープラスのお店の紹介文のはじめ（2026-12-20） */
 .omk-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:300px;margin:8px auto 0}
 .omk-sub>button{min-width:0;padding:10px 8px;border-radius:999px;border:1.5px solid var(--terra);background:#fff;color:var(--terra-dk);font:700 14.5px var(--maru);letter-spacing:.04em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .omk-sub>button:hover{background:#FFF8F2}
@@ -1197,6 +1198,12 @@ html.omk-open .kini-toast{z-index:230}
 .pl-sub h3{font-size:21px;letter-spacing:.08em;text-align:center}
 .pl-sub > p{margin-top:12px;line-height:1.95}
 .pl-sub-lead{text-align:center}
+/* 2026-12-20：1回メニューの「両方とも同じ」行と、お申し込みとお支払い */
+.pl-table td.pl-both{width:auto;background:linear-gradient(90deg,transparent 50%,#FCF6F1 50%)}
+.pl-pay .pl-steps{counter-reset:st;list-style:none;margin:16px auto 0;padding:0;max-width:560px}
+.pl-pay .pl-steps li{counter-increment:st;position:relative;padding:12px 0 12px 44px;line-height:1.85;border-bottom:1px solid #F1E8DC}
+.pl-pay .pl-steps li::before{content:counter(st);position:absolute;left:4px;top:13px;width:28px;height:28px;border-radius:50%;background:#5E9A4E;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pl-pay .pl-note,.pl-pay .pl-links{max-width:560px;margin-left:auto;margin-right:auto}
 .pl-once{margin-top:16px}
 @media (max-width:560px){
   .pl-table{font-size:13.5px}

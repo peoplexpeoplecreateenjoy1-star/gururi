@@ -428,6 +428,8 @@
         // スライドパズル（2026-12-07）：「パズル」の列に「参加」と書いたお店だけ出る。
         // 「パズルの写真」の列：空欄か「カードと同じ」＝カードの写真（最大5枚）。別の写真のときは、写真の列と同じ書き方で最大5枚
         puzzle: col(r, 'パズル'), puzzlePhotos: col(r, 'パズルの写真'),
+        // ぐるりメンバープラス（2026-12-20）：寄り道おみくじに、お店の紹介文のはじめを少し出す（並び順・出やすさは変えない）
+        plus: /^(○|〇|◯|はい|yes|true|on|1|プラス|メンバープラス|ぐるりメンバープラス|加入|加入中|参加)$/i.test(col(r, 'ぐるりメンバープラス')),
         genre: STYLE[genre] ? genre : '暮らし',
         kind: col(r, '種類'), city: col(r, '市'), text: col(r, '紹介文'),
         info: col(r, 'くわしい情報').split(/\n/).filter(Boolean), tag: col(r, 'タグ'),
@@ -1641,7 +1643,7 @@
           }).map(function (o) {
             var s = o.s, lg = I18N.lang;
             var nameTr = (lg !== 'ja' && s.tr && s.tr[lg] && s.tr[lg].name) || (I18N.shopName ? I18N.shopName(s.name) : '') || (lg !== 'ja' && s.tr && s.tr.en && s.tr.en.name) || '';
-            return { i: o.i, orig: s.name, name: nameTr || s.name, meta: [loc(s, 'kind') || W(s.genre), W(s.city)].filter(Boolean).join('・'), photo: s.photos[0] ? photoSrc(s.photos[0]) : '', genre: s.genre, kind: s.kind || '', text: s.text || '' };   // genre・kind・text：おみくじのラッキーアイテムを、お店の情報から決めるため（2026-12-19）
+            return { i: o.i, orig: s.name, name: nameTr || s.name, meta: [loc(s, 'kind') || W(s.genre), W(s.city)].filter(Boolean).join('・'), photo: s.photos[0] ? photoSrc(s.photos[0]) : '', genre: s.genre, kind: s.kind || '', text: s.text || '', intro: s.plus ? (loc(s, 'text') || s.text || '') : '' };   // genre・kind・text：おみくじのラッキーアイテムを、お店の情報から決めるため（2026-12-19）
           });
         },
         // スライドパズル（puzzle.js）：参加しているお店と、パズルに使う写真（2026-12-07）

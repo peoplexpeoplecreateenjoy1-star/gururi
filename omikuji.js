@@ -203,13 +203,20 @@
   }
   // 店名は、空白のところで折り返す（「米粉パンの店 コイガクボ保谷店」が途中で切れないように）
   function nameHtml(n) { return String(n).split(/[\s\u3000]+/).filter(Boolean).map(function (w) { return '<span class="nw">' + esc(w) + '</span>'; }).join(' '); }
+  // ぐるりメンバープラスのお店は、紹介文のはじめ（約40字）も出す（2026-12-20）。文はお店の紹介文のまま、言いかえない
+  function introHtml(o) {
+    var t = String(o.intro || '').replace(/\s+/g, ' ').trim(); if (!t) return '';
+    var max = /[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(t) ? 40 : 90;
+    var cut = Array.from(t); if (cut.length > max) t = cut.slice(0, max).join('').replace(/[、。,.\s]+$/, '') + '…';
+    return '<p class="omk-intro">' + esc(t) + '</p>';
+  }
   function showResult(o, again, unfold, f) {
     cur = o; curF = f;
     inner.innerHTML = '<p class="omk-ttl">' + esc(T('omk.name')) + '</p>' +
       '<div class="omk-paper omk-paper-f' + (unfold ? ' is-unfold' : '') + '">' + fortuneHtml(o, f) +
       '<div class="omk-shop"><div class="omk-pic">' + (o.photo ? '<img src="' + esc(o.photo) + '" alt="' + esc(T('photo.alt', { name: o.orig })) + '">' : '<img class="omk-nopic" src="assets/logo.svg" alt="">') + '</div>' +
       '<div class="omk-shop-tx"><p class="omk-name">' + nameHtml(o.name) + '</p>' + (o.name !== o.orig ? '<p class="omk-orig" lang="ja">' + esc(o.orig) + '</p>' : '') +
-      '<p class="omk-meta">' + esc(o.meta) + '</p></div></div>' +
+      '<p class="omk-meta">' + esc(o.meta) + '</p>' + introHtml(o) + '</div></div>' +
       '<button type="button" class="omk-btn" data-omk-go>' + esc(T('omk.card')) + '</button>' +
       '<div class="gr-acts"><button type="button" class="gr-act" data-kini="' + o.i + '" data-omk-kini aria-pressed="' + (api().isKini(o.orig) ? 'true' : 'false') + '">' + HEART + '<span>' + esc(T('omk.kini')) + '</span></button>' +
       '<button type="button" class="gr-act" data-omk-save>' + DL + '<span>' + esc(T('omk.save')) + '</span></button>' +
@@ -428,7 +435,7 @@
 // スライドパズルは、開くときにはじめて読み込む（2026-12-08・G「重くなるのは避けたい」）。
 // ページを開くたびに puzzle.js を読まなくてよいように。puzzle.js を直したら、ここの版の数字も上げる。
 (function () {
-  var SRC = 'puzzle.js?v=20261213b';
+  var SRC = 'puzzle.js?v=20261220a';
   var onIndex = document.body.getAttribute('data-page') === 'index';
   var HERE = document.body.getAttribute('data-page') === 'puzzle';   // 2026-12-13 夜：パズルのページ（puzzle.html）
   var loading = null;

@@ -233,7 +233,7 @@
     'mk.back': ["お店をさがす", "Find shops", "가게 찾기", "尋找店家"],
     'mk.note': ["並び順は、<wbr>開くたびに入れ替わります。<wbr>商品やご予約について、<wbr>くわしくはそれぞれのお店に<wbr>お問い合わせください。", "The order changes each time you open this page. For details on items or bookings, please contact each shop.", "순서는 열 때마다 바뀝니다. 상품이나 예약에 대한 자세한 내용은 각 가게에 문의해 주세요.", "每次開啟時，排列順序都會更換。商品或預約的詳細內容，請洽詢各店家。"],
     'jn.pl.h': ["ぐるりメンバーと、<wbr>ぐるりメンバープラス", "GURURI Member and GURURI Member Plus", "구루리 멤버와 구루리 멤버 플러스", "GURURI 會員與 GURURI 會員 Plus"],
-    'jn.pl.lead': ["ぐるりに載っているお店は、<wbr>みんな「ぐるりメンバー」です。<wbr>もう少し一緒に<wbr>取り組みたいお店には、<wbr>「ぐるりメンバープラス」が<wbr>あります。", "Every shop listed on GURURI is a “GURURI Member.” For shops that would like to do a little more together, there is “GURURI Member Plus.”", "구루리에 실린 가게는 모두 ‘구루리 멤버’입니다. 조금 더 함께하고 싶은 가게를 위해 ‘구루리 멤버 플러스’가 있습니다.", "刊登在 GURURI 的店家，都是「GURURI 會員」。想再多一起努力的店家，可以選擇「GURURI 會員 Plus」。"],
+    'jn.pl.lead': ["ぐるりに載っているお店を、<wbr>「ぐるりメンバー」と<wbr>呼んでいます。<wbr>もう少し一緒に<wbr>取り組みたいお店には、<wbr>「ぐるりメンバープラス」が<wbr>あります。", "We call the shops listed on GURURI “GURURI Members.” For shops that would like to do a little more together, there is “GURURI Member Plus.”", "구루리에 실린 가게를 ‘구루리 멤버’라고 부릅니다. 조금 더 함께하고 싶은 가게를 위해 ‘구루리 멤버 플러스’가 있습니다.", "我們把刊登在 GURURI 的店家稱為「GURURI 會員」。想再多一起努力的店家，可以選擇「GURURI 會員 Plus」。"],
     'jn.pl.item': ["内容", "What's included", "내용", "內容"],
     'jn.pl.free': ["<span class=\"nw\">ぐるり</span><wbr><span class=\"nw\">メンバー</span>", "GURURI Member", "구루리 멤버", "GURURI 會員"],
     'jn.pl.freeP': ["無料", "Free", "무료", "免費"],
@@ -246,7 +246,7 @@
     'jn.pl.r2': ["Instagramでの<wbr>順次のご紹介", "Introduction on Instagram, in turn", "Instagram에서 차례로 소개", "在 Instagram 依序介紹"],
     'jn.pl.r3': ["ポスター・<wbr>ぐるりクーポン", "Posters and GURURI coupons", "포스터·구루리 쿠폰", "海報・GURURI 優惠券"],
     'jn.pl.r4': ["お店がすすめるお店<small>（3軒まで）</small>", "Shops recommended by shops <small>(up to 3)</small>", "가게가 추천하는 가게 <small>(3곳까지)</small>", "店家推薦的店家<small>（最多3家）</small>"],
-    'jn.pl.r5': ["仲間のご紹介<small>（お返しあり）</small>", "Introducing fellow shops <small>(with a thank-you)</small>", "동료 가게 소개 <small>(감사 혜택 있음)</small>", "介紹夥伴店家<small>（有回饋）</small>"],
+    'jn.pl.r5': ["仲間のご紹介<small>（1店につき1,100円分をお返し）</small>", "Introducing fellow shops <small>(¥1,100 back per shop)</small>", "동료 가게 소개 <small>(가게 1곳당 1,100엔 환원)</small>", "介紹夥伴店家<small>（每家回饋 1,100 日圓）</small>"],
     'jn.pl.r6': ["寄り道おみくじ", "Detour Omikuji", "들르기 오미쿠지", "順路御神籤"],
     'jn.pl.r6a': ["店名・ジャンル・まち", "Name, category, area", "가게 이름·장르·동네", "店名・類別・地區"],
     'jn.pl.r6b': ["＋お店の紹介文", "+ shop description", "+ 가게 소개 글", "＋店家介紹"],
@@ -255,8 +255,8 @@
     'jn.pl.r7b': ["2週に1回<small>（公開は毎月1日・15日）</small>", "Every 2 weeks <small>(published on the 1st and 15th)</small>", "2주에 1회 <small>(매월 1일·15일 공개)</small>", "每2週1次<small>（每月1日・15日公開）</small>"],
     'jn.pl.r8': ["毎月のお知らせ", "Monthly report", "매월 안내", "每月通知"],
     'jn.pl.r8a': ["閲覧数", "Page views", "조회수", "瀏覽次數"],
-    'jn.pl.r8b': ["くわしい数字", "Detailed numbers", "자세한 수치", "詳細數據"],
-    'jn.pl.r9': ["スライドパズル", "Slide puzzle", "슬라이드 퍼즐", "滑動拼圖"],
+    'jn.pl.r8b': ["閲覧数", "Page views", "조회수", "瀏覽次數"],
+    'jn.pl.r9': ["ミニゲームに、<wbr>お店の写真と店名が出ます<small>（いまはスライドパズル。<wbr>これから順に増やします）</small>", "Your shop's photo and name in the mini games <small>(now the slide puzzle; more to come, one by one)</small>", "미니게임에 가게 사진과 이름이 나옵니다 <small>(지금은 슬라이드 퍼즐. 앞으로 차례로 늘려 갑니다)</small>", "迷你遊戲中會出現店家的照片與店名<small>（目前是滑動拼圖，之後會陸續增加）</small>"],
     'jn.pl.r10': ["Dream Share Atelierの<wbr>会員料金", "Member rate at Dream Share Atelier", "Dream Share Atelier 회원 요금", "Dream Share Atelier 會員價"],
     'jn.pl.r11': ["ぐるりマルシェへの掲載<small>（ネットショップや予約のしくみがあるお店）</small>", "Listing on GURURI Marché <small>(shops with an online shop or booking page)</small>", "마르셰 게재 <small>(온라인 쇼핑몰이나 예약 시스템이 있는 가게)</small>", "刊登於 市集<small>（有網路商店或預約系統的店家）</small>"],
     'jn.pl.r12': ["1回メニュー", "One-time services", "1회 메뉴", "單次服務"],
@@ -266,13 +266,24 @@
     'jn.fair.h': ["お金で変わらないこと", "What money does not change", "돈으로 바뀌지 않는 것", "不會因付費而改變的事"],
     'jn.fair.p': ["お支払いのあるなしで、<wbr>お店の並び順・<wbr>おみくじの出やすさ・<wbr>ご紹介の中身・<wbr>ご紹介の順番は<wbr>変わりません。", "Whether or not a shop pays does not change the order of shops, how often a shop comes up in the omikuji, what we write about a shop, or the order in which shops are introduced.", "결제 여부에 따라 가게의 순서, 오미쿠지에 나오는 빈도, 소개 내용, 소개 순서는 바뀌지 않습니다.", "無論是否付費，店家的排列順序、在御神籤中出現的機率、介紹的內容與介紹的順序，都不會改變。"],
     'jn.once.h': ["1回メニュー", "One-time services", "1회 메뉴", "單次服務"],
-    'jn.once.lead': ["必要なときに、<wbr>1回ずつお申し込みいただけます。<wbr>1月から受け付けます。", "You can request these one at a time, whenever you need them. We will start accepting requests in January.", "필요할 때 한 번씩 신청하실 수 있습니다. 1월부터 접수합니다.", "需要的時候，可以一次一次申請。自1月起受理。"],
+    'jn.once.lead': ["ふつう／<wbr>メンバープラスは10%オフ", "Regular price / 10% off for Member Plus", "일반 / 멤버 플러스는 10% 할인", "一般價格／會員 Plus 享9折"],
+    'jn.once.collabV': ["無料・お店が選べます<small>（1回メニューのフィード投稿のとき）</small>", "Free, your choice <small>(with a one-time feed post)</small>", "무료·가게가 선택 <small>(1회 메뉴의 피드 게시물일 때)</small>", "免費・由店家選擇<small>（單次服務的動態貼文時）</small>"],
+    'jn.once.collabH': ["共同投稿", "Collab post", "공동 게시물", "共同貼文"],
+    'jn.once.infl': ["インフルエンサー・<wbr>マーケターとのコラボ", "Collaboration with influencers and marketers", "인플루언서·마케터와의 협업", "與網紅・行銷人的合作"],
+    'jn.once.plan': ["予定", "Planned", "예정", "預定"],
     'jn.once.feed': ["フィード投稿<small>（写真はお店から・文は決まった形）</small>", "Feed post <small>(photos from your shop, text in a set format)</small>", "피드 게시물 <small>(사진은 가게에서, 글은 정해진 형식)</small>", "動態貼文<small>（照片由店家提供・文字為固定格式）</small>"],
     'jn.once.collab': ["共同投稿にする", "Make it a collab post", "공동 게시물로 하기", "改為共同貼文"],
     'jn.once.note': ["金額はすべて税込です。<wbr>ご依頼のリールは、<wbr>いま準備しています。", "All prices include tax. Custom Reels are being prepared.", "금액은 모두 세금 포함입니다. 의뢰 릴스는 지금 준비 중입니다.", "金額皆為含稅。委託製作的 Reels 正在準備中。"],
     'jn.yen': ["円", "yen", "엔", "日圓"],
     'jn.ref.h': ["仲間のご紹介", "Introducing fellow shops", "동료 가게 소개", "介紹夥伴店家"],
-    'jn.ref.p': ["お知り合いのお店を、<wbr>ぐるりにご紹介いただけます。<wbr>ご紹介いただいたお店が<wbr>ぐるりメンバープラスに<wbr>入られたら、<wbr>入られた月の翌々月分を<wbr>1か月分お返しします。<wbr>ご紹介くださったお店が<wbr>ぐるりメンバー（無料）のときは、<wbr>ぐるりメンバープラスを<wbr>1か月、無料でお試しいただけます。<wbr>ご紹介のしかたは、<wbr>1月中にご案内します。", "You can introduce shops you know to GURURI. If a shop you introduced joins GURURI Member Plus, we will return one month's fee to you, for the month two months after they joined. If your shop is a GURURI Member (free), you can try GURURI Member Plus free for one month instead. We will share how to introduce a shop during January.", "아는 가게를 구루리에 소개해 주실 수 있습니다. 소개해 주신 가게가 구루리 멤버 플러스에 가입하면, 가입한 달의 다다음 달 요금을 1개월분 돌려드립니다. 소개해 주신 가게가 구루리 멤버(무료)인 경우에는 구루리 멤버 플러스를 1개월 무료로 체험하실 수 있습니다. 소개 방법은 1월 중에 안내드리겠습니다.", "您可以把認識的店家介紹給 GURURI。被介紹的店家加入 GURURI 會員 Plus 後，我們會回饋您加入月份後第二個月的一個月費用。若介紹的店家是 GURURI 會員（免費），則可免費體驗一個月的 GURURI 會員 Plus。介紹的方式，將於1月內說明。"],
+    'jn.ref.p': ["お知り合いのお店を、<wbr>ぐるりにご紹介いただけます。<wbr>ご紹介したお店が<wbr>ぐるりメンバープラスに入られたら、<wbr>1店につき1,100円分を<wbr>お返しします<wbr>（入られた月の翌々月）。<wbr>ご紹介されたお店は、<wbr>掲載のフォームの<wbr>「ご紹介くださったお店」に、<wbr>お店の名前をお書きください。", "You can introduce shops you know to GURURI. If a shop you introduced joins GURURI Member Plus, we will give you ¥1,100 back for each shop (two months after the month they joined). The shop you introduced writes your shop's name in “Shop that introduced us” on the listing form.", "아는 가게를 구루리에 소개해 주실 수 있습니다. 소개한 가게가 구루리 멤버 플러스에 가입하면 가게 1곳당 1,100엔을 돌려드립니다(가입한 달의 다다음 달). 소개받은 가게는 게재 신청 양식의 ‘소개해 준 가게’에 가게 이름을 적어 주세요.", "您可以把認識的店家介紹給 GURURI。您介紹的店家加入 GURURI 會員 Plus 後，每家回饋您 1,100 日圓（加入月份後的第二個月）。被介紹的店家，請在刊登申請表單的「介紹我們的店家」填寫您的店名。"],
+    'jn.pay.h': ["お申し込みとお支払い", "How to apply and pay", "신청과 결제", "申請與付款"],
+    'jn.pay.s1': ["フォームで<wbr>「ぐるりメンバープラス」を選びます。<wbr>はじめての方は掲載のお申し込みのフォーム、<wbr>掲載中のお店は毎月の更新のフォームです。", "Choose “GURURI Member Plus” on the form: the listing application form if you are new, or the monthly update form if your shop is already listed.", "양식에서 ‘구루리 멤버 플러스’를 선택합니다. 처음이신 분은 게재 신청 양식, 게재 중인 가게는 매월 수정 양식입니다.", "在表單中選擇「GURURI 會員 Plus」。第一次申請請用刊登申請表單，已刊登的店家請用每月的更新表單。"],
+    'jn.pay.s2': ["送信のあとに出るリンクから、<wbr>毎月のお支払い（カード・Square）の<wbr>手続きをします。<wbr>フォームと同じメールアドレスで<wbr>お願いします。", "After sending, use the link shown to set up the monthly card payment (Square). Please use the same email address as on the form.", "보낸 뒤 나오는 링크에서 매월 결제(카드·Square)를 신청합니다. 양식과 같은 이메일 주소로 부탁드립니다.", "送出後，請從畫面上的連結辦理每月付款（信用卡・Square）。請使用與表單相同的電子郵件地址。"],
+    'jn.pay.s3': ["お支払いを確かめると、<wbr>メンバープラスになります。<wbr>特典は、申し込んだ月の<wbr>翌月1日から始まります<wbr>（1月中のお申し込みは2月1日から）。", "Once we confirm the payment, your shop becomes Member Plus. Benefits start on the 1st of the month after you apply (applications in January start on February 1).", "결제가 확인되면 멤버 플러스가 됩니다. 혜택은 신청한 달의 다음 달 1일부터 시작됩니다(1월 중 신청은 2월 1일부터).", "確認付款後，即成為會員 Plus。優惠自申請月份的下個月1日開始（1月內申請者自2月1日開始）。"],
+    'jn.pay.note': ["カードをお使いにならない場合は、<wbr>請求書でもお支払いいただけます。<wbr>やめるときは、更新のフォームで<wbr>「ぐるりメンバー（無料）に戻したい」を<wbr>選んでください。<wbr>お支払い済みの月の終わりまでは、<wbr>メンバープラスのままです。", "If you do not use a card, you can also pay by invoice. To stop, choose “Return to GURURI Member (free)” on the update form. You stay Member Plus until the end of the months already paid.", "카드를 사용하지 않으시면 청구서로도 결제하실 수 있습니다. 그만두실 때는 수정 양식에서 ‘구루리 멤버(무료)로 돌아가고 싶다’를 선택해 주세요. 결제한 달의 끝까지는 멤버 플러스 그대로입니다.", "不使用信用卡的店家，也可以用請款單付款。若要停止，請在更新表單選擇「想改回 GURURI 會員（免費）」。已付款的月份結束前，仍為會員 Plus。"],
+    'jn.pay.form': ["掲載のお申し込みのフォーム", "Listing application form", "게재 신청 양식", "刊登申請表單"],
+    'nav.tokusho': ["特定商取引法に基づく表記", "Legal notice (Specified Commercial Transactions Act)", "특정상거래법에 따른 표기", "特定商業交易法標示"],
     'nav.shops': ['お店をさがす', 'Find shops', '가게 찾기', '尋找店家'],
     'nav.about': ['ぐるりについて', 'About GURURI', '구루리 소개', '關於 GURURI'],
     'nav.waza': ['わざのひと', 'WAZANOHITO', 'WAZANOHITO', 'WAZANOHITO'],
@@ -598,10 +609,10 @@
 
   // ───── 料金の表示を日付で切り替える（2026-12-13・G）─────
   // これまでのお店には、有料のプランを始める前に一店ずつ直接ご相談に伺うと約束しているため、
-  // 「掲載について」の料金・プランの表は 2027年1月16日 0時（日本時間）から自動で出す。
+  // 「掲載について」の料金・プランの表は 2027年1月1日 0時（日本時間）から自動で出す（2026-12-20・G：1月16日から早めた）。
   // config.js で変えられる：pricingFrom（出し始める日時）／pricing（"auto"＝日付どおり・"show"＝いつも出す・"hide"＝いつも隠す）。
-  // 確認用：ページのアドレスの最後に ?preview=plans を付けると、その画面だけ1月16日からの見え方になる
-  var PRICING_FROM = '2027-01-16T00:00:00+09:00';
+  // 確認用：ページのアドレスの最後に ?preview=plans を付けると、その画面だけ1月1日からの見え方になる
+  var PRICING_FROM = '2027-01-01T00:00:00+09:00';   // 2026-12-20・G：1月16日から1月1日に早めた（新しいお店にも1月に伺うため）
   function pricingOn() {
     var c = window.GURURI_CONFIG || {}, mode = c.pricing || 'auto';
     if (/[?&]preview=plans(&|$)/.test(location.search)) return true;
