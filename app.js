@@ -496,10 +496,12 @@
   }
 
   // Macからアップロードしたフォルダ名は、濁点・半濁点（ぺ・ブ など）が分かれた形で保存されることがある。
-  // シートに書いた名前で見つからなかったら、分かれた形の名前でもう一度探す。
+  // シートに書いた名前で見つからなかったら、もう一方の形（分かれた形／ひとつの形）の名前でもう一度探す。
+  // 2026-12-21：シートが分かれた形・フォルダがひとつの形のときにも出るように、両方向にした
   function nfdSrc(src) {
     try {
       var d = decodeURIComponent(src), n = d.normalize('NFD');
+      if (n === d) n = d.normalize('NFC');
       if (n === d) return null;
       return n.split('/').map(encodeURIComponent).join('/');
     } catch (e) { return null; }
