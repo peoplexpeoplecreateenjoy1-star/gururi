@@ -22,7 +22,7 @@
   var onIndex = PAGE === 'index';
   // 2026-12-13 夜・G：まん中の窓ではなく、おみくじのページ（omikuji.html）で開く。ほかのページの入口は omikuji.html へ移るだけ
   var INLINE = PAGE === 'omikuji';
-  var HERE_KEY = { visit: 'visit', news: 'news', idobata: 'ido', omikuji: 'omikuji', puzzle: 'puzzle' }[PAGE] || '';
+  var HERE_KEY = { visit: 'visit', news: 'news', idobata: 'ido', omikuji: 'omikuji', puzzle: 'games', games: 'games' }[PAGE] || '';   // スライドパズルのページでも「ゲーム」をいまいる色に
   function ga(name, p) { try { if (typeof gtag === 'function') gtag('event', name, p || {}); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function jstDay() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
@@ -58,7 +58,7 @@
     { key: 'coupon', label: 'strip.coupon', icon: CPN, attr: 'data-strip-coupon' },
     { key: 'news', label: 'nav.news', icon: NEWS, href: 'news.html' },
     { key: 'omikuji', label: 'strip.omikuji', icon: ICON, href: 'omikuji.html' },   // 2026-12-13 夜：ページに
-    { key: 'puzzle', label: 'pz.name', icon: PZ, href: 'puzzle.html' },             // スライドパズル（puzzle.js）もページに
+    { key: 'games', label: 'nav.games', icon: PZ, href: 'games.html' },              // ゲーム（2026-12-23・G：スライドパズルの入口を「ゲーム」ひとつに。選ぶページ games.html へ）
     { key: 'visit', label: 'nav.visit', icon: VISIT, href: 'visit.html' },
     { key: 'ido', label: 'nav.ido', icon: IDO, href: 'idobata.html' }
   ];

@@ -13,7 +13,7 @@
 
   /* ───── 右上の三本線のメニュー（2026-11-26・G依頼） ─────
      どのページでも、言語の選択のとなりに出す。押すと右からメニューが出る（トップ・お店をさがす・クーポン・
-     マルシェ（載るお店があるときだけ）・寄り道おみくじ・スライドパズル・行ってきました・ニュース・井戸端会議・ぐるりについて・わざのひと・掲載について・協賛について・お問い合わせ・プライバシーポリシー・Instagram（公式のロゴ））。通り道へのリンクは置かない（2026-11-26・G）。 */
+     マルシェ（載るお店があるときだけ）・寄り道おみくじ・ゲーム・行ってきました・ニュース・井戸端会議・ぐるりについて・わざのひと・掲載について・協賛について・お問い合わせ・プライバシーポリシー・Instagram（公式のロゴ））。通り道へのリンクは置かない（2026-11-26・G）。 */
   (function () {
     var hdIn = document.querySelector('.hd-in');
     if (!hdIn) return;
@@ -23,7 +23,7 @@
       ['menu.top', 'index.html'], ['menu.shops', 'index.html#shops'], ['menu.coupons', 'index.html#coupons'],
       ['nav.album', 'album.html'],   // 写真でさがす（2026-12-23・G）
       ['nav.marche', 'marche.html', 'marche'],   // ぐるりマルシェ（2026-12-13・G）：載るお店があるときだけ（marche.js が html に has-marche を付ける）
-      ['omk.name', 'omikuji.html'], ['pz.name', 'puzzle.html'],
+      ['omk.name', 'omikuji.html'], ['nav.games', 'games.html'],   // ゲーム（2026-12-23・G：スライドパズルはゲームのひとつ。選ぶページへ）
       ['nav.visit', 'visit.html'], ['nav.news', 'news.html'], ['nav.ido', 'idobata.html'],
       ['', '', 'sep'],   // ここから下（ぐるりについて ほか）は、説明のページ。淡い色の枠に、少し小さく並べて分ける（2026-12-13 夜・G）
       ['nav.about', 'concept.html'], ['nav.waza', CFG.wazanohito || '#', 'waza'], ['nav.join', 'join.html'],
