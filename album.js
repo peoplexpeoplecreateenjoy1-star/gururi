@@ -18,9 +18,12 @@
   var nk = function (t) { return String(t || '').normalize('NFKC').replace(/\s+/g, '').toLowerCase(); };
   var ga = function (ev, p) { try { if (typeof gtag === 'function') gtag('event', ev, p || {}); } catch (e) {} };
   var PAGE = 24;
+  var CHECK = /[?&]check=search\b/.test(location.search);   // 検索の点検（?check=search）のときだけ
+  if (CHECK) window.__gururiAlbumReport = { ready: false };
 
   var POSTS = [], SHOPS = {}, shopsReady = false, shown = PAGE, opened = null;
   var st = { q: '', month: '', shop: '', genre: '', town: '', by: '' };
+  function stDefault() { return st; }
   try {
     var qs = new URLSearchParams(location.search);
     st.q = qs.get('q') || ''; st.shop = qs.get('shop') || '';
@@ -45,6 +48,7 @@
     if (api && api.album) { api.album().forEach(function (s) { SHOPS[nk(s.orig)] = s; }); shopsReady = true; }
     else if (n < 40) { setTimeout(function () { waitShops(n + 1); }, 150); if (n === 0) draw(); return; }
     index(); draw(); if (want) { var w = want; want = ''; openBy(w); }
+    if (CHECK) setTimeout(runCheck, 0);
   }
   function shopOf(name) { return SHOPS[nk(name)] || null; }
   function shopName(name) { var s = shopOf(name); return s ? s.name : name; }
@@ -56,6 +60,8 @@
       (p.shops || []).forEach(function (n) {
         var s = shopOf(n);
         parts.push(n);
+        if (GS && GS.ALIAS) parts.push(GS.ALIAS[n] || GS.ALIAS[n.replace(/\s*\n\s*/g, ' ')] || '');   // お店の名前のよみ・ほかの呼び方（お店をさがすと同じ。2026-12-23 点検から）
+        if (s && s.yomi) parts.push(s.yomi);
         if (s) { parts.push(s.name, s.genre, s.city, s.kind); if (I18N.allWords) parts.push(I18N.allWords([s.genre, s.city])); if (I18N.allNames) parts.push(I18N.allNames(n)); }
       });
       if (p.by) parts.push(p.by);
@@ -81,7 +87,8 @@
     var t = new Date(d + 'T00:00:00+09:00');
     try { return new Intl.DateTimeFormat({ ja: 'ja-JP', en: 'en-US', ko: 'ko-KR', zh: 'zh-TW' }[I18N.lang] || 'ja-JP', { year: 'numeric', month: 'short', day: 'numeric' }).format(t); } catch (e) { return d; }
   }
-  function filtered() {
+  function filtered(s) {
+    var st = s || stDefault();   // s：点検（__gururiAlbumTry）のときだけ渡す。ふだんは画面の条件
     var list = POSTS.filter(function (p) {
       if (st.month && p.d.slice(0, 7) !== st.month) return false;
       if (st.shop && !postShops(p).some(function (n) { return nk(n) === nk(st.shop); })) return false;
@@ -263,5 +270,136 @@
     d.innerHTML = esc(T('al.miss')) + ' <a href="https://www.instagram.com/p/' + encodeURIComponent(key) + '/" target="_blank" rel="noopener">' + esc(T('al.missIg')) + ' ›</a>';
     list.parentNode.insertBefore(d, list);
     ga('album_miss', { post_id: key });
+  }
+
+  /* ───── 検索の点検（URLの末尾に ?check=search・2026-12-23）─────
+     お店をさがすの点検（app.js の runSearchCheck・index.html?check=search）と同じ考え方。ふつうに見る方には何も出ない。
+     いまある投稿（data/album.json）から、出るべき答えを毎回同じ決まりで作って確かめる：
+       1 お店の名前（名前・1行目・ほかの言葉の名前・よみ）で、そのお店の投稿が全部出るか
+       2 クリエイターの名前（一部も）で、そのクリエイターの投稿が出るか
+       3 決まった言葉の一覧 ALBUM_TESTS（出るはずのお店／クリエイター）と、出てはいけない言葉 ALBUM_NOT
+       4 3の言葉を、月・お店・ジャンル・まち・クリエイターの絞り込みと組み合わせて、出るはずの投稿が消えないか
+       5 投稿の文とお店の名前にあって、よみの表（search.js の YOMI）にない漢字
+     結果：画面（結果をコピー）と window.__gururiAlbumReport（.ready が true になったら読める）。
+     window.__gururiAlbumTry('言葉', {month, shop, genre, town, by})：画面の検索窓とまったく同じ探し方の結果 */
+  // [言葉, 出るはずのもの]。出るはずのもの＝お店の名前の一部／'by:クリエイターの名前の一部'／''（確かめない）
+  var ALBUM_TESTS = [
+    ['卵', 'mao-chai'], ['たまご', 'mao-chai'], ['タマゴ', 'mao-chai'], ['egg', 'mao-chai'], ['アレルギー', 'mao-chai'], ['ノンエッグ', 'mao-chai'], ['のんえっぐ', 'mao-chai'],
+    ['お菓子', 'mao-chai'], ['おかし', 'mao-chai'], ['sweets', 'mao-chai'], ['レープクーヘン', 'mao-chai'], ['れーぷくーへん', 'mao-chai'], ['クリスマス', 'mao-chai'], ['くりすます', 'mao-chai'], ['christmas', 'mao-chai'],
+    ['テイクアウト', 'mao-chai'], ['ていくあうと', 'mao-chai'],
+    ['バッグ', '橋本商店'], ['ばっぐ', '橋本商店'], ['バック', '橋本商店'], ['bag', '橋本商店'], ['帆布', '橋本商店'], ['はんぷ', '橋本商店'], ['靴', '橋本商店'], ['くつ', '橋本商店'], ['婦人靴', '橋本商店'],
+    ['花', 'ombres'], ['はな', 'ombres'], ['flower', 'ombres'], ['꽃', 'ombres'], ['ワークショップ', 'ombres'], ['贈りもの', 'ombres'], ['おくりもの', 'ombres'], ['プレゼント', 'ombres'],
+    ['写真', 'こはるびより'], ['しゃしん', 'こはるびより'], ['フォト', 'こはるびより'], ['photo', 'こはるびより'], ['家族写真', 'こはるびより'], ['가족사진', 'こはるびより'], ['着物', 'こはるびより'], ['きもの', 'こはるびより'], ['着付け', 'こはるびより'], ['きつけ', 'こはるびより'], ['新座', 'こはるびより'], ['にいざ', 'こはるびより'],
+    ['麹', 'C-Porte'], ['こうじ', 'C-Porte'], ['発酵', 'C-Porte'], ['はっこう', 'C-Porte'], ['ランチ', 'C-Porte'], ['らんち', 'C-Porte'], ['lunch', 'C-Porte'], ['玄米', 'C-Porte'], ['げんまい', 'C-Porte'], ['カレー', 'C-Porte'], ['curry', 'C-Porte'], ['おにぎり', 'C-Porte'], ['味噌汁', 'C-Porte'], ['みそしる', 'C-Porte'],
+    ['かばん', 'クラクフ'], ['カバン', 'クラクフ'], ['鞄', 'クラクフ'],
+    ['神社', 'なおきち'], ['じんじゃ', 'なおきち'], ['田無神社', 'なおきち'], ['甘酒', 'なおきち'], ['あまざけ', 'なおきち'], ['チャイ', 'なおきち'], ['屋台', 'なおきち'], ['やたい', 'なおきち'], ['田無', 'なおきち'], ['たなし', 'なおきち'],
+    ['野菜', 'DAICHI'], ['やさい', 'DAICHI'], ['焙煎', 'DAICHI'], ['ばいせん', 'DAICHI'], ['珈琲', 'DAICHI'],
+    ['ベーグル', 'soeur'], ['べーぐる', 'soeur'], ['bagel', 'soeur'], ['米粉', 'soeur'], ['こめこ', 'soeur'], ['キャロットケーキ', 'soeur'], ['ケーキ', 'soeur'], ['ラテアート', 'soeur'], ['カフェ', 'soeur'], ['かふぇ', 'soeur'], ['cafe', 'soeur'], ['카페', 'soeur'],
+    ['焼き菓子', 'ANNE'], ['やきがし', 'ANNE'], ['クッキー', 'ANNE'], ['くっきー', 'ANNE'], ['cookie', 'ANNE'], ['ハーブ', 'ANNE'],
+    ['コーヒー', 'ChanQ'], ['こーひー', 'ChanQ'], ['coffee', 'ChanQ'], ['커피', 'ChanQ'], ['咖啡', 'ChanQ'], ['ハンドドリップ', 'ChanQ'], ['ギフト', 'ChanQ'],
+    ['パン', 'ビアリッツ'], ['ぱん', 'ビアリッツ'], ['bread', 'ビアリッツ'], ['빵', 'ビアリッツ'], ['麵包', 'ビアリッツ'], ['クリームパン', 'ビアリッツ'],
+    ['ひばりヶ丘', 'soeur'], ['ひばりが丘', 'soeur'], ['ひばりがおか', 'soeur'], ['hibarigaoka', 'soeur'], ['西東京', 'soeur'], ['にしとうきょう', 'soeur'], ['保谷', '橋本商店'], ['西武柳沢', '橋本商店'],
+    ['ラテさん', 'by:ラテさん'], ['らてさん', 'by:ラテさん'], ['西武線カフェさんぽ', 'by:ラテさん'], ['カフェさんぽ', 'by:ラテさん'],
+    ['寿司', ''], ['ラーメン', '']
+  ];
+  // [言葉, 出てはいけないもの]（短いよみで取り違えやすいもの。出たら .wrong に数える）
+  var ALBUM_NOT = [
+    ['くつ', 'ANNE'], ['くつ', 'mao-chai'], ['はな', 'ChanQ'], ['はな', '橋本商店'], ['ちゃい', 'ChanQ'], ['らて', 'なおきち'], ['卵', 'C-Porte'], ['神社', 'soeur'], ['パン', 'こはるびより']
+  ];
+
+  function tryQ(q, f) {
+    f = f || {};
+    var s2 = { q: String(q || ''), month: f.month || '', shop: f.shop || '', genre: f.genre || '', town: f.town || '', by: f.by || '' };
+    var r = filtered(s2);
+    return { n: r.list.length, level: r.level, posts: r.list.map(function (p) { return { id: p.id, d: p.d, shops: (p.shops || []).slice(), by: creatorOf(p) }; }) };
+  }
+  function runCheck() {
+    window.__gururiAlbumTry = tryQ;
+    var lines = [], bad = [], wrong = [], fbad = [], near = [], none = [], n = 0;
+    var short = function (x) { return String(x).replace(/\s+/g, ''); };
+    var label = function (p) { return p.d + ' ' + ((p.shops || []).map(short).join('・') || '（お店なし）') + (creatorOf(p) !== GURURI_BY ? '［' + creatorOf(p) + '］' : ''); };
+    var hits = function (p, exp) {
+      if (!exp) return false;
+      if (/^by:/.test(exp)) return nk(creatorOf(p)).indexOf(nk(exp.slice(3))) >= 0;
+      return (p.shops || []).some(function (x) { return nk(x).indexOf(nk(exp)) >= 0; });
+    };
+    var fText = function (f) { return f ? Object.keys(f).filter(function (k) { return f[k]; }).map(function (k) { return { month: '月', shop: 'お店', genre: 'ジャンル', town: 'まち', by: 'クリエイター' }[k] + '=' + f[k]; }).join('・') : ''; };
+    // must：出るはずの投稿（全部）。exp：出るはずのもの（どれか1つ）
+    var test = function (q, opt) {
+      n++;
+      var r = filtered({ q: q, month: '', shop: '', genre: '', town: '', by: '' }), f = opt.f;
+      if (f) r = filtered({ q: q, month: f.month || '', shop: f.shop || '', genre: f.genre || '', town: f.town || '', by: f.by || '' });
+      var ids = r.list.map(function (p) { return p.id; });
+      var missing = (opt.must || []).filter(function (p) { return ids.indexOf(p.id) < 0; });
+      var ok = !missing.length && (!opt.exp || r.list.some(function (p) { return hits(p, opt.exp); }));
+      var wr = opt.not ? r.list.filter(function (p) { return hits(p, opt.not); }) : [];
+      var head = (opt.not ? (wr.length ? '×' : '○') : ok ? (r.level > 1 ? '△' : (r.list.length ? '○' : '・')) : '×');
+      var line = head + ' ' + q + (f ? '［' + fText(f) + '］' : '') + '（' + r.list.length + '件' + (r.level > 1 ? '・近い言葉で' : '') + '）' +
+        (r.list.length ? '：' + r.list.slice(0, 4).map(label).join('、') + (r.list.length > 4 ? ' ほか' : '') : '') + (opt.why ? '　［' + opt.why + '］' : '');
+      if (!ok && !opt.not) line += '\n　　出るはずの投稿：' + (missing.length ? missing.map(label).join('、') : (opt.exp || '')) ;
+      if (wr.length) line += '\n　　出てはいけない投稿：' + wr.map(label).join('、');
+      lines.push(line);
+      if (opt.not) { if (wr.length) wrong.push(line); return; }
+      if (!ok) (f ? fbad : bad).push(line); else if (r.level > 1) near.push(line); else if (!r.list.length) none.push(q);
+      return ok;
+    };
+    // 1 お店の名前
+    var byShop = {};
+    POSTS.forEach(function (p) { (p.shops || []).forEach(function (x) { (byShop[x] = byShop[x] || []).push(p); }); });
+    Object.keys(byShop).forEach(function (x) {
+      var must = byShop[x], s = shopOf(x), qs = {};
+      qs[x.replace(/\s*\n\s*/g, ' ')] = 1; qs[x.split(/\s*\n\s*/)[0]] = 1;
+      if (s && s.name) qs[s.name] = 1;
+      if (I18N.allNames) I18N.allNames(x).split(/\s+/).forEach(function (a) { if (a) qs[a] = 1; });
+      String((GS && (GS.ALIAS[short(x)] || GS.ALIAS[x])) || '').split(/[\s、,]+/).forEach(function (a) { if (a) qs[a] = 1; });
+      if (s && s.yomi) String(s.yomi).split(/[\s、,]+/).forEach(function (a) { if (a) qs[a] = 1; });
+      Object.keys(qs).forEach(function (q) { test(q, { must: must, why: 'お店の名前：' + short(x) }); });
+    });
+    // 2 クリエイター
+    var byC = {};
+    POSTS.forEach(function (p) { var c = creatorOf(p); if (c !== GURURI_BY) (byC[c] = byC[c] || []).push(p); });
+    Object.keys(byC).forEach(function (c) {
+      var qs = {}; qs[c] = 1;
+      c.split(/[｜|・\s]+/).forEach(function (a) { if (a) { qs[a] = 1; var b = a.replace(/さん$/, ''); if (b.length >= 2) qs[b] = 1; } });
+      Object.keys(qs).forEach(function (q) { test(q, { must: byC[c], why: 'クリエイター：' + c }); });
+    });
+    // 3 決まった言葉
+    ALBUM_TESTS.forEach(function (t) { test(t[0], { exp: t[1], why: t[1] ? '一覧' : '一覧（確かめない）' }); });
+    ALBUM_NOT.forEach(function (t) { test(t[0], { not: t[1], why: '出てはいけない：' + t[1] }); });
+    // 4 絞り込みと組み合わせ（出るはずの投稿の、月・お店・ジャンル・まち・クリエイターで絞っても消えないか）
+    var combos = 0;
+    ALBUM_TESTS.filter(function (t) { return t[1]; }).forEach(function (t, i) {
+      if (i % 3) return;   // 3語に1語（点検が長くなりすぎないように）
+      var target = POSTS.filter(function (p) { return hits(p, t[1]); })[0]; if (!target) return;
+      var sh = (target.shops || [])[0], so = sh ? shopOf(sh) : null;
+      [{ month: target.d.slice(0, 7) }, sh ? { shop: sh } : null, so && so.genre ? { genre: so.genre } : null, so && so.city ? { town: so.city } : null, { by: creatorOf(target) }]
+        .filter(Boolean).forEach(function (f) { combos++; test(t[0], { must: [target], f: f, why: '絞り込みと組み合わせ' }); });
+    });
+    // 5 よみの表にない漢字
+    var miss = {};
+    if (GS && GS.missingKanji) POSTS.forEach(function (p) {
+      var m = GS.missingKanji([p.cap].concat(p.shops || []).join(' '));
+      Object.keys(m).forEach(function (k) { var l = label(p); (miss[k] = miss[k] || []).indexOf(l) < 0 && miss[k].push(l); });
+    });
+    var d = new Date(), stamp = d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2);
+    var text = ['ぐるり ひばりヶ丘　写真でさがす　検索の点検（' + stamp + '）',
+      '投稿：' + POSTS.length + '件／試した言葉：' + n + '件（うち絞り込みとの組み合わせ ' + combos + '件）',
+      '要対応（出るはずの投稿が出ない）：' + bad.length + '件', '関係のない投稿が出た：' + wrong.length + '件', '絞り込みと組み合わせると消えた：' + fbad.length + '件',
+      '近い言葉で出したもの：' + near.length + '件', 'まだ当てはまる投稿がない言葉：' + none.length + '件', '',
+      '■ 要対応', bad.length ? bad.join('\n') : 'なし', '',
+      '■ 関係のない投稿が出た', wrong.length ? wrong.join('\n') : 'なし', '',
+      '■ 絞り込みと組み合わせると消えた', fbad.length ? fbad.join('\n') : 'なし', '',
+      '■ よみの表にない漢字（search.js の YOMI に足す候補。言葉：出てくる投稿）',
+      Object.keys(miss).length ? Object.keys(miss).map(function (k) { return k + '：' + miss[k].slice(0, 2).join('、'); }).join('\n') : 'なし', '',
+      '■ まだ当てはまる投稿がない言葉', none.length ? none.join('、') : 'なし', '',
+      '■ すべての結果（○ そのまま見つかった／△ 近い言葉で／・ まだ投稿がない／× 要対応）', lines.join('\n')].join('\n');
+    window.__gururiAlbumReport = { ready: true, posts: POSTS.length, tried: n, bad: bad.length, wrong: wrong.length, filterBad: fbad.length, near: near.length, none: none.length, missingKanji: Object.keys(miss).length, missingKanjiList: Object.keys(miss), text: text };
+    var box2 = document.createElement('div');
+    box2.className = 'sc-box';
+    box2.innerHTML = '<div class="sc-head"><b>写真でさがす　検索の点検</b><button type="button" class="sc-copy">結果をコピー</button><button type="button" class="sc-x" aria-label="閉じる">×</button></div><pre class="sc-pre"></pre>';
+    box2.querySelector('.sc-pre').textContent = text;
+    box2.querySelector('.sc-x').addEventListener('click', function () { box2.remove(); });
+    box2.querySelector('.sc-copy').addEventListener('click', function () { try { navigator.clipboard.writeText(text); this.textContent = 'コピーしました'; } catch (e) {} });
+    document.body.appendChild(box2);
   }
 })();

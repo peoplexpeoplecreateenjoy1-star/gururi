@@ -1675,7 +1675,7 @@
           return shops.filter(function (s) { return s.name; }).map(function (s) {
             var lg = I18N.lang;
             var nameTr = (lg !== 'ja' && s.tr && s.tr[lg] && s.tr[lg].name) || (I18N.shopName ? I18N.shopName(s.name) : '') || (lg !== 'ja' && s.tr && s.tr.en && s.tr.en.name) || '';
-            return { orig: s.name, name: (nameTr || s.name).replace(/\s*\n\s*/g, ' '), genre: s.genre, city: s.city, kind: loc(s, 'kind') || '' };
+            return { orig: s.name, name: (nameTr || s.name).replace(/\s*\n\s*/g, ' '), genre: s.genre, city: s.city, kind: loc(s, 'kind') || '', yomi: s.yomi || '' };
           });
         },
         omikuji: function () {
