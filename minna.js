@@ -120,6 +120,7 @@
     }
   }
 
+  if (page === 'index') gamesCard();   // ゲームのカードの絵（2026-12-23・G）
   if (['visit', 'news', 'idobata', 'index'].indexOf(page) < 0) return;   // index：ニュースのカード（2026-12-23）
 
   /* ───── トップのニュースのカード：いちばん新しいお知らせに合わせて、写真と文が変わる（2026-12-23・G） ─────
@@ -170,6 +171,65 @@
       if (api && api.photoOf) return apply(api.photoOf(shopName));
       if (++tries < 40) setTimeout(wait, 150); else apply('');
     })();
+  }
+
+  /* トップ（お店をさがす）の「ゲーム」のカード（2026-12-23・G）：ゲームに参加しているお店の写真で、スライドパズルを遊んでいるところの絵を描く。
+     G 2026-12-23 17:03：スライドパズルだけを大きく（分かりやすく）。17:06：お店はしぼらない（どのお店も同じ確率に）。
+     開くたびに、参加しているお店から同じ確率で1つ（写真はそのお店のパズルの写真から1枚）。左上に小さく店名。
+     お店がないとき・読めないときは、はじめの絵（assets/minna/games-wide.jpg）のまま */
+  function gamesCard() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.mn-c[data-mn="games"]'));
+    if (!cards.length || !document.createElement('canvas').getContext) return;
+    var tries = 0;
+    (function wait() {
+      var api = window.GURURI_SHOPS;
+      if (!(api && api.puzzle)) { if (++tries < 60) setTimeout(wait, 150); return; }
+      var shops = api.puzzle(); if (!shops.length) return;
+      var o = shops[Math.floor(Math.random() * shops.length)], src = o.photos[Math.floor(Math.random() * o.photos.length)];
+      var im = new Image();
+      im.onload = function () {
+        var fonts = document.fonts && document.fonts.load ? document.fonts.load('700 46px "Zen Maru Gothic"').catch(function () {}) : Promise.resolve();
+        fonts.then(function () {
+          var url = ''; try { url = drawGames(im, o.name); } catch (e) { return; }
+          if (!url) return;
+          cards.forEach(function (c) { var img = c.querySelector('.mn-pic img'); if (img) { img.src = url; img.removeAttribute('srcset'); } });
+        });
+      };
+      im.src = src;
+    })();
+  }
+  function drawGames(im, name) {
+    var W = 1280, H = 800, c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d'), F = '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif';
+    var m = Math.min(im.naturalWidth, im.naturalHeight), sx = (im.naturalWidth - m) / 2, sy = (im.naturalHeight - m) / 2;   // 写真の真ん中を正方形に
+    var rr = function (X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
+    var shadow = function (on) { x.shadowColor = on ? 'rgba(58,42,36,.24)' : 'transparent'; x.shadowBlur = on ? 34 : 0; x.shadowOffsetY = on ? 14 : 0; };
+    // 背景：その写真をぼかして淡く敷き、上に生成りをうっすら（写真の色が背景にも出る）
+    x.save(); x.filter = 'blur(28px)'; x.drawImage(im, sx, sy, m, m, -80, -280, W + 160, W + 160); x.restore();
+    x.fillStyle = 'rgba(247,242,234,.55)'; x.fillRect(0, 0, W, H);
+    // 真ん中に、スライドパズルの盤（3×3。2枚はまだ入れかわったまま、右下の空きへ1枚が金色のふちですべる途中）
+    var S = 600, g = 11, pad = 16, t = (S - pad * 2 - g * 2) / 3;
+    x.save(); x.translate(W / 2, H / 2 + 16); x.rotate(-.035); x.translate(-S / 2, -S / 2);
+    shadow(true); x.fillStyle = '#fff'; rr(0, 0, S, S, 46); x.fill(); shadow(false);
+    var at = function (k) { return pad + k * (t + g); };
+    var tile = function (p, slot, ox, lift) {
+      var cx = at(slot % 3) + (ox || 0), cy = at(Math.floor(slot / 3));
+      x.save(); if (lift) { shadow(true); x.fillStyle = '#fff'; rr(cx, cy, t, t, 18); x.fill(); shadow(false); }
+      rr(cx, cy, t, t, 18); x.clip(); x.drawImage(im, sx + m * (p % 3) / 3, sy + m * Math.floor(p / 3) / 3, m / 3, m / 3, cx, cy, t, t); x.restore();
+      if (lift) { x.save(); x.strokeStyle = '#F2B84B'; x.lineWidth = 7; rr(cx, cy, t, t, 18); x.stroke(); x.restore(); }
+    };
+    [0, 1, 2, 4, 3, 5, 6].forEach(function (p, slot) { tile(p, slot); });
+    x.save(); x.setLineDash([18, 13]); x.lineWidth = 6; x.strokeStyle = '#A8C99A'; rr(at(2) + 4, at(2) + 4, t - 8, t - 8, 18); x.stroke(); x.restore();   // 空き
+    tile(7, 7, t * .42, true);   // すべっている途中のピース
+    x.restore();
+    // 左上に小さく店名（どのお店の写真かが分かるように）
+    var label = String(name || '').replace(/\s*\n\s*/g, ' ');
+    if (label) {
+      x.font = '700 46px ' + F; var tw = Math.min(x.measureText(label).width, 640);
+      x.fillStyle = 'rgba(255,253,248,.96)'; shadow(true); rr(34, 30, tw + 64, 80, 40); x.fill(); shadow(false);
+      x.fillStyle = '#3A2A24'; x.textBaseline = 'middle'; x.fillText(label, 66, 72, 640);
+    }
+    return c.toDataURL('image/jpeg', .86);
   }
 
   /* ───── データ ───── */
