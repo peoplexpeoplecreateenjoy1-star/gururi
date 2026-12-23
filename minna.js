@@ -194,7 +194,9 @@
   var LT = { 'Instagramで見る': { en: 'See on Instagram', ko: 'Instagram에서 보기', zh: '在 Instagram 查看' },
     '井戸端会議について': { en: 'About the neighborhood chat', ko: '동네 수다 모임 안내', zh: '關於鄰里閒聊會' },
     'お店のカードを見る': { en: "See the shop's card", ko: '가게 카드 보기', zh: '查看店家卡片' },   // 新しく載ったお店・情報が新しくなったお店のお知らせ（2026-12-23）
-    'お店をさがす': { en: 'Find shops', ko: '가게 찾기', zh: '尋找店家' } };
+    'お店をさがす': { en: 'Find shops', ko: '가게 찾기', zh: '尋找店家' },
+    'ブロックパズルで遊ぶ': { en: 'Play the block puzzle', ko: '블록 퍼즐 하기', zh: '玩方塊拼圖' },   // 運営からのお知らせ（2026-12-23）
+    'ゲームをえらぶ': { en: 'Choose a game', ko: '게임 고르기', zh: '選擇遊戲' } };
   function ltext(t) { var m = LT[String(t || '').trim()]; return (m && m[I18N.lang]) || t; }
   function sname(ja) { return (I18N.shopName && I18N.shopName(ja)) || ja; }
   function photo(p) { return /^https?:\/\//i.test(p) ? p : 'photos/' + String(p).replace(/^\/?photos\//, '').split('/').map(encodeURIComponent).join('/'); }

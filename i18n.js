@@ -13,11 +13,11 @@
 
   var D = {
     // 寄り道おみくじ（omikuji.js・2026-12-06）
-    'omk.name': ["寄り道おみくじ", "Detour Omikuji", "들르기 오미쿠지", "順路御神籤"],
+    'omk.name': ["おみくじ", "Omikuji", "오미쿠지", "御神籤"],   // 2026-12-23・G：「寄り道」は名前に出さない（おみくじを楽しんで、そこにお店の紹介が添う形）
     'strip.omikuji': ["おみくじ", "Omikuji", "오미쿠지", "御神籤"],   // 帯では短く。開いた窓の見出しは「寄り道おみくじ」のまま（2026-12-07・G）
     'strip.coupon': ["クーポン", "Coupons", "쿠폰", "優惠券"],   // 2段目の帯のいちばん左（2026-12-07・G）
     'omk.strip': ["たのしむ", "Fun", "즐기기", "玩一玩"],
-    'omk.tube': ["寄り道", "寄り道", "寄り道", "寄り道"],
+    'omk.tube': ["御神籤", "御神籤", "御神籤", "御神籤"],   // 筒の札（縦に3文字）
     'omk.lead': ["今日の運勢と、<br>寄り道のお店が出ます。", "Your fortune for today,<br>and a shop to drop by.", "오늘의 운세와<br>들를 가게가 나옵니다.", "今天的運勢，<br>和順路逛逛的店家。"],
     'omk.shaking': ["筒を振っています…", "Shaking the box…", "통을 흔드는 중…", "正在搖籤筒…"],
     'omk.draw': ["おみくじをひく", "Draw", "뽑기", "抽籤"],
@@ -37,7 +37,7 @@
     'omk.pvSave': ["保存する", "Save", "저장", "儲存"],
     // 共有する（おみくじ・パズル共通の3つのボタン。2026-12-07）
     'omk.share': ["共有する", "Share", "공유", "分享"],
-    'omk.shareText': ["ぐるり ひばりヶ丘の寄り道おみくじは「{rank}」。ラッキーアイテムは「{item}」、出会ったお店は「{name}」でした。", "My GURURI Hibarigaoka Detour Omikuji: {rank}. Lucky item: {item}. The shop I drew: “{name}”.", "구루리 히바리가오카 들르기 오미쿠지는 「{rank}」. 행운의 아이템은 「{item}」, 만난 가게는 「{name}」이었어요.", "GURURI 雲雀丘順路御神籤：「{rank}」。幸運物是「{item}」，遇見的店家是「{name}」。"],
+    'omk.shareText': ["ぐるり ひばりヶ丘のおみくじは「{rank}」。ラッキーアイテムは「{item}」、出会ったお店は「{name}」でした。", "My GURURI Hibarigaoka omikuji: {rank}. Lucky item: {item}. The shop I drew: “{name}”.", "구루리 히바리가오카 오미쿠지는 「{rank}」. 행운의 아이템은 「{item}」, 만난 가게는 「{name}」이었어요.", "GURURI 雲雀丘御神籤：「{rank}」。幸運物是「{item}」，遇見的店家是「{name}」。"],
     // 2026-12-19・G：ほんとうのおみくじに。運勢 → ことば → ラッキーカラーとアイテム → そのアイテムにちなんだお店。
     // 凶は出さない。運勢とお店は別々に決める（お店は今までどおり全店が同じ確率。運勢でお店を比べない）
     'omk.r0': ["大吉", "Great blessing", "대길", "大吉"],
@@ -247,7 +247,7 @@
     'jn.pl.r3': ["ポスター・<wbr>ぐるりクーポン", "Posters and GURURI coupons", "포스터·구루리 쿠폰", "海報・GURURI 優惠券"],
     'jn.pl.r4': ["お店がすすめるお店<small>（3軒まで）</small>", "Shops recommended by shops <small>(up to 3)</small>", "가게가 추천하는 가게 <small>(3곳까지)</small>", "店家推薦的店家<small>（最多3家）</small>"],
     'jn.pl.r5': ["仲間のご紹介<small>（1店につき1,100円分をお返し）</small>", "Introducing fellow shops <small>(¥1,100 back per shop)</small>", "동료 가게 소개 <small>(가게 1곳당 1,100엔 환원)</small>", "介紹夥伴店家<small>（每家回饋 1,100 日圓）</small>"],
-    'jn.pl.r6': ["寄り道おみくじ", "Detour Omikuji", "들르기 오미쿠지", "順路御神籤"],
+    'jn.pl.r6': ["おみくじ", "Omikuji", "오미쿠지", "御神籤"],
     'jn.pl.r6a': ["店名・ジャンル・まち", "Name, category, area", "가게 이름·장르·동네", "店名・類別・地區"],
     'jn.pl.r6b': ["＋お店の紹介文", "+ shop description", "+ 가게 소개 글", "＋店家介紹"],
     'jn.pl.r7': ["掲載内容の更新", "Updating your page", "게재 내용 수정", "更新刊登內容"],
@@ -363,6 +363,7 @@
     'nav.news': ["ニュース", "News", "뉴스", "最新消息"],
     'nav.ido': ["井戸端会議", "Neighborhood chat", "동네 수다 모임", "鄰里閒聊會"],
     'mn.visit.p': ["ぐるりで知って寄ったお店の、<wbr>ひとことをお寄せください。<wbr>ぐるりとお店の力になります。", "Tell us a few words about a shop you visited after finding it on GURURI. It helps GURURI and the shop.", "구루리에서 알고 들른 가게에 대한 한마디를 보내 주세요. 구루리와 가게에 힘이 됩니다.", "請寫下一句話，分享您在 GURURI 得知後去過的店家。這會成為 GURURI 與店家的力量。"],
+    'mn.games.p': ["お店の写真で、<wbr>ゆっくり遊べます。", "Take your time and play with photos of the shops.", "가게 사진으로 천천히 즐길 수 있어요.", "用店家的照片，慢慢玩。"],
     'mn.news.p': ["ぐるりのお知らせと、<wbr>Instagramの新しい投稿を<wbr>お届けします。", "GURURI news and our latest Instagram posts.", "구루리 소식과 Instagram 새 게시물을 전해 드립니다.", "為您帶來 GURURI 的消息與 Instagram 最新貼文。"],   // 2026-12-19・G：インスタの投稿も入るので
     'mn.ido.p': ["オンライン・お申し込みなし。<wbr>のぞくだけでも、どうぞ。", "Online, no sign-up. You're welcome to just listen in.", "온라인·신청 불필요. 구경만 하셔도 괜찮아요.", "線上・免報名。只是來看看也很歡迎。"],
     // 行ってきました（visit.html）
@@ -403,8 +404,8 @@
     'mn.back': ["お店をさがす", "Find shops", "가게 찾기", "尋找店家"],
     'mn.loading': ["読み込んでいます…", "Loading…", "불러오는 중…", "載入中…"],
     // 寄り道おみくじ・スライドパズルのページ（2026-12-13 夜・G：窓ではなくページに）
-    'title.omikuji': ["寄り道おみくじ｜ひばりヶ丘のお店から、今日の1軒｜ぐるり ひばりヶ丘", "Detour Omikuji | Today's shop in Hibarigaoka | GURURI Hibarigaoka", "들르기 오미쿠지 | 오늘의 히바리가오카 가게 | 구루리 히바리가오카", "順路御神籤｜今天的雲雀丘店家｜GURURI 雲雀丘"],
-    'desc.omikuji': ["ぐるりに載っている、ひばりヶ丘・西東京市・新座市のお店から、1日1回、今日の寄り道を1軒。", "Draw one shop a day from the local shops listed on GURURI.", "구루리에 실린 가게 중에서 하루에 한 번, 오늘 들를 가게를 한 곳.", "每天一次，從 GURURI 刊登的店家中抽出今天的順道一家。"],
+    'title.omikuji': ["おみくじ｜今日の運勢と、ひばりヶ丘のお店を1軒｜ぐるり ひばりヶ丘", "Omikuji | Today's fortune and a shop in Hibarigaoka | GURURI Hibarigaoka", "오미쿠지 | 오늘의 운세와 히바리가오카 가게 한 곳 | 구루리 히바리가오카", "御神籤｜今天的運勢與一家雲雀丘店家｜GURURI 雲雀丘"],
+    'desc.omikuji': ["1日1回ひける、ぐるりのおみくじ。今日の運勢と、ひばりヶ丘・西東京市・新座市のお店が1軒出ます。", "GURURI's omikuji, once a day: your fortune for today, along with one local shop in Hibarigaoka.", "하루에 한 번 뽑는 구루리 오미쿠지. 오늘의 운세와 히바리가오카 가게 한 곳이 나옵니다.", "每天抽一次的 GURURI 御神籤。今天的運勢，加上一家雲雀丘的店家。"],
     'title.puzzle': ["スライドパズル｜ひばりヶ丘のお店の写真で｜ぐるり ひばりヶ丘", "Slide Puzzle | With photos of shops in Hibarigaoka | GURURI Hibarigaoka", "슬라이드 퍼즐 | 히바리가오카 가게 사진으로 | 구루리 히바리가오카", "滑動拼圖｜用雲雀丘店家的照片｜GURURI 雲雀丘"],
     'desc.puzzle': ["ぐるりに載っているお店の写真で遊べる、スライドパズル。", "A slide puzzle made with photos of shops listed on GURURI.", "구루리에 실린 가게 사진으로 즐기는 슬라이드 퍼즐.", "用 GURURI 刊登店家的照片玩的滑動拼圖。"],
     'menu.open': ["メニューを開く", "Open menu", "메뉴 열기", "開啟選單"],
