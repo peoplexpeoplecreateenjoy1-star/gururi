@@ -175,7 +175,7 @@
 
   /* トップ（お店をさがす）の「ゲーム」のカード（2026-12-23・G）：ゲームに参加しているお店の写真で、スライドパズルを遊んでいるところの絵を描く。
      G 2026-12-23 17:03：スライドパズルだけを大きく（分かりやすく）。17:06：お店はしぼらない（どのお店も同じ確率に）。
-     開くたびに、参加しているお店から同じ確率で1つ（写真はそのお店のパズルの写真から1枚）。左上に小さく店名。
+     開くたびに、参加しているお店から同じ確率で1つ（写真はそのお店のパズルの写真から1枚）。店名の札は出さない（17:11）。
      お店がないとき・読めないときは、はじめの絵（assets/minna/games-wide.jpg）のまま */
   function gamesCard() {
     var cards = Array.prototype.slice.call(document.querySelectorAll('.mn-c[data-mn="games"]'));
@@ -188,7 +188,7 @@
       var o = shops[Math.floor(Math.random() * shops.length)], src = o.photos[Math.floor(Math.random() * o.photos.length)];
       var im = new Image();
       im.onload = function () {
-        var fonts = document.fonts && document.fonts.load ? document.fonts.load('700 46px "Zen Maru Gothic"').catch(function () {}) : Promise.resolve();
+        var fonts = Promise.resolve();
         fonts.then(function () {
           var url = ''; try { url = drawGames(im, o.name); } catch (e) { return; }
           if (!url) return;
@@ -222,13 +222,7 @@
     x.save(); x.setLineDash([18, 13]); x.lineWidth = 6; x.strokeStyle = '#A8C99A'; rr(at(2) + 4, at(2) + 4, t - 8, t - 8, 18); x.stroke(); x.restore();   // 空き
     tile(7, 7, t * .42, true);   // すべっている途中のピース
     x.restore();
-    // 左上に小さく店名（どのお店の写真かが分かるように）
-    var label = String(name || '').replace(/\s*\n\s*/g, ' ');
-    if (label) {
-      x.font = '700 46px ' + F; var tw = Math.min(x.measureText(label).width, 640);
-      x.fillStyle = 'rgba(255,253,248,.96)'; shadow(true); rr(34, 30, tw + 64, 80, 40); x.fill(); shadow(false);
-      x.fillStyle = '#3A2A24'; x.textBaseline = 'middle'; x.fillText(label, 66, 72, 640);
-    }
+    // 店名の札は出さない（G 2026-12-23 17:11：入口のカードは写真と盤だけで。店名はゲームの中で出る）
     return c.toDataURL('image/jpeg', .86);
   }
 
