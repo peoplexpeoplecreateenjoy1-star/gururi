@@ -2,7 +2,7 @@
    原点：たらいの水の原理とお客様第一主義。お店の写真をはじめに1枚として見て、思い出しながらブロックをはめていくうちに、お店のことを少し知る時間に。迷わず最後まで届くこと。
    依頼書：claude/ぐるりサイト開発依頼_ゲーム_ブロックパズル_v1.md／動く見本：アーティファクト「ブロックパズルの試作」（遊び方・動き・4つの言葉はこれが正）
    - ページ：block.html だけで読む（ほかのページを重くしない）。ゲームを選ぶページ（games.html）から入る。
-   - 出るお店・写真：スライドパズルと同じ（シートの列「パズル」「パズルの写真」、GURURI_SHOPS.puzzle()）。
+   - 出るお店・写真：スライドパズルと同じ（シートの列「パズル」「パズルの写真」、GURURI_SHOPS.puzzle('ブロックパズル')）。「ゲームに出さない」に「ブロックパズル」とあるお店は出さない（2026-12-23）。
      まずお店を同じ確率で選び、その中の写真から1枚。前と同じお店・写真は、なるべく続けて出さない。写真は真ん中を正方形に。
      出るお店が1つもないときだけ、田辺が撮った地域の写真（GURURI_SHOPS.machi()・photos/machi/）。お店が1店でもあれば、お店の写真だけ。
    - 遊び方：ブロックは正しい場所にだけ、すっと収まる。違うときは、ふわっと手もとに戻り「ここではないみたい。手もとに戻しました。」。赤・バツ・音は使わない。
@@ -313,7 +313,7 @@
   var last = '', lastShop = '', machiTried = false, machiList = [];
   function pool() {
     var a = api(), out = [];
-    if (a && a.puzzle) a.puzzle().forEach(function (o) { o.photos.forEach(function (p) { out.push({ i: o.i, orig: o.orig, name: o.name, meta: o.meta, photo: p }); }); });
+    if (a && a.puzzle) a.puzzle('ブロックパズル').forEach(function (o) { o.photos.forEach(function (p) { out.push({ i: o.i, orig: o.orig, name: o.name, meta: o.meta, photo: p }); }); });
     if (!out.length) out = machiList.map(function (o) { var c = {}; for (var k in o) c[k] = o[k]; return c; });   // お店がないときだけ、まちの写真
     return out;
   }

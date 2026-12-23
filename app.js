@@ -429,7 +429,7 @@
         omikuji: col(r, 'おみくじ'),   // 寄り道おみくじ：空欄＝参加。「出さない」と書いたお店は出ない（2026-12-06）
         // スライドパズル（2026-12-07）：「パズル」の列に「参加」と書いたお店だけ出る。
         // 「パズルの写真」の列：空欄か「カードと同じ」＝カードの写真（最大5枚）。別の写真のときは、写真の列と同じ書き方で最大5枚
-        puzzle: col(r, 'パズル'), puzzlePhotos: col(r, 'パズルの写真'),
+        puzzle: col(r, 'パズル'), puzzlePhotos: col(r, 'パズルの写真'), gameSkip: col(r, 'ゲームに出さない'),   // ゲームに出さない（2026-12-23・G）：「ブロックパズル」など、そのゲームには写真を出さない（空＝全部のゲームに出る）
         // ぐるりメンバープラス（2026-12-20）：寄り道おみくじに、お店の紹介文のはじめを少し出す（並び順・出やすさは変えない）
         plus: /^(○|〇|◯|はい|yes|true|on|1|プラス|メンバープラス|ぐるりメンバープラス|加入|加入中|参加)$/i.test(col(r, 'ぐるりメンバープラス')),
         genre: STYLE[genre] ? genre : '暮らし',
@@ -1690,8 +1690,10 @@
           });
         },
         // スライドパズル（puzzle.js）：参加しているお店と、パズルに使う写真（2026-12-07）
-        puzzle: function () {
+        // game：ゲームの名前（「スライドパズル」「ブロックパズル」）。シートの「ゲームに出さない」にその名前があるお店は、そのゲームには出さない（2026-12-23・G）
+        puzzle: function (game) {
           return shops.map(function (s, i) { return { s: s, i: i }; }).filter(function (o) {
+            if (game && String(o.s.gameSkip || '').split(/[\s、,，・\/]+/).indexOf(game) >= 0) return false;
             return o.s.name && shownInLang(o.s) && /^(参加|参加する|する|出す|○|〇|yes|on)$/i.test(String(o.s.puzzle || '').trim());
           }).map(function (o) {
             var s = o.s, lg = I18N.lang, raw = String(s.puzzlePhotos || '').trim();

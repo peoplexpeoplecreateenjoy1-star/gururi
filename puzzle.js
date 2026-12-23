@@ -32,7 +32,7 @@
   function pool() {   // [{ i, orig, name, meta, photo }]：参加しているお店の写真を1枚ずつ
     var a = api(), out = [];
     if (!a || !a.puzzle) return out;
-    a.puzzle().forEach(function (o) { o.photos.forEach(function (p) { out.push({ i: o.i, orig: o.orig, name: o.name, meta: o.meta, photo: p }); }); });
+    a.puzzle('スライドパズル').forEach(function (o) { o.photos.forEach(function (p) { out.push({ i: o.i, orig: o.orig, name: o.name, meta: o.meta, photo: p }); }); });
     return out;
   }
 

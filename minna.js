@@ -184,7 +184,7 @@
     (function wait() {
       var api = window.GURURI_SHOPS;
       if (!(api && api.puzzle)) { if (++tries < 60) setTimeout(wait, 150); return; }
-      var shops = api.puzzle(); if (!shops.length) return;
+      var shops = api.puzzle('スライドパズル'); if (!shops.length) return;   // 絵はスライドパズルなので、スライドパズルに出るお店から
       var o = shops[Math.floor(Math.random() * shops.length)], src = o.photos[Math.floor(Math.random() * o.photos.length)];
       var im = new Image();
       im.onload = function () {
