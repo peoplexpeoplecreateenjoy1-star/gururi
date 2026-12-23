@@ -1688,3 +1688,36 @@ html.al-open{overflow:hidden}
   .bk .is-result .bk-wrap{width:120px}
 }
 .gms-pic-bk{background:#F8E7DE}
+
+/* ===== ぐるり求人（kyujin.html・2027-01-01・G）=====
+   点数・順位・おすすめの印は付けない。カードはみな同じ形・同じ大きさ */
+.kj-hero{padding-top:0}
+.kj-note{max-width:34em;margin:14px auto 0;font-size:13.5px;line-height:1.85;color:var(--sub)}
+.kj-jaonly{margin:8px auto 0;font-size:13px;color:var(--sub)}
+.kj-count{margin:0 0 14px;font-size:13.5px;color:var(--sub);text-align:center}
+.kj-none{margin:24px 0;text-align:center;color:var(--sub);line-height:1.9}
+.kj-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;margin:0 0 18px;scroll-margin-top:16px;transition:box-shadow .3s}
+.kj-card.kj-hl{box-shadow:0 0 0 3px #E4B54A}
+.kj-shop{margin:0 0 4px;font-size:14px}
+.kj-shop a{color:var(--terra-dk);font-weight:700;text-decoration:none}
+.kj-shop a:hover{text-decoration:underline}
+.kj-title{margin:0 0 12px;font-family:var(--maru);font-weight:900;font-size:20px;line-height:1.5}
+.kj-dl{margin:0;display:grid;gap:0}
+.kj-r{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.85}
+.kj-r dt{font-weight:700;color:var(--sub)}
+.kj-r dd{margin:0;overflow-wrap:anywhere}
+.kj-apply{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.kj-apply-h{flex-basis:100%;margin:0;font-size:13px;font-weight:700;color:var(--sub)}
+.kj-ap{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--terra);color:var(--terra-dk);font-family:var(--maru);font-weight:700;font-size:14.5px;text-decoration:none;overflow-wrap:anywhere}
+.kj-ap small{font-family:inherit;font-weight:500;font-size:12px}
+.kj-ap:hover{background:var(--terra);color:#fff}
+.kj-meta{margin:12px 0 0;font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 16px}
+.kj-to{margin:6px 0 0;font-size:14px}
+.kj-ask{margin:30px 0 0;padding:18px 20px;border-radius:14px;background:var(--beige);font-size:14px;line-height:1.85}
+.kj-ask h2{margin:0 0 6px;font-family:var(--maru);font-size:16px}
+.kj-ask p{margin:0 0 6px}
+@media (max-width:520px){.kj-card{padding:16px 14px 12px}.kj-r{grid-template-columns:1fr;gap:0}.kj-title{font-size:18px}}
+/* ぐるりマルシェ：お店の方の言葉でご紹介しています（2026-12-23・弁護士相談のあと） */
+.mk-voice{max-width:34em;margin:10px auto 0;font-size:12.5px;color:var(--sub)}
+/* 掲載について：仲間のご紹介の下のひとこと */
+.pl-sub .pl-free-note{margin-top:6px;font-size:13.5px;color:var(--sub)}

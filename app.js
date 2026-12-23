@@ -26,6 +26,7 @@
       // 2026-12-23・G：写真でさがすのあとに、ニュース・おみくじ・ゲーム・行ってきました・井戸端会議の順
       ['nav.news', 'news.html'], ['omk.name', 'omikuji.html'], ['nav.games', 'games.html'],
       ['nav.visit', 'visit.html'], ['nav.ido', 'idobata.html'],
+      ['nav.kyujin', 'kyujin.html', 'kyujin'],   // ぐるり求人（2027-01-01・G）：掲載中の求人があるときだけ（下の読み込みが html に has-kyujin を付ける）
       ['', '', 'sep'],   // ここから下（ぐるりについて ほか）は、説明のページ。淡い色の枠に、少し小さく並べて分ける（2026-12-13 夜・G）
       ['nav.about', 'concept.html'], ['nav.waza', CFG.wazanohito || '#', 'waza'], ['nav.join', 'join.html'],
       ['menu.sponsor', 'join.html#jn-guide'], ['menu.contact', 'contact.html'], ['nav.privacy', 'privacy.html']
@@ -43,7 +44,7 @@
       btn.setAttribute('aria-label', T('menu.open'));
       gm.innerHTML = '<div class="gm-back" data-gm-close></div><nav class="gm-panel" aria-label="' + T('nav.menu') + '">'
         + '<button type="button" class="gm-close" data-gm-close aria-label="' + T('menu.close') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
-        + '<ul>' + ITEMS.filter(function (it) { return it[2] !== 'marche' || document.documentElement.classList.contains('has-marche'); }).map(function (it) {
+        + '<ul>' + ITEMS.filter(function (it) { return (it[2] !== 'marche' || document.documentElement.classList.contains('has-marche')) && (it[2] !== 'kyujin' || document.documentElement.classList.contains('has-kyujin')); }).map(function (it) {
           if (it[2] === 'g') return '<li class="gm-g" role="presentation">' + T(it[0]) + '</li>';
           if (it[2] === 'sep') return '</ul><ul class="gm-about">';
           var cur = it[1] === here ? ' aria-current="page"' : '';
@@ -261,6 +262,30 @@
   spRenderT();
   spRenderA();
   document.addEventListener('gururi:lang', function () { spRenderT(); spRenderA(); });
+
+  /* ===== ぐるり求人（2027-01-01・G） =====
+     掲載中の求人があるときだけ、メニュー（≡）とページの下に入口を出す（どのページでも）。お店のカードの「このお店の求人 ›」は下で。
+     data/kyujin.json は受付のスクリプト（ぐるり求人.gs）が書く。期限（until）を過ぎた求人は、ここでも数えない */
+  (function () {
+    var kk = function (t) { return String(t || '').normalize('NFKC').replace(/\s+/g, '').toLowerCase(); };
+    function active(j) {
+      var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      return (j && Array.isArray(j.jobs) ? j.jobs : []).filter(function (x) { return x && x.shop && x.title && (!x.until || x.until >= today); });
+    }
+    var n = {}, KEY = 'gururi_kyujin', got = null;
+    try { var c = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (c && Date.now() - c.t < 10 * 60e3) got = Promise.resolve(c.j); } catch (e) {}
+    var ready = (got || fetch('data/kyujin.json?v=' + Math.floor(Date.now() / 600e3), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      .then(function (j) { try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), j: j })); } catch (e) {} return j; }))
+      .then(function (j) {
+        var list = active(j);
+        list.forEach(function (x) { var k = kk(x.shop); n[k] = (n[k] || 0) + 1; });
+        var on = list.length > 0;
+        document.documentElement.classList.toggle('has-kyujin', on);
+        document.querySelectorAll('[data-kyujin]').forEach(function (el) { el.hidden = !on; });
+        return on;
+      });
+    window.GURURI_KYUJIN = { active: active, n: n, ready: ready };
+  })();
 
   var grid = document.getElementById('shop-grid');
   if (!grid) return;
@@ -633,6 +658,7 @@
       }).join('') + '</div>';
     }
     h += albumHtml(s);
+    h += kyujinHtml(s);
     h += recHtml(s);
     return h + '</div></article>';
   }
@@ -656,6 +682,16 @@
     return '<p class="al-from"><a href="album.html?shop=' + encodeURIComponent(s.name) + '">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="12" cy="12" r="3.4"/><path d="M8 5l1.4-2h5.2L16 5"/></svg>' +
       '<span>' + esc(T('al.fromCard')) + '</span>' + ARROW + '</a></p>';
+  }
+
+  /* ===== ぐるり求人：お店のカードの「このお店の求人 ›」（2027-01-01・G）。読み込みは上の共通の部分（どのページでも） ===== */
+  var KYUJIN_N = window.GURURI_KYUJIN.n;
+  window.GURURI_KYUJIN.ready.then(function (on) { if (on && shops.length) render(); });
+  function kyujinHtml(s) {
+    if (!KYUJIN_N[recKey(s.name)]) return '';
+    return '<p class="al-from kj-from"><a href="kyujin.html?shop=' + encodeURIComponent(s.name) + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12h17"/></svg>' +
+      '<span>' + esc(T('kj.fromCard')) + '</span>' + ARROW + '</a></p>';
   }
 
   /* ===== お店がすすめるお店（2026-12-03・G） =====
@@ -1665,6 +1701,8 @@
       // 寄り道おみくじ（omikuji.js）が、お店の一覧を使えるように（2026-12-06）
       var machiP = null;   // まちの写真の一覧（GURURI_SHOPS.machi）
       window.GURURI_SHOPS = {
+        // ぐるり求人（kyujin.js・2027-01-01）：お店のまち（求人の構造化データの「働く場所」に。市の名前だけ）
+        cityOf: function (name) { var k = recKey(name), s = shops.filter(function (x) { return recKey(x.name) === k; })[0]; return s ? String(s.city || '') : ''; },
         // トップのニュースのカード（minna.js・2026-12-23）：お店の1枚目の写真（トップの写真があればそれ）
         photoOf: function (name) {
           var k = recKey(name), s = shops.filter(function (x) { return recKey(x.name) === k; })[0];
