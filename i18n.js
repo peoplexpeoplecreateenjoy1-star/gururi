@@ -217,7 +217,7 @@
     'nav.kyujin': ["ぐるり求人", "GURURI Jobs", "구루리 구인", "GURURI 徵才"],
     'kj.fromCard': ["このお店の求人", "Jobs at this shop", "이 가게의 구인", "這家店的徵才"],
     'kj.lead': ["ひばりヶ丘のお店が、<wbr>いま募集している仕事です。", "Jobs that shops in Hibarigaoka are hiring for now.", "히바리가오카의 가게가 지금 모집하고 있는 일입니다.", "雲雀丘的店家目前正在招募的工作。"],
-    'kj.note': ["求人の内容は、各お店が書いたものです。<wbr>応募やお問い合わせは、<wbr>各お店へ直接お願いします。<wbr>ぐるりは応募の窓口ではなく、<wbr>応募される方の情報も<wbr>お預かりしません。", "Each job listing is written by the shop itself. Please apply or ask questions directly to each shop. GURURI is not an application desk and does not receive applicants' information.", "구인 내용은 각 가게가 쓴 것입니다. 지원이나 문의는 각 가게로 직접 해 주세요. 구루리는 지원 창구가 아니며, 지원자의 정보도 받지 않습니다.", "徵才內容由各店家撰寫。應徵或詢問請直接聯絡各店家。GURURI 不是應徵窗口，也不保管應徵者的資料。"],
+    'kj.note': ["求人の内容は、お店の方が書いたものです。<wbr>応募やお問い合わせは、<wbr>各お店へ直接どうぞ。", "Each listing is written by the shop. Please apply or ask questions directly to each shop.", "구인 내용은 가게가 직접 쓴 것입니다. 지원이나 문의는 각 가게로 직접 해 주세요.", "徵才內容由店家撰寫。應徵或詢問請直接聯絡各店家。"],   // 2026-12-23 22:45・G：「応募の窓口ではなく…お預かりしません」は、かしこまった感じがするので外した（プライバシーポリシー・規約には書いてある）
     'kj.ask': ["掲載内容についてのお問い合わせ", "Questions about a listing", "게재 내용에 관한 문의", "關於刊登內容的詢問"],
     'kj.askP': ["載っている内容に誤りや気になる点があれば、<wbr>ぐるりにお知らせください。<wbr>お店に確かめて、<wbr>直していただきます。", "If you notice an error or concern in a listing, please let GURURI know. We will check with the shop and ask them to correct it.", "게재된 내용에 잘못된 점이나 마음에 걸리는 점이 있으면 구루리에 알려 주세요. 가게에 확인하여 고치도록 하겠습니다.", "若發現刊登內容有誤或有疑慮，請告訴 GURURI。我們會向店家確認並請其修正。"],
     'kj.none': ["いまは、掲載中の求人はありません。", "There are no job listings right now.", "지금은 게재 중인 구인이 없습니다.", "目前沒有刊登中的徵才。"],
@@ -415,6 +415,9 @@
     'vs.all': ["すべて見る", "See all", "모두 보기", "查看全部"],
     'vs.of': ["{shop} に行ってきました", "Visits to {shop}", "{shop}에 다녀왔어요", "去過 {shop}"],
     // ニュース（news.html）
+    'title.kyujin': ["ぐるり求人｜ひばりヶ丘・西東京市・新座市のお店の求人｜ぐるり ひばりヶ丘", "GURURI Jobs | Jobs at shops in Hibarigaoka, Nishitokyo & Niiza | GURURI", "구루리 구인 | 히바리가오카·니시도쿄시·니자시 가게의 구인 | 구루리 히바리가오카", "GURURI 徵才｜雲雀丘・西東京市・新座市店家的徵才｜GURURI 雲雀丘"],
+    'desc.kyujin': ["ひばりヶ丘（西東京市・新座市）のお店が、いま募集している仕事。お店の方が書いた求人を、そのまま載せています。応募はお店へ直接どうぞ。", "Jobs that shops in Hibarigaoka (Nishitokyo & Niiza) are hiring for now, written by the shops themselves. Please apply directly to each shop.", "히바리가오카(니시도쿄시·니자시)의 가게가 지금 모집하는 일. 가게가 직접 쓴 구인 정보를 그대로 싣고 있습니다. 지원은 가게로 직접 해 주세요.", "雲雀丘（西東京市・新座市）的店家目前正在招募的工作。刊登店家親自撰寫的徵才資訊。應徵請直接聯絡店家。"],
+    'title.kiyaku': ["ぐるりメンバープラス規約｜ぐるり ひばりヶ丘", "GURURI Member Plus terms | GURURI", "구루리 멤버 플러스 약관 | 구루리 히바리가오카", "GURURI 會員 Plus 條款｜GURURI 雲雀丘"],
     'title.news': ["ニュース｜西東京市・新座市のお店の新着｜ぐるり ひばりヶ丘", "News | New shops in Hibarigaoka, Nishitokyo & Niiza | GURURI", "뉴스 | 니시도쿄시·니자시 가게 소식 | 구루리 히바리가오카", "最新消息｜西東京市・新座市的店家新訊｜GURURI 雲雀丘"],
     'desc.news': ["ひばりヶ丘（西東京市・新座市）のお店の新着と、ぐるり ひばりヶ丘からのお知らせ。新しく載ったお店や、Instagramの新しい投稿、井戸端会議のことなど。", "What's new at shops around Hibarigaoka (Nishitokyo and Niiza), and news from GURURI Hibarigaoka — new shops, our latest Instagram posts, the neighborhood chat, and more.", "히바리가오카(니시도쿄시·니자시) 가게 소식과 구루리 히바리가오카의 알림. 새로 실린 가게, Instagram 새 게시물, 동네 수다 모임 등.", "雲雀丘（西東京市・新座市）店家的最新消息，以及 GURURI 雲雀丘的通知：新刊登的店家、Instagram 新貼文、鄰里閒聊會等。"],
     'nw.lead': ["ぐるりからのお知らせです。", "News from GURURI.", "구루리의 소식입니다.", "來自 GURURI 的消息。"],
@@ -736,7 +739,7 @@
     var meta = LANGS[IDX[lang]];
     document.documentElement.lang = meta.html;
     var page = document.body.getAttribute('data-page');
-    if (page) document.title = t('title.' + page + (PRICING && D['title.' + page + '.plus'] ? '.plus' : ''));
+    if (page && D['title.' + page]) document.title = t('title.' + page + (PRICING && D['title.' + page + '.plus'] ? '.plus' : ''));   // 訳のないページ（特商法など）は、HTML の題のまま（2026-12-23）
     // 言語ごとのページ（?lang=en など）では、説明文と canonical をその言語のページに合わせる（2026-12-04）
     var md = document.querySelector('meta[name="description"]');
     if (md) {
