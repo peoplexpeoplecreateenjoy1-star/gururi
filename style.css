@@ -1511,3 +1511,93 @@ html .intro.intro-s h2{font-size:32px;letter-spacing:.14em;margin-bottom:10px}
 .nav .omk-nav2 a[data-strip="omikuji"][aria-current="page"],.nav .omk-nav2 a[data-strip="visit"][aria-current="page"]{background:#F1D3C4;border-color:#C27A5C}
 /* 2026-12-20・G：いま開いているページの項目は、帯の真ん中で止まるように（ほかの項目は、今までどおり左端にそろえて止まる） */
 .omk-nav2 [aria-current="page"]{scroll-snap-align:center}
+
+/* ===== ぐるりアルバム（写真でさがす・2026-12-23・G） ===== */
+.al-hero{max-width:760px;margin:0 auto;padding:34px 20px 8px;text-align:center}
+.al-hero-ic{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--terra);color:#fff}
+.al-hero-ic svg{width:28px;height:28px}
+.al-hero-t{font-family:var(--maru);font-weight:900;font-size:clamp(26px,5vw,34px);margin:12px 0 4px;letter-spacing:.06em}
+.al-hero-lead{font-size:16px;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.al-hero-note{font-size:13.5px;color:var(--sub);margin:6px 0 0;word-break:keep-all;overflow-wrap:anywhere}
+.al-sec{max-width:1080px;margin:0 auto;padding:18px 20px 64px}
+.al-find{max-width:760px;margin:0 auto 14px}
+.al-q{position:relative}
+.al-q svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--sub)}
+.al-q input{width:100%;min-height:48px;padding:10px 14px 10px 42px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+.al-q input:focus{outline:none;border-color:var(--terra);box-shadow:0 0 0 3px rgba(184,92,56,.15)}
+.al-sels{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.al-sel{flex:1 1 140px}
+.al-sel select{width:100%;min-height:44px;padding:8px 30px 8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B5A50' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/16px;-webkit-appearance:none;appearance:none;font:inherit;font-size:14.5px;color:var(--ink)}
+.al-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:6px auto 10px}
+.al-count{margin:0;font-size:13.5px;color:var(--sub)}
+.al-clear{min-height:40px;padding:6px 14px;border:0;background:none;color:var(--terra-dk);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.al-near{max-width:760px;margin:0 auto 10px;font-size:13.5px;color:var(--sub)}
+.al-empty{text-align:center;color:var(--sub);margin:28px 0}
+.al-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+@media (min-width:720px){.al-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px}}
+@media (min-width:1000px){.al-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.al-tile{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.al-pic{position:relative;display:block;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--beige);box-shadow:0 1px 0 rgba(58,42,36,.06)}
+.al-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.al-tile:hover .al-pic img,.al-tile:focus-visible .al-pic img{transform:scale(1.03)}
+.al-tile:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:16px}
+.al-badge{position:absolute;top:8px;right:8px;display:flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:rgba(58,42,36,.55)}
+.al-badge svg{width:16px;height:16px;fill:#fff;stroke:#fff;stroke-width:0}
+.al-badge svg rect,.al-badge svg path[d^="M4"]{fill:none;stroke-width:2}
+.al-cap{display:block;padding:7px 2px 0;line-height:1.5}
+.al-cap b{display:block;font-family:var(--maru);font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.al-cap time{display:block;font-size:12.5px;color:var(--sub)}
+.al-more-wrap{text-align:center;margin:24px 0 0}
+.al-more-btn{min-height:46px;padding:10px 28px;border:1.5px solid var(--terra);border-radius:999px;background:#fff;color:var(--terra-dk);font:inherit;font-family:var(--maru);font-weight:700;font-size:15px;cursor:pointer}
+/* 投稿を開いた窓：ぐるりの色の枠に、Instagramの表示を入れる */
+html.al-open{overflow:hidden}
+.al-dlg{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
+.al-dlg[hidden]{display:none}
+.al-dlg-back{position:absolute;inset:0;background:rgba(58,42,36,.5)}
+.al-dlg-in{position:relative;width:100%;max-width:600px;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;background:var(--kinari);border-radius:20px 20px 0 0;border-top:6px solid var(--terra);overflow:hidden;transform:translateY(16px);opacity:0;transition:transform .25s ease,opacity .25s ease}
+.al-dlg.is-on .al-dlg-in{transform:none;opacity:1}
+@media (min-width:720px){.al-dlg{align-items:center}.al-dlg-in{border-radius:20px;max-height:90vh;border:6px solid var(--terra);border-width:6px 0 0}}
+@media (prefers-reduced-motion:reduce){.al-dlg-in{transition:none}.al-pic img{transition:none}}
+.al-dlg-hd{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 20px;border-bottom:1px solid var(--line)}
+.al-dlg-t{flex:1;min-width:0;margin:0;line-height:1.4}
+.al-dlg-t span{display:block;font-size:12.5px;color:var(--terra-dk);font-family:var(--maru);font-weight:700;letter-spacing:.08em}
+.al-dlg-t b{display:block;font-family:var(--maru);font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.al-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.al-x svg{width:20px;height:20px;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none}
+.al-dlg-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 22px}
+.al-embed{background:#fff;border-radius:14px;overflow:hidden;min-height:200px}
+.al-embed iframe{max-width:100%!important;min-width:0!important}
+.al-embed-fallback{display:block;position:relative;color:var(--ink);text-decoration:none}
+.al-embed-fallback img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.al-embed-fallback span{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;background:rgba(255,255,255,.88);font-size:13px;text-align:center}
+.al-d{margin:12px 2px 4px;font-size:13px;color:var(--sub)}
+.al-capt{font-size:15px;line-height:1.9;white-space:normal;word-break:break-word;max-height:7.6em;overflow:hidden;position:relative}
+.al-capt:not(.is-open)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.2em;background:linear-gradient(rgba(247,242,234,0),var(--kinari))}
+.al-capt.is-open{max-height:none}
+.al-cap-more{min-height:40px;padding:4px 0;border:0;background:none;color:var(--terra-dk);font:inherit;font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.al-ja{margin:6px 0 0;font-size:12.5px;color:var(--sub)}
+.al-btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.al-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 18px;border-radius:999px;font-family:var(--maru);font-weight:700;font-size:15px;text-decoration:none;text-align:center}
+.al-btn svg{width:18px;height:18px;flex:none}
+.al-btn-shop{background:var(--terra);color:#fff}
+.al-btn-ig{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.al-dlg-note{margin:14px 2px 0;font-size:12.5px;color:var(--sub);line-height:1.7}
+/* お店のカードから */
+.al-from{margin:12px 0 0}
+.al-from a{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:var(--terra-dk);font-family:var(--maru);font-weight:700;font-size:14px;text-decoration:none}
+.al-from a svg{width:18px;height:18px}
+.al-from a span{text-decoration:underline;text-underline-offset:3px}
+.al-btn-shop:hover,.al-btn-shop:focus-visible{color:#fff;background:var(--terra-dk)}
+.al-btn-ig:hover,.al-btn-ig:focus-visible{color:var(--ink);border-color:var(--terra)}
+.al-from a:hover{color:#7A3A20}
+.al-by{display:block;margin-top:2px}
+.nw-body{white-space:pre-line}   /* 新しく載ったお店のお知らせ：ジャンル・まちと紹介文を2行に（2026-12-23） */
+/* トップのニュースのカード：いちばん新しいお知らせに合わせて変わる（2026-12-23） */
+.mn-c[data-mn="news"] .mn-pic{position:relative}
+.mn-d{display:block;font-size:12.5px;color:var(--terra-dk);font-weight:700;letter-spacing:.03em}
+.mn-h{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink);font-weight:500}
+.mn-note{position:absolute;left:10px;right:10px;top:10px;padding:6px 11px 7px;border-radius:10px;background:rgba(255,253,248,.96);box-shadow:0 1px 4px rgba(58,42,36,.18);text-align:left}
+.mn-note-k{display:block;font-size:11.5px;color:var(--terra-dk);letter-spacing:.06em;font-weight:700}
+.mn-note-h{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px;font-size:14px;line-height:1.45;color:var(--ink);font-weight:700}
+.al-miss{margin:0 0 16px;padding:12px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--sub);font-size:15px;line-height:1.7}
+.al-miss a{color:var(--terra-dk);font-weight:700;white-space:nowrap}

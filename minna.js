@@ -120,7 +120,57 @@
     }
   }
 
-  if (['visit', 'news', 'idobata'].indexOf(page) < 0) return;
+  if (['visit', 'news', 'idobata', 'index'].indexOf(page) < 0) return;   // index：ニュースのカード（2026-12-23）
+
+  /* ───── トップのニュースのカード：いちばん新しいお知らせに合わせて、写真と文が変わる（2026-12-23・G） ─────
+     見るたびに同じサムネだと「前と同じ」と思われるので、新しいお知らせが出たらカードも新しくする。
+     写真：お知らせの写真（Instagramの投稿）→ お知らせのお店の写真（新しく載ったお店・情報が新しくなったお店）→ なければ、いまの絵のまま
+     文：日付と、お知らせのタイトル（日本語のとき。ほかの言葉では日付と、いまの説明）。7日のあいだは「新着」の札。順位や数は出さない */
+  /* トップ（お店をさがす）の「ニュース」のカード：いちばん新しいお知らせに合わせて変わる（G 2026-12-23）
+     ・Instagramの投稿／お店のお知らせ：そのお知らせの写真（なければお店の写真）＋下に日付と見出し
+     ・運営からの文字のお知らせ：写真（ニュースのタブの「写真」→ なければ町の写真）の上に、白い札で見出しを重ねる
+     ・「新着」の札は付けない（G と相談：投稿が多く、いつも付いて意味がなくなるため。日付と写真の変化で伝える） */
+  function newsCard() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.mn-c[data-mn="news"]'));
+    if (!cards.length) return;
+    var items = list('news').slice().sort(function (a, b) { return String(b.d).localeCompare(String(a.d)); });
+    var n = items[0]; if (!n) return;
+    var link = String(n.link || '');
+    var shopName = '';
+    var m = link.match(/[?&]shop=([^&#]+)/);
+    if (m) { try { shopName = decodeURIComponent(m[1]); } catch (e) {} }
+    else if (/ の情報が新しくなりました/.test(n.body || '')) shopName = String(n.body).split(' の情報')[0].split('、')[0];
+    var isIg = /instagram\.com|album\.html\?p=/.test(link);
+    var isNote = !isIg && !shopName;   // 運営からの文字のお知らせ
+    var apply = function (src) {
+      cards.forEach(function (c) {
+        var img = c.querySelector('.mn-pic img');
+        if (src && img && img.getAttribute('src') !== src) { img.src = src; img.removeAttribute('srcset'); c.classList.add('is-news-photo'); }
+        var pic = c.querySelector('.mn-pic');
+        var note = c.querySelector('.mn-note');
+        if (isNote && pic) {
+          if (!note) { note = document.createElement('span'); note.className = 'mn-note'; pic.appendChild(note); }
+          note.innerHTML = '<span class="mn-note-k">' + esc(T('mn.news.note')) + '</span><span class="mn-note-h">' + esc(n.title) + '</span>';
+        } else if (note) note.remove();
+        var p = c.querySelector('.mn-p');
+        if (p) {
+          var head = '<span class="mn-d">' + esc(T('mn.news.on', { date: dateText(n.d, false, true) })) + '</span>';
+          var body = (!isNote && I18N.lang === 'ja') ? '<span class="mn-h">' + esc(n.title) + '</span>' : T('mn.news.p');
+          p.innerHTML = head + body;
+          p.removeAttribute('data-i18n');
+        }
+      });
+      ga('news_card_view', { kind: isNote ? 'note' : (isIg ? 'instagram' : 'shop'), has_photo: src ? 1 : 0 });
+    };
+    if (n.photo) return apply(photo(n.photo));
+    if (!shopName) return apply('');
+    var tries = 0;
+    (function wait() {   // お店の写真は、お店の情報を読み終わってから（app.js）
+      var api = window.GURURI_SHOPS;
+      if (api && api.photoOf) return apply(api.photoOf(shopName));
+      if (++tries < 40) setTimeout(wait, 150); else apply('');
+    })();
+  }
 
   /* ───── データ ───── */
   var DATA = null;
@@ -142,7 +192,9 @@
   }
   // ニュースのリンクの決まった文言は、見ている言葉に合わせる（2026-12-21・UI・UXの点検。ほかの文言はそのまま）
   var LT = { 'Instagramで見る': { en: 'See on Instagram', ko: 'Instagram에서 보기', zh: '在 Instagram 查看' },
-    '井戸端会議について': { en: 'About the neighborhood chat', ko: '동네 수다 모임 안내', zh: '關於鄰里閒聊會' } };
+    '井戸端会議について': { en: 'About the neighborhood chat', ko: '동네 수다 모임 안내', zh: '關於鄰里閒聊會' },
+    'お店のカードを見る': { en: "See the shop's card", ko: '가게 카드 보기', zh: '查看店家卡片' },   // 新しく載ったお店・情報が新しくなったお店のお知らせ（2026-12-23）
+    'お店をさがす': { en: 'Find shops', ko: '가게 찾기', zh: '尋找店家' } };
   function ltext(t) { var m = LT[String(t || '').trim()]; return (m && m[I18N.lang]) || t; }
   function sname(ja) { return (I18N.shopName && I18N.shopName(ja)) || ja; }
   function photo(p) { return /^https?:\/\//i.test(p) ? p : 'photos/' + String(p).replace(/^\/?photos\//, '').split('/').map(encodeURIComponent).join('/'); }
@@ -181,10 +233,13 @@
     if (!items.length) { box.innerHTML = '<p class="mnp-empty">' + T('nw.empty') + '</p>'; return; }
     box.innerHTML = jaNote('nw.ja') + '<div class="nw-list">' + items.map(function (n, i) {
       var link = safe(n.link) || (/^[\w\-]+\.html/.test(n.link || '') ? n.link : '');
+      // Instagramの投稿は、ぐるりアルバムの中で開く（2026-12-23・G：サイトの中で見られるように）
+      var ig = String(link).match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reel|reels|tv)\/([\w-]+)/), lt = ltext(n.linkText);
+      if (ig) { link = 'album.html?p=' + ig[1]; lt = T('al.inAlbum'); }
       return '<article class="nw-c" id="n' + (items.length - i) + '"><p class="nw-d"><time datetime="' + esc(n.d) + '">' + dateText(n.d) + '</time></p>' +
         '<h2 class="nw-t">' + esc(n.title) + '</h2>' + (n.body ? '<p class="nw-body">' + esc(n.body) + '</p>' : '') +
-        (n.photo ? '<img src="' + esc(photo(n.photo)) + '" alt="" loading="lazy">' : '') +
-        (link ? '<p class="nw-link"><a href="' + esc(link) + '"' + (/^https?:/.test(link) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(ltext(n.linkText) || link) + ' ›</a></p>' : '') +
+        // ニュースは文字だけ（2026-12-23・G：写真はぐるりアルバムに並ぶので、見分けがつくように）
+        (link ? '<p class="nw-link"><a href="' + esc(link) + '"' + (/^https?:/.test(link) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(lt || link) + ' ›</a></p>' : '') +
         '</article>';
     }).join('') + '</div>';
   }
@@ -211,6 +266,8 @@
 
   function draw() {
     if (!DATA) return;
+    if (page === 'index') { newsCard(); return; }   // トップは、ニュースのカードだけ（2026-12-23）
+    if (!box) return;
     if (loading) loading.hidden = true;
     if (page === 'visit') drawVisit(); else if (page === 'news') drawNews(); else drawIdo();
   }

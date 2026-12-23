@@ -21,6 +21,7 @@
     //   （小見出しは置かない：ぐるりは全部みんなでつくっているため。'g' を足せば小見出し、'sep' から下は淡い枠の小さめの並び）
     var ITEMS = [
       ['menu.top', 'index.html'], ['menu.shops', 'index.html#shops'], ['menu.coupons', 'index.html#coupons'],
+      ['nav.album', 'album.html'],   // 写真でさがす（2026-12-23・G）
       ['nav.marche', 'marche.html', 'marche'],   // ぐるりマルシェ（2026-12-13・G）：載るお店があるときだけ（marche.js が html に has-marche を付ける）
       ['omk.name', 'omikuji.html'], ['pz.name', 'puzzle.html'],
       ['nav.visit', 'visit.html'], ['nav.news', 'news.html'], ['nav.ido', 'idobata.html'],
@@ -630,8 +631,30 @@
         return '<a href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + esc(W(l.label)) + ARROW + '</a>';
       }).join('') + '</div>';
     }
+    h += albumHtml(s);
     h += recHtml(s);
     return h + '</div></article>';
+  }
+
+  /* ===== 写真でさがすへ（2026-12-23・G） =====
+     ぐるりのInstagramでご紹介した投稿があるお店は、カードに「このお店の投稿（写真でさがす）」。押すと、写真でさがすのそのお店の投稿へ */
+  var ALBUM_N = {};
+  if (document.body.getAttribute('data-page') === 'index') {
+    fetch('data/album.json?v=' + Math.floor(Date.now() / 600e3), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      .then(function (j) {
+        (j && Array.isArray(j.posts) ? j.posts : []).forEach(function (p) { (p.shops || []).forEach(function (n) { var k = recKey(n); ALBUM_N[k] = (ALBUM_N[k] || 0) + 1; }); });
+        if (shops.length && Object.keys(ALBUM_N).length) render();
+      });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.al-from a'); if (!a) return;
+    try { if (typeof gtag === 'function') gtag('event', 'album_from_card', { shop_name: decodeURIComponent((a.getAttribute('href').split('shop=')[1] || '')) }); } catch (x) {}
+  });
+  function albumHtml(s) {
+    if (!ALBUM_N[recKey(s.name)]) return '';
+    return '<p class="al-from"><a href="album.html?shop=' + encodeURIComponent(s.name) + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="12" cy="12" r="3.4"/><path d="M8 5l1.4-2h5.2L16 5"/></svg>' +
+      '<span>' + esc(T('al.fromCard')) + '</span>' + ARROW + '</a></p>';
   }
 
   /* ===== お店がすすめるお店（2026-12-03・G） =====
@@ -1533,6 +1556,7 @@
   }
   // ?shop=店名 で開いたとき：絞り込みを外して、そのお店のカードへ
   function openShopFromQuery() {
+    if (document.body.getAttribute('data-page') === 'album') return;   // アルバムの ?shop= は、アルバムが使う（2026-12-23）
     var name;
     try { name = new URLSearchParams(location.search).get('shop'); } catch (e) { return; }
     if (!name) return;
@@ -1639,6 +1663,21 @@
       })();
       // 寄り道おみくじ（omikuji.js）が、お店の一覧を使えるように（2026-12-06）
       window.GURURI_SHOPS = {
+        // トップのニュースのカード（minna.js・2026-12-23）：お店の1枚目の写真（トップの写真があればそれ）
+        photoOf: function (name) {
+          var k = recKey(name), s = shops.filter(function (x) { return recKey(x.name) === k; })[0];
+          if (!s) return '';
+          var p = (s.topPhotos && s.topPhotos[0]) || s.photos[0];
+          return p ? photoSrc(p) : '';
+        },
+        // 写真でさがす（album.js・2026-12-23）：投稿のお店の、見ている言葉の名前・ジャンル・まち（さがすため）
+        album: function () {
+          return shops.filter(function (s) { return s.name; }).map(function (s) {
+            var lg = I18N.lang;
+            var nameTr = (lg !== 'ja' && s.tr && s.tr[lg] && s.tr[lg].name) || (I18N.shopName ? I18N.shopName(s.name) : '') || (lg !== 'ja' && s.tr && s.tr.en && s.tr.en.name) || '';
+            return { orig: s.name, name: (nameTr || s.name).replace(/\s*\n\s*/g, ' '), genre: s.genre, city: s.city, kind: loc(s, 'kind') || '' };
+          });
+        },
         omikuji: function () {
           return shops.map(function (s, i) { return { s: s, i: i }; }).filter(function (o) {
             return o.s.name && shownInLang(o.s) && !/^(出さない|不参加|しない|×|✕|no|off)$/i.test(String(o.s.omikuji || '').trim());
