@@ -13,6 +13,8 @@
    - 動き：ピースがふんわり沈んで戻る、ピースが淡い金色に光る（光はピースと一緒に動く）、ときどき（3〜5回に1回）「ぐ」の点々がポポン、
      正しい場所に入ったピースは光って星がふわっ。完成で金色の光と「完成！」、左下と右下から紙吹雪。動きを減らす設定の端末では出さない。
    - 完成のあと：お店のカードを見る／気になる・画像で保存・共有する（おみくじと同じ並び）／次のパズルへ。
+   - 出るお店が1つもないとき（2026-12-23・G）：田辺が撮った地域の写真（photos/machi/・GURURI_SHOPS.machi()）で遊ぶ。お店が1店でもあれば、お店の写真だけ。
+     店名の場所に写真の名前、完成のあとは「お店をさがす ›」と、画像で保存・共有する（気になるは出さない）。GA4 の shop_name は「まちの写真」。
    - 端末に残すもの：localStorage「gururi_puzzle_today」に { d: 日付, n: きょう完成させた数 }（「きょう n枚目」の表示だけに使う）。 */
 (function () {
   var I18N = window.GURURI_I18N;
@@ -26,6 +28,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function jstDay() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
   function api() { return window.GURURI_SHOPS || null; }
+  function gaName(o) { return o && o.machi ? 'まちの写真' : (o ? o.orig : ''); }   // まちの写真は、お店の数字と混ざらないように（2026-12-23・G）
   function pool() {   // [{ i, orig, name, meta, photo }]：参加しているお店の写真を1枚ずつ
     var a = api(), out = [];
     if (!a || !a.puzzle) return out;
@@ -114,8 +117,8 @@
     });
   }
   function head() {
-    return '<p class="omk-ttl">' + esc(T('pz.name')) + '</p><p class="pz-shop">' + esc(cur.name) + '<span>' + esc(cur.meta) + '</span></p>' +
-      (cur.name !== cur.orig ? '<p class="omk-orig" lang="ja">' + esc(cur.orig) + '</p>' : '');
+    return '<p class="omk-ttl">' + esc(T('pz.name')) + '</p><p class="pz-shop">' + esc(cur.name) + (cur.meta ? '<span>' + esc(cur.meta) + '</span>' : '') + '</p>' +
+      (!cur.machi && cur.name !== cur.orig ? '<p class="omk-orig" lang="ja">' + esc(cur.orig) + '</p>' : '');
   }
   function board() {
     return '<div class="pz-wrap' + (done ? ' is-done' : '') + '"><div class="pz-board" role="group" aria-label="' + esc(T('pz.board')) + '"></div>' +
@@ -135,8 +138,8 @@
   function resultHtml() {
     return '<div class="pz-res"><p class="pz-praise">' + T('pz.praise' + praiseNo) + '</p>' +
       (countN > 1 ? '<p class="pz-count">' + esc(T('pz.count', { n: countN })) + '</p>' : '') +
-      '<button type="button" class="omk-btn" data-pz-go>' + esc(T('omk.card')) + '</button>' +
-      '<div class="gr-acts"><button type="button" class="gr-act" data-kini="' + cur.i + '" data-pz-kini aria-pressed="' + (kiniOn() ? 'true' : 'false') + '">' + HEART + '<span>' + esc(T('omk.kini')) + '</span></button>' +
+      (cur.machi ? '<a class="omk-btn" href="index.html#shops" data-pz-shops>' + esc(T('mn.back')) + ' ›</a>' : '<button type="button" class="omk-btn" data-pz-go>' + esc(T('omk.card')) + '</button>') +   // まちの写真：お店がないので「お店をさがす」・気になるは出さない
+      '<div class="gr-acts' + (cur.machi ? ' gr-acts-2' : '') + '">' + (cur.machi ? '' : '<button type="button" class="gr-act" data-kini="' + cur.i + '" data-pz-kini aria-pressed="' + (kiniOn() ? 'true' : 'false') + '">' + HEART + '<span>' + esc(T('omk.kini')) + '</span></button>') +
       '<button type="button" class="gr-act" data-pz-save>' + DL + '<span>' + esc(T('omk.save')) + '</span></button>' +
       '<button type="button" class="gr-act" data-pz-share>' + SHARE + '<span>' + esc(T('omk.share')) + '</span></button></div>' +
       '<button type="button" class="pz-next" data-pz-next><span>' + esc(T('pz.next')) + '</span><span class="pz-next-s">' + esc(T('pz.nextSub')) + '</span></button></div>';
@@ -254,7 +257,7 @@
     if (best < 0) return;
     var t = inner.querySelector('.pz-t[data-at="' + best + '"]'); if (!t) return;
     t.classList.remove('is-hint'); void t.offsetWidth; t.classList.add('is-hint');
-    ga('puzzle_hint', { shop_name: cur.orig, method: how === 'auto' ? 'auto' : 'button' });
+    ga('puzzle_hint', { shop_name: gaName(cur), method: how === 'auto' ? 'auto' : 'button' });
   }
   function setPeek(on) {
     peeking = on;
@@ -262,7 +265,7 @@
     var p = inner.querySelector('.pz-peek'), b = inner.querySelector('[data-pz-peek]');
     if (p) p.classList.toggle('is-on', on);
     if (b) { b.innerHTML = on ? BACK + '<span>' + esc(T('pz.back')) + '</span>' : EYE + '<span>' + esc(T('pz.peek')) + '</span>'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
-    if (on) ga('puzzle_peek', { shop_name: cur.orig });
+    if (on) ga('puzzle_peek', { shop_name: gaName(cur) });
   }
 
   // ===== 完成 =====
@@ -302,7 +305,7 @@
     done = true; setPeek(false);
     if (byButton) { order = [0, 1, 2, 3, 4, 5, 6, 7, 8]; empty = B; }
     countN = todayCount(); praiseNo = 1 + Math.floor(Math.random() * 4);
-    ga('puzzle_complete', { shop_name: cur.orig, method: byButton ? 'button' : 'play' });
+    ga('puzzle_complete', { shop_name: gaName(cur), method: byButton ? 'button' : 'play' });
     var w = inner.querySelector('.pz-wrap'); draw(); if (w) w.classList.add('is-done');
     var tools = inner.querySelector('.pz-tools'), lead = inner.querySelector('.pz-lead');
     if (tools) tools.style.visibility = 'hidden';
@@ -320,8 +323,10 @@
   // 2026-12-20・G（メンバープラスのミニゲーム）：まずお店を同じ確率で選び、そのお店の写真から1枚。
   // 写真の枚数が多いお店ほど出やすくならないように（前は写真1枚ずつが同じ確率だった）
   var lastShop = '';
+  var machiTried = false, machiList = [];
   function pick() {
-    var l = pool(); if (!l.length) return null;
+    var l = pool(); if (!l.length) l = machiList.map(function (o) { var c = {}; for (var k in o) c[k] = o[k]; return c; });   // お店がないときだけ、まちの写真
+    if (!l.length) return null;
     var by = {}, names = [];
     l.forEach(function (o) { if (!by[o.orig]) { by[o.orig] = []; names.push(o.orig); } by[o.orig].push(o); });
     var ns = names.length > 1 ? names.filter(function (n) { return n !== lastShop; }) : names;
@@ -340,6 +345,11 @@
   function start() {
     clearLater(); clearTimeout(idleT);
     cur = pick();
+    if (!cur && !machiTried && api() && api().machi) {   // 出るお店が1つもないとき：まちの写真で（2026-12-23・G。お店が1店でもあれば、お店の写真だけ）
+      machiTried = true;
+      api().machi().then(function (l) { machiList = l; start(); });
+      return;
+    }
     if (!cur) { inner.classList.remove('is-result'); inner.innerHTML = '<p class="omk-ttl">' + esc(T('pz.name')) + '</p><p class="pz-lead">' + esc(T('pz.none')) + '</p>'; return; }
     done = false; peeking = false;
     inner.classList.remove('is-result');
@@ -354,7 +364,7 @@
         try { sq = c.toDataURL('image/jpeg', .9); } catch (e) { sq = im.src; }
         shuffle();
         showPlay(); howto();
-        ga('puzzle_start', { shop_name: cur.orig });
+        ga('puzzle_start', { shop_name: gaName(cur) });
       };
       im.onerror = function () {
         var alt = !tried && nfd(cur.photo); tried = true;
@@ -446,7 +456,7 @@
       '<a class="omk-btn" href="' + url + '" download="' + esc(name) + '" data-pz-dl>' + esc(T('omk.pvSave')) + '</a><button type="button" class="omk-pv-x">' + esc(T('omk.close')) + '</button></div>';
     document.body.appendChild(pv);
     pv.addEventListener('click', function (e) {
-      if (e.target.closest('[data-pz-dl]')) ga('puzzle_save', { shop_name: o.orig, method: 'download' });
+      if (e.target.closest('[data-pz-dl]')) ga('puzzle_save', { shop_name: gaName(o), method: 'download' });
       if (e.target === pv || e.target.closest('.omk-pv-x')) pv.remove();
     });
   }
@@ -456,8 +466,8 @@
     makeImage().then(function (c) {
       return toFile(c, name).then(function (file) {
         if (file && navigator.canShare && navigator.canShare({ files: [file] })) {   // スマホ：共有の画面から「画像を保存」
-          navigator.share({ files: [file] }).then(function () { ga('puzzle_save', { shop_name: o.orig, method: 'share' }); }).catch(function (e) { if (!e || e.name !== 'AbortError') { preview(c, name, o); ga('puzzle_save', { shop_name: o.orig, method: 'preview' }); } });
-        } else { preview(c, name, o); ga('puzzle_save', { shop_name: o.orig, method: 'preview' }); }
+          navigator.share({ files: [file] }).then(function () { ga('puzzle_save', { shop_name: gaName(o), method: 'share' }); }).catch(function (e) { if (!e || e.name !== 'AbortError') { preview(c, name, o); ga('puzzle_save', { shop_name: gaName(o), method: 'preview' }); } });
+        } else { preview(c, name, o); ga('puzzle_save', { shop_name: gaName(o), method: 'preview' }); }
       });
     });
   }
@@ -466,10 +476,10 @@
     makeImage().then(function (c) {
       return toFile(c, name).then(function (file) {
         if (file && navigator.canShare && navigator.canShare({ files: [file] })) {   // スマホ：画像に、ことばとアドレスを添えて
-          return navigator.share({ files: [file], text: text + '\n' + SITE }).then(function () { ga('puzzle_share', { shop_name: o.orig, method: 'share_image' }); }).catch(function () {});
+          return navigator.share({ files: [file], text: text + '\n' + SITE }).then(function () { ga('puzzle_share', { shop_name: gaName(o), method: 'share_image' }); }).catch(function () {});
         }
-        if (navigator.share) return navigator.share({ title: T('pz.name'), text: text, url: SITE }).then(function () { ga('puzzle_share', { shop_name: o.orig, method: 'share_link' }); }).catch(function () {});
-        copyText(text + '\n' + SITE, function () { ga('puzzle_share', { shop_name: o.orig, method: 'copy' }); }, function () { preview(c, name, o); });
+        if (navigator.share) return navigator.share({ title: T('pz.name'), text: text, url: SITE }).then(function () { ga('puzzle_share', { shop_name: gaName(o), method: 'share_link' }); }).catch(function () {});
+        copyText(text + '\n' + SITE, function () { ga('puzzle_share', { shop_name: gaName(o), method: 'copy' }); }, function () { preview(c, name, o); });
       });
     });
   }
@@ -502,12 +512,13 @@
     if (t.closest('[data-pz-hint]')) { hint('button'); idle(); return; }
     if (t.closest('[data-pz-solve]')) { finish(true); return; }
     if (!cur) return;
-    if (t.closest('[data-pz-next]')) { ga('puzzle_next', { shop_name: cur.orig }); start(); return; }
+    if (t.closest('[data-pz-next]')) { ga('puzzle_next', { shop_name: gaName(cur) }); start(); return; }
     if (t.closest('[data-pz-save]')) { saveImage(); return; }
     if (t.closest('[data-pz-share]')) { shareIt(); return; }
-    if (t.closest('[data-pz-kini]')) { ga('puzzle_kininaru', { shop_name: cur.orig }); return; }   // 気になるの切りかえは app.js の仕組みで
+    if (t.closest('[data-pz-shops]')) { ga('puzzle_card', { shop_name: gaName(cur) }); return; }   // まちの写真の「お店をさがす」（リンクのまま移る）
+    if (t.closest('[data-pz-kini]')) { ga('puzzle_kininaru', { shop_name: gaName(cur) }); return; }   // 気になるの切りかえは app.js の仕組みで
     if (t.closest('[data-pz-go]')) {
-      var i = cur.i; ga('puzzle_card', { shop_name: cur.orig }); close();
+      var i = cur.i; ga('puzzle_card', { shop_name: gaName(cur) }); close();
       setTimeout(function () { api().go(i); }, INLINE ? 0 : 260);
     }
   });
@@ -524,6 +535,10 @@
   });
   document.addEventListener('gururi:lang', function () {   // 言語を切りかえたとき：盤はそのまま、ことばだけ描き直す
     if (box.hidden || !inner || !cur || !sq) return;
+    if (cur.machi && api() && api().machi) {   // まちの写真：写真の名前を、選んだ言葉に
+      api().machi().then(function (l) { machiList = l; var m = l.filter(function (x) { return x.photo === cur.photo; })[0]; if (m) { cur.name = m.name; cur.orig = m.orig; } if (done) { if (inner.querySelector('.pz-res')) showResult(); } else showPlay(); });
+      return;
+    }
     var a = pool().filter(function (x) { return x.photo === cur.photo; })[0]; if (a) { cur.name = a.name; cur.meta = a.meta; }
     var lbl = box.querySelector('.omk-box'); if (lbl) lbl.setAttribute('aria-label', T('pz.name'));
     if (done) { if (inner.querySelector('.pz-res')) showResult(); } else showPlay();

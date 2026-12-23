@@ -22,7 +22,7 @@
   var onIndex = PAGE === 'index';
   // 2026-12-13 夜・G：まん中の窓ではなく、おみくじのページ（omikuji.html）で開く。ほかのページの入口は omikuji.html へ移るだけ
   var INLINE = PAGE === 'omikuji';
-  var HERE_KEY = { visit: 'visit', news: 'news', idobata: 'ido', omikuji: 'omikuji', puzzle: 'games', games: 'games' }[PAGE] || '';   // スライドパズルのページでも「ゲーム」をいまいる色に
+  var HERE_KEY = { visit: 'visit', news: 'news', idobata: 'ido', omikuji: 'omikuji', puzzle: 'games', block: 'games', games: 'games' }[PAGE] || '';   // スライドパズルのページでも「ゲーム」をいまいる色に
   function ga(name, p) { try { if (typeof gtag === 'function') gtag('event', name, p || {}); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function jstDay() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
@@ -435,7 +435,7 @@
 // スライドパズルは、開くときにはじめて読み込む（2026-12-08・G「重くなるのは避けたい」）。
 // ページを開くたびに puzzle.js を読まなくてよいように。puzzle.js を直したら、ここの版の数字も上げる。
 (function () {
-  var SRC = 'puzzle.js?v=20261220a';
+  var SRC = 'puzzle.js?v=20261223a';
   var onIndex = document.body.getAttribute('data-page') === 'index';
   var HERE = document.body.getAttribute('data-page') === 'puzzle';   // 2026-12-13 夜：パズルのページ（puzzle.html）
   var loading = null;

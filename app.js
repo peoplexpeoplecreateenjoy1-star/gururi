@@ -1662,6 +1662,7 @@
         later();
       })();
       // 寄り道おみくじ（omikuji.js）が、お店の一覧を使えるように（2026-12-06）
+      var machiP = null;   // まちの写真の一覧（GURURI_SHOPS.machi）
       window.GURURI_SHOPS = {
         // トップのニュースのカード（minna.js・2026-12-23）：お店の1枚目の写真（トップの写真があればそれ）
         photoOf: function (name) {
@@ -1697,6 +1698,26 @@
             var nameTr = (lg !== 'ja' && s.tr && s.tr[lg] && s.tr[lg].name) || (I18N.shopName ? I18N.shopName(s.name) : '') || (lg !== 'ja' && s.tr && s.tr.en && s.tr.en.name) || '';
             return { i: o.i, orig: s.name, name: nameTr || s.name, meta: [loc(s, 'kind') || W(s.genre), W(s.city)].filter(Boolean).join('・'), photos: list.slice(0, 5).map(photoSrc) };
           }).filter(function (o) { return o.photos.length; });
+        },
+        // ゲームの「まちの写真」（2026-12-23・G）：ゲームに出るお店が1つもないときだけ、田辺が撮った地域の写真で遊ぶ
+        //   置き場所：photos/machi/ に写真と、一覧の machi.txt（1行に1枚：ファイル名 | 日本語の名前 | 英語 | 韓国語 | 中国語。# から始まる行は使わない）
+        //   名前は、撮った場所など（店名の場所に出る）。英・韓・中が空なら日本語の名前。開いたときに1回だけ読む
+        machi: function () {
+          if (!machiP) machiP = fetch('photos/machi/machi.txt?v=' + Math.floor(Date.now() / 3600e3), { cache: 'no-cache' })
+            .then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; })
+            .then(function (t) {
+              return String(t || '').replace(/^\uFEFF/, '').split(/\r?\n/).map(function (l) { return l.trim(); })
+                .filter(function (l) { return l && l.charAt(0) !== '#'; })
+                .map(function (l) { var c = l.split(/\s*[|｜]\s*/); return { file: c[0], names: [c[1] || '', c[2] || '', c[3] || '', c[4] || ''] }; })
+                .filter(function (o) { return o.file && /\.(jpe?g|png|webp)$/i.test(o.file); });
+            });
+          return machiP.then(function (list) {
+            var k = { ja: 0, en: 1, ko: 2, zh: 3 }[I18N.lang] || 0;
+            return list.map(function (o) {
+              var nm = o.names[k] || o.names[0] || T('gm.machi');
+              return { i: -1, machi: true, orig: T('gm.machi'), name: nm, meta: '', photo: 'photos/machi/' + o.file.split('/').map(encodeURIComponent).join('/') };
+            });
+          });
         },
         isKini: function (name) { return kiniHas(name); },
         go: function (i) {   // 「お店がすすめるお店」と同じ動き：カードへ移動して光る
