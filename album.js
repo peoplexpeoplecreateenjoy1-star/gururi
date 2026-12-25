@@ -125,6 +125,8 @@
   function opt(v, label, cur) { return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(label) + '</option>'; }
   function controls() {
     var el = document.getElementById('al-find'); if (!el) return;
+    // URL の店名（お店のシートの名前）に改行や空白が入っていても、投稿の店名とそろえて、プルダウンでそのお店が選ばれるようにする（2026-12-25・G）
+    if (st.shop) { var m = vals(postShops).filter(function (n) { return nk(n) === nk(st.shop); })[0]; if (m) st.shop = m; }
     var ms = months(), ss = vals(postShops), gs = vals(postGenres), ts = vals(postTowns), bs = vals(function (p) { return [creatorOf(p)]; });
     bs.sort(function (a, b) { return a === GURURI_BY ? -1 : b === GURURI_BY ? 1 : a.localeCompare(b, 'ja'); });
     ss.sort(function (a, b) { return shopName(a).localeCompare(shopName(b), 'ja'); });
