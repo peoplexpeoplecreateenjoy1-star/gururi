@@ -1779,3 +1779,13 @@ html.season .intro.intro-h1{padding-top:20px}
 .intro.intro-h1 + .wave{height:10px}
 /* 1月（1/8〜）は、しめ縄がなく花水木の枝が角から垂れるだけなので、上の帯とカルーセルの間を飾りのない日と同じに詰める（2026-12-25・G） */
 html.season-january .hero.hero-mn{padding-top:6px}
+/* ぐるりについて「目指している景色」：空の写真の上下を波の形で切る（2026-12-25・G） */
+.view .view-edge{position:absolute;left:0;width:100%;height:48px;display:block;z-index:1;pointer-events:none}
+.view .view-edge-t{top:-1px}
+.view .view-edge-b{bottom:-1px}
+@media (max-width:720px){.view .view-edge{height:30px}}
+/* 「こんなお店、あったんだ。」の背景に、ぐるりについてと同じ商店街の写真を薄く敷く。上下はまっすぐ切る（波は置かない）（2026-12-25・G） */
+.intro.intro-h1{position:relative;isolation:isolate;padding-top:22px!important;padding-bottom:22px!important}
+.intro.intro-h1::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(247,242,234,.80),rgba(247,242,234,.80)),url("assets/bg/concept-hero.jpg?v=2") center 55%/cover no-repeat,var(--kinari)}
+.intro.intro-h1 ~ .shops{padding-top:22px}
