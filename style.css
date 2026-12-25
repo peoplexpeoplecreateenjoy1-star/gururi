@@ -1802,3 +1802,5 @@ html.season-january .hero.hero-mn{padding-top:6px}
 .search-hint{font-size:15px}
 .meta{font-size:15px}
 @media (max-width:720px){.intro.intro-h1 .h1-copy{font-size:clamp(20px,6.4vw,25px)}}   /* 390pxで25px。せまい画面でも1行に収める */
+/* 「ぐるり ひばりヶ丘｜西東京市・新座市のお店さがし」を、どの画面幅でも1行に（途中で「し」だけ折り返さない）。画面がせまいときは文字を少し小さく（2026-12-25・G） */
+@media (max-width:720px){html[lang="ja"] .intro.intro-h1 .h1-kicker{white-space:nowrap;font-size:min(14px,calc((100vw - 52px) / 25));letter-spacing:.03em}}
