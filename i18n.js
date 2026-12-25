@@ -372,6 +372,8 @@
     'al.by': ["クリエイター：{name}", "Creator: {name}", "크리에이터: {name}", "創作者：{name}"],
     'al.byGururi': ["ぐるり", "GURURI", "구루리", "GURURI"],
     'al.count': ["{n}件の投稿", "{n} posts", "게시물 {n}개", "{n} 則貼文"],
+    'al.shopNow': ["{name} さんの投稿（{n}件）を表示しています", "Showing posts about {name} ({n})", "{name}의 게시물을 표시하고 있습니다 ({n}개)", "正在顯示 {name} 的貼文（{n} 則）"],
+    'al.allPosts': ["すべての投稿を見る", "See all posts", "모든 게시물 보기", "查看所有貼文"],
     'al.clear': ["条件をはずす", "Clear", "조건 해제", "清除條件"],
     'al.none': ["この条件の投稿は、まだありません。ことばを変えるか、条件をはずしてみてください。", "No posts match yet. Try another word or clear the filters.", "이 조건의 게시물은 아직 없습니다. 단어를 바꾸거나 조건을 해제해 보세요.", "目前還沒有符合條件的貼文。請換個關鍵字，或清除條件。"],
     'al.near': ["近いことばで見つかった投稿です。", "Posts found with similar words.", "비슷한 단어로 찾은 게시물입니다.", "以相近的關鍵字找到的貼文。"],

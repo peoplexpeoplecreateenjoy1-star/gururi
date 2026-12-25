@@ -29,6 +29,14 @@
     st.q = qs.get('q') || ''; st.shop = qs.get('shop') || '';
     var want = qs.get('p') || '';
   } catch (e) {}
+  // お店から来たときは、写真でさがすの説明の下まで送って、そのお店の投稿がすぐ見えるようにする（2026-12-25・G）
+  var cameShop = !!st.shop;
+  function toShopNow() {
+    var b = document.getElementById('al-shopnow') || document.getElementById('al-list'); if (!b) return;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = b.getBoundingClientRect().top + window.pageYOffset - 12;
+    try { window.scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, y); }
+  }
 
   /* ───── データ ───── */
   var v = Math.floor(Date.now() / 600e3);   // 10分ごとに読み直す
@@ -48,6 +56,7 @@
     if (api && api.album) { api.album().forEach(function (s) { SHOPS[nk(s.orig)] = s; }); shopsReady = true; }
     else if (n < 40) { setTimeout(function () { waitShops(n + 1); }, 150); if (n === 0) draw(); return; }
     index(); draw(); if (want) { var w = want; want = ''; openBy(w); }
+    else if (cameShop) { cameShop = false; toShopNow(); }
     if (CHECK) setTimeout(runCheck, 0);
   }
   function shopOf(name) { return SHOPS[nk(name)] || null; }
@@ -146,6 +155,9 @@
     var any = st.q || st.month || st.shop || st.genre || st.town || st.by;
     var head = '<div class="al-meta"><p class="al-count">' + esc(T('al.count', { n: list.length })) + '</p>' +
       (any ? '<button type="button" class="al-clear" data-clear>' + esc(T('al.clear')) + '</button>' : '') + '</div>';
+    // お店のカードの「このお店の投稿」から来たとき（お店でしぼっているとき）は、しぼっていることが一目で分かる帯を出す（2026-12-25・G）
+    if (st.shop) head = '<div class="al-shopnow" id="al-shopnow"><p>' + esc(T('al.shopNow', { name: shopName(st.shop), n: list.length })) + '</p>' +
+      '<button type="button" class="al-shopnow-btn" data-clear>' + esc(T('al.allPosts')) + '</button></div>';
     if (!list.length) { box.innerHTML = head + '<p class="al-empty">' + esc(T('al.none')) + '</p>'; bindClear(); return; }
     var near = r.level > 1 ? '<p class="al-near">' + esc(T('al.near')) + '</p>' : '';
     box.innerHTML = head + near + '<ul class="al-grid">' + list.slice(0, shown).map(tile).join('') + '</ul>' +
