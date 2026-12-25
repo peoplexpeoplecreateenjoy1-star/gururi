@@ -728,13 +728,23 @@
       // 2026-12-08・G「A案」：上に「（このお店）さんの おすすめのお店」の札。軒ごとに「写真・店名 ›」と、
       // その下にひとことを「」つきの引用で（吹き出しにすると、すすめられたお店が話しているように見えるため）
       var ja = I18N.lang === 'ja', q1 = ja ? '「' : '“', q2 = ja ? '」' : '”';
-      out += '<div class="rec"><p class="rec-lbl rec-lbl-top">' + esc(T('rec.labelBy', { name: nameIn(s) })) + '</p>' +
+      // 2026-12-25・G（デザイン相談で「並ぶと長い」）：はじめは閉じておき、札の下に写真と店名を小さく並べて「〇軒を見る」。
+      // 押すと、写真・店名とひとことが開く。何軒すすめているかは、閉じていても分かるように
+      var peek = items.map(function (x) { return '<span class="rec-pk-th">' + x.html.replace(/<b>[\s\S]*$/, '').replace(/^<span class="rec-th">|<\/span>$/g, '') + '</span>'; }).join('');
+      var names = items.map(function (x) { return esc(x.tn); }).join('・');
+      var bid = 'rec-b-' + me;
+      out += '<div class="rec"><button type="button" class="rec-sum" aria-expanded="false" aria-controls="' + bid + '">' +
+        '<span class="rec-lbl rec-lbl-top">' + esc(T('rec.labelBy', { name: nameIn(s) })) + '</span>' +
+        '<span class="rec-row"><span class="rec-peek"><span class="rec-pk">' + peek + '</span><span class="rec-pk-names">' + names + '</span></span>' +   // 2026-12-25・G：写真・店名と同じ行に「〇軒を見る」
+        '<span class="rec-more"><span class="rec-more-t" data-open="' + esc(T('rec.open', { n: items.length })) + '" data-close="' + esc(T('rec.close')) + '">' + esc(T('rec.open', { n: items.length })) + '</span>' +
+        '<svg class="rec-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span>' +
+        '</button><div class="rec-body" id="' + bid + '" hidden>' +
         items.map(function (x) {
           var note = String(x.note || '').trim().replace(/^[「『“"]+|[」』”"]+$/g, '');
           return '<div class="rec-item"><button type="button" class="rec-line" data-rec="' + x.ti + '" data-rec-from="' + me + '" aria-label="' + esc(T('rec.aria', { name: x.tn })) + '">' +
             x.html + '</button>' +
             (note ? '<p class="rec-quote">' + esc(q1 + note + q2) + '</p>' : '') + '</div>';
-        }).join('') + '</div>';
+        }).join('') + '</div></div>';
     }
     // このお店をすすめているお店
     var fromOnes = shops.filter(function (x, i) {
@@ -748,11 +758,29 @@
     }
     return out;
   }
+  // おすすめのお店を開く・閉じる（2026-12-25）
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-rec]'); if (!b) return;
-    var i = Number(b.getAttribute('data-rec')), from = shops[Number(b.getAttribute('data-rec-from'))];
-    if (!shops[i]) return;
-    try { if (typeof gtag === 'function') gtag('event', 'rec_click', { from_shop: from ? from.name : '', to_shop: shops[i].name, back: b.classList.contains('rec-from') ? 1 : 0 }); } catch (e2) {}
+    var sb = e.target.closest && e.target.closest('.rec-sum'); if (!sb) return;
+    var body = document.getElementById(sb.getAttribute('aria-controls')); if (!body) return;
+    var open = sb.getAttribute('aria-expanded') !== 'true';
+    sb.setAttribute('aria-expanded', open ? 'true' : 'false'); body.hidden = !open;
+    var t = sb.querySelector('.rec-more-t'); if (t) t.textContent = t.getAttribute(open ? 'data-close' : 'data-open');
+  });
+  /* 2026-12-25・G（デザイン相談）：検索（例「そろばん」）→ おすすめのお店 → ブラウザの「戻る」で、ほかのページへ出てしまっていた。
+     おすすめのお店へ移るときに、いまの検索・絞り込み・見ていた位置を「戻る」の記録に残し、「戻る」で元の検索結果と位置に戻す */
+  function viewSnap(fromI) { return { from: fromI, q: state.q, genre: state.genre, area: state.area, coupon: state.coupon, kini: state.kini, y: window.scrollY || window.pageYOffset || 0 }; }
+  function restoreView(v) {
+    state.genre = v.genre || 'all'; state.area = v.area || 'all'; state.coupon = !!v.coupon; state.kini = !!v.kini; widened = null;
+    state.q = v.q || ''; if (qIn) qIn.value = state.q; if (qX) qX.hidden = !state.q;
+    render();
+    // 開いていた「おすすめのお店」も開いた形に戻してから、見ていた位置へ
+    var card = typeof v.from === 'number' ? grid.querySelector('[data-shop-i="' + v.from + '"]') : null;
+    var sb = card && card.querySelector('.rec-sum');
+    if (sb && sb.getAttribute('aria-expanded') !== 'true') sb.click();
+    var y = v.y || 0;
+    window.scrollTo(0, y); setTimeout(function () { window.scrollTo(0, y); }, 60);
+  }
+  function goRec(i, b, from) {
     // 絞り込みや検索で、そのお店が見えていないときだけ外す
     var el = grid.querySelector('[data-shop-i="' + i + '"]');
     if (!el && (state.q || !inFilter(shops[i]))) {
@@ -765,6 +793,23 @@
     el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     el.classList.add('is-target');
     setTimeout(function () { el.classList.remove('is-target'); }, 4000);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-rec]'); if (!b) return;
+    var i = Number(b.getAttribute('data-rec')), from = shops[Number(b.getAttribute('data-rec-from'))];
+    if (!shops[i]) return;
+    try { if (typeof gtag === 'function') gtag('event', 'rec_click', { from_shop: from ? from.name : '', to_shop: shops[i].name, back: b.classList.contains('rec-from') ? 1 : 0 }); } catch (e2) {}
+    try {
+      var st = history.state && typeof history.state === 'object' ? history.state : {};
+      history.replaceState(Object.assign({}, st, { gururiView: viewSnap(from ? shops.indexOf(from) : null) }), '');
+      history.pushState({ gururiRec: shops[i].name }, '');
+    } catch (e3) {}
+    goRec(i, b, from);
+  });
+  window.addEventListener('popstate', function (e) {
+    var st = e.state || {};
+    if (st.gururiView) return restoreView(st.gururiView);
+    if (st.gururiRec) { var nk = recKey(st.gururiRec); for (var k = 0; k < shops.length; k++) if (recKey(shops[k].name) === nk) return goRec(k); }
   });
 
   function chips(el, list, key, allLabel, label) {

@@ -1721,3 +1721,22 @@ html.al-open{overflow:hidden}
 .mk-voice{max-width:34em;margin:10px auto 0;font-size:12.5px;color:var(--sub)}
 /* 掲載について：仲間のご紹介の下のひとこと */
 .pl-sub .pl-free-note{margin-top:6px;font-size:13.5px;color:var(--sub)}
+
+/* ===== おすすめのお店：はじめは閉じて、写真と店名を小さく並べる（2026-12-25・G・デザイン相談） ===== */
+.rec-sum{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;padding:2px 0 4px;border:0;background:none;font-family:inherit;text-align:left;cursor:pointer;color:inherit}
+.rec-sum .rec-lbl-top{margin:0}
+.rec-row{display:flex;align-items:center;gap:8px;width:100%;min-width:0}
+.rec-peek{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0}
+.rec-pk{display:flex;flex:none}
+.rec-pk-th{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #fff;background:#EADFD5;display:grid;place-items:center;box-shadow:0 1px 2px rgba(58,42,36,.15)}
+.rec-pk-th + .rec-pk-th{margin-left:-10px}
+.rec-pk-th img{width:100%;height:100%;object-fit:cover}
+.rec-pk-th .rec-noimg{font-size:13px}
+.rec-pk-names{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:700;color:var(--terra-dk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-more{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:2px;min-height:36px;padding:0 10px 0 12px;white-space:nowrap;border-radius:999px;background:#FDF5EF;color:var(--terra-dk);font-size:13px;font-weight:700}
+.rec-chev{width:16px;height:16px;transition:transform .2s}
+.rec-sum[aria-expanded="true"] .rec-chev{transform:rotate(180deg)}
+.rec-sum[aria-expanded="true"] .rec-peek{display:none}
+.rec-sum:focus-visible{outline:3px solid rgba(94,154,78,.6);outline-offset:2px;border-radius:10px}
+.rec-body{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.rec-chev{transition:none}}
