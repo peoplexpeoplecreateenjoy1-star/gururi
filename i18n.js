@@ -537,6 +537,10 @@
     'coupon.chip': ['クーポンあり', 'With coupon', '쿠폰 있음', '有優惠券'],
     'coupon.banner.h': ['ぐるりクーポン', 'GURURI coupons', '구루리 쿠폰', 'GURURI 優惠券'],
     'coupon.banner.what': ['割引やサービスなどが受け取れます', 'Get discounts and little extras', '할인이나 서비스를 받을 수 있어요', '可享折扣或小小的服務'],
+    'coupon.banner.see': ['クーポンのある{n}軒を見る', 'See shops with coupons ({n})', '쿠폰이 있는 {n}곳 보기', '看有優惠券的{n}家店'],   // 2026-12-25・G：クーポンの帯の中のボタン
+    'coupon.banner.now': ['いまは、クーポンのあるお店（{n}軒）を表示しています。', 'Now showing shops with coupons ({n}).', '지금은 쿠폰이 있는 가게({n}곳)를 보여 드리고 있습니다.', '目前顯示有優惠券的店家（{n}家）。'],
+    'coupon.banner.all': ['すべてのお店に戻す', 'Back to all shops', '모든 가게로 돌아가기', '回到全部店家'],
+    'coupon.banner.off': ['クーポンのしぼり込みをやめる', 'Stop filtering by coupons', '쿠폰 필터 해제', '取消優惠券篩選'],
     'coupon.banner.p': ['クーポンのあるお店を見る', 'See shops with coupons', '쿠폰이 있는 가게 보기', '查看有優惠券的店家'],
     'group.coupon': ['クーポンでしぼる', 'Filter by coupon', '쿠폰으로 좁히기', '依優惠券篩選'],
     'group.kini': ['気になるでしぼる', 'Filter by saved shops', '찜한 가게로 좁히기', '依收藏篩選'],

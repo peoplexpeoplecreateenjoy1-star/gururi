@@ -824,24 +824,34 @@
     });
   }
 
-  // 「クーポンあり」の切り替え（押すたびに、オン／オフ）
+  // ぐるりクーポン（2026-12-25・G「2案」）：小さなスイッチと大きな帯を1つにまとめた。一覧の直前の帯の中に、大きなボタン
+  //   押す前：「ぐるりクーポン／割引やサービスなどが受け取れます」＋「クーポンのある〇軒を見る ›」
+  //   押したあと：「いまは、クーポンのあるお店（〇軒）を表示しています。」＋「すべてのお店に戻す」（ほかのしぼり込みがあるときは「クーポンのしぼり込みをやめる」）
   function couponChip(show) {
-    var el = document.getElementById('coupon-chips'), bn = document.getElementById('cp-banner');
-    if (bn) bn.hidden = !show;
-    if (!el) return;
-    el.hidden = !show;
-    if (!show) { el.innerHTML = ''; return; }
-    // オン・オフがひと目で分かるスイッチの形（2026-11-27）。オンのときは色が付き「オン」、オフのときは白で「オフ」
-    el.innerHTML = '<button type="button" class="chip chip-coupon" role="switch" aria-checked="' + (state.coupon ? 'true' : 'false') + '">' +
-      TICKET + '<span>' + esc(T('coupon.only')) + '</span><span class="sw" aria-hidden="true"><i></i><b>' + esc(T(state.coupon ? 'sw.on' : 'sw.off')) + '</b></span></button>';
-    el.firstChild.addEventListener('click', function () { state.coupon = !state.coupon; widened = null; render(); });
+    var bn = document.getElementById('cp-banner'); if (!bn) return;
+    bn.hidden = !show;
+    if (!show) { bn.innerHTML = ''; return; }
+    var n = shops.filter(function (s) { return s.coupon && shownInLang(s); }).length;
+    var other = state.kini || state.genre !== 'all' || state.area !== 'all' || !!state.q;
+    bn.classList.toggle('is-on', !!state.coupon);
+    bn.innerHTML = '<p class="cp-banner-hd">' + TICKET.replace('<svg ', '<svg class="cp-banner-ic" ') + '<b>' + esc(T('coupon.banner.h')) + '</b></p>' +
+      '<p class="cp-banner-p" aria-live="polite">' + esc(state.coupon ? T('coupon.banner.now', { n: n }) : T('coupon.banner.what')) + '</p>' +
+      '<button type="button" class="cp-banner-btn" aria-pressed="' + (state.coupon ? 'true' : 'false') + '">' +
+      esc(state.coupon ? T(other ? 'coupon.banner.off' : 'coupon.banner.all') : T('coupon.banner.see', { n: n })) + (state.coupon ? '' : ' ›') + '</button>';
   }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cp-banner-btn'); if (!b) return;
+    state.coupon = !state.coupon; if (state.coupon) state.kini = false;
+    widened = null; render();
+    var bn = document.getElementById('cp-banner');
+    if (bn && state.coupon) { var r = bn.getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * 0.6) bn.scrollIntoView({ block: 'start', behavior: 'auto' }); }
+  });
   // 上の「ぐるりクーポン」ボタン：クーポンありだけにして、お店のカードのところまでスクロールする
   function showCouponShops(smooth) {
     state.coupon = true; state.kini = false; state.genre = 'all'; state.area = 'all';
     if (qIn && qIn.value) { qIn.value = ''; state.q = ''; if (qX) qX.hidden = true; }
     render();
-    var target = document.getElementById('coupon-chips');
+    var target = document.getElementById('cp-banner');   // 2026-12-25：クーポンの帯（一覧の直前）へ
     if (!target || target.hidden) target = grid;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' });
@@ -1090,6 +1100,8 @@
         el.innerHTML = '<span class="scope-t"><span>' + esc(T('search.widened', { f: widened.label, q: widened.q })) + '</span></span><button type="button" class="scope-x near-back">' + esc(T('search.back', { f: widened.label })) + '</button>';
         return;
       }
+      // クーポンだけでしぼっているときは、クーポンの帯が「いまは…表示しています」を出すので、ここは出さない（2026-12-25）
+      if (state.coupon && !state.kini && state.genre === 'all' && state.area === 'all' && !more) label = '';
       el.hidden = !label;
       if (label) el.innerHTML = '<span class="scope-t">' + (state.kini ? BOOKMARK_S : state.coupon ? TICKET : '') + '<span>' + esc(T('scope.now', { f: label })) + (more ? '<br><small>' + esc(T('scope.more', { q: state.q.trim(), n: more })) + '</small>' : '') + '</span></span><button type="button" class="scope-x" data-scope-clear="1">' + esc(T('scope.clear')) + '</button>';
     });
@@ -1526,8 +1538,7 @@
     cpPushed = false;
     if (cpLastFocus && cpLastFocus.focus) cpLastFocus.focus();
   }
-  var cpBanner = document.getElementById('cp-banner');
-  if (cpBanner) cpBanner.addEventListener('click', function () { showCouponShops(true); });
+  // 2026-12-25：クーポンの帯の中のボタンは、上の couponChip のところで受ける
   /* お店のカードのリンクが押された回数（2026-11-25・依頼 claude/ぐるりサイト開発依頼_お店へのリンクの計測_v1.md）
      GA4 へ shop_link（shop_name：日本語の店名／link_type：map・instagram・web・phone・other）。協賛カードのリンクは数えない（sponsor_click のまま）。
      リンクの動きは今のまま（beacon で送るので、移動を遅らせない） */

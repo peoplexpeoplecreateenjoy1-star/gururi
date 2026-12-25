@@ -64,11 +64,13 @@
       var cs = all(), c = cs[i]; if (!c) return;
       row.scrollTo({ left: leftOf(c), behavior: still ? 'auto' : 'smooth' });
     };
-    var stop = function () { clearInterval(timer); timer = null; };
+    var first = true;
+    var stop = function () { clearTimeout(timer); timer = null; };
     var start = function () {
       stop();
       if (still || !slides() || !visible || document.hidden) return;
-      timer = setInterval(function () { home(); go(near() + 1); }, 5000);
+      // 2026-12-25・G：いちばん上に置いたので、気づいてもらえるよう、はじめは2.5秒で1枚目から動き、そのあとは3.5秒ごと
+      timer = setTimeout(function tick() { home(); go(near() + 1); timer = setTimeout(tick, 3500); }, first ? 2500 : 3500); first = false;
     };
     var pause = function () { stop(); clearTimeout(resume); resume = setTimeout(start, 8000); };
     var settled = function () { if (!touching) { home(); mark(); } };

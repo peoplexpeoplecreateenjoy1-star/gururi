@@ -5,7 +5,7 @@
 <!-- ぐるり求人（kyujin.html）は、載る求人が1件になったら足す（2027-01-01・規約と特商法は noindex なので入れない）：
      <url><loc>https://gururi.torimich.com/kyujin.html</loc><lastmod>載った日</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url> -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gururi.torimich.com/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://gururi.torimich.com/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://gururi.torimich.com/concept.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://gururi.torimich.com/visit.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://gururi.torimich.com/album.html</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>

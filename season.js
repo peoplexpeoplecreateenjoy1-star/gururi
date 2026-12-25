@@ -172,8 +172,8 @@
 
   /* ═════════ 2026-12-19（G）：年の瀬・お正月・1月 ═════════
      ・nenmatsu（12/26〜12/31）お正月に向けた準備：しめ縄を張りはじめ、門松・鏡餅が少しずつ。「よいお年を」
-     ・shogatsu（1/1〜1/15）ザ・お正月：しめ縄・門松・鏡餅・凧・梅・初日の出・紅白。おみくじも「初みくじ」に。1月の花水木の枝も重ねる
-     ・january（1/16〜1/31）冬の澄んだ空と、春を待つ花水木（冬芽と赤い実）。風に揺れる枝と、ひよどり。歌は流さない（見て感じる形）
+     ・shogatsu（1/1〜1/7・松の内）ザ・お正月：しめ縄・門松・鏡餅・凧・梅・初日の出・紅白。おみくじも「初みくじ」に。1月の花水木の枝も重ねる
+     ・january（1/8〜1/31）冬の澄んだ空と、春を待つ花水木（冬芽と赤い実）。風に揺れる枝と、ひよどり。歌は流さない（見て感じる形）
      どれも見た目だけ・押せない・読み上げない。動きを減らす設定の方には、止まった飾りだけ */
   function fallW(cls, kinds, nPc, nSp) {
     var box = el('div', 's-fall ' + cls);
@@ -236,7 +236,7 @@
     if (after && after.parentNode) after.parentNode.insertBefore(el('div', cls), after.nextSibling);
   }
   function markH2() {   // ページの中の見出しの上に、小さな季節の印（縦書き・ページのいちばん下・プライバシーの文などには付けない）
-    [].forEach.call(document.querySelectorAll('main h2, section h2'), function (h) {
+    [].forEach.call(document.querySelectorAll('main h2, section h2, .intro-h1 h1'), function (h) {   // 2026-12-25：お店をさがすの H1（紹介の段）にも
       if (h.closest && h.closest('.ft, footer, .pp-doc, .ct-card, .omk-box, [role="dialog"]')) return;
       var cs = window.getComputedStyle(h);
       if ((cs.writingMode || '').indexOf('vertical') === 0) return;

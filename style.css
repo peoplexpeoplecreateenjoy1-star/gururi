@@ -1740,3 +1740,42 @@ html.al-open{overflow:hidden}
 .rec-sum:focus-visible{outline:3px solid rgba(94,154,78,.6);outline-offset:2px;border-radius:10px}
 .rec-body{margin-top:8px}
 @media (prefers-reduced-motion:reduce){.rec-chev{transition:none}}
+
+/* ===== お店をさがす：いちばん上をカルーセルに・H1 を紹介の段に・クーポンの帯を1つに（2026-12-25・G・デザイン相談） ===== */
+.hero.hero-mn{padding:16px 0 6px;background:var(--bg,#F7F2EA)}
+.hero.hero-mn .mn{margin:0 0 8px}
+.hero.hero-mn .s-sky,.hero.hero-mn .x-sky{pointer-events:none}   /* 飛んでくるものの上からでも、カルーセルを押せるように */
+.intro.intro-h1{padding:26px 24px 10px}
+.intro.intro-h1 h1{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 10px;font-family:var(--maru);font-weight:900;font-size:24px;line-height:1.5;letter-spacing:.1em}
+.intro.intro-h1 .h1-kicker{font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--terra-dk);line-height:1.5}
+.intro.intro-h1 .h1-copy{display:block}
+.intro.intro-h1 .intro-catch{font-weight:700;color:var(--ink)}
+@media (min-width:900px){.intro.intro-h1 h1{font-size:30px}.intro.intro-h1 .h1-kicker{font-size:14px}.hero.hero-mn{padding:24px 0 10px}}
+html:not([lang="ja"]) .intro.intro-h1 h1{letter-spacing:.02em}
+/* クーポンの帯（2案） */
+div.cp-banner{display:block;width:100%;max-width:560px;margin:6px 0 18px;padding:14px 16px 16px;border-radius:18px;background:var(--terra);color:#fff;box-shadow:0 2px 0 #8E4224}
+div.cp-banner:hover{background:var(--terra)}
+.cp-banner-hd{display:flex;align-items:center;gap:10px;margin:0}
+.cp-banner-hd .cp-banner-ic{width:30px;height:30px;flex:none}
+.cp-banner-hd b{font-family:var(--maru);font-size:18px;font-weight:700;letter-spacing:.08em}
+.cp-banner-p{margin:6px 0 12px;font-size:13px;line-height:1.6;letter-spacing:.02em}
+.cp-banner-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:8px 16px;border:0;border-radius:999px;background:#fff;color:var(--terra-dk);font-family:var(--maru);font-size:15.5px;font-weight:700;letter-spacing:.04em;cursor:pointer}
+.cp-banner-btn:focus-visible{outline:3px solid rgba(94,154,78,.7);outline-offset:3px}
+div.cp-banner.is-on{background:#FDF5EF;color:var(--terra-dk);box-shadow:0 0 0 2.5px var(--terra) inset}
+div.cp-banner.is-on .cp-banner-btn{background:var(--terra);color:#fff}
+.hero.hero-mn .wrap{padding:0 24px}
+/* 間を少し詰める（2026-12-25・G）：カルーセルと点々・「ぐるりについて」と「お店をさがす」・「気になる」とクーポンの帯 */
+.hero.hero-mn .mn-row{padding-bottom:4px}
+.hero.hero-mn .mn-dots{margin-top:6px}
+.intro.intro-h1{padding-bottom:0}
+.intro.intro-h1 + .wave{height:16px}
+.intro.intro-h1 ~ .shops{padding-top:2px}
+#kini-chips.chips-last{margin-bottom:16px}
+/* 飾りのない日は、上の帯とカルーセル・点々と H1 のあいだを詰める。「ぐるりについて」と「お店をさがす」をもう少し近く（2026-12-25・G） */
+html:not(.season) .hero.hero-mn{padding-top:6px;padding-bottom:0}
+html:not(.season) .intro.intro-h1{padding-top:10px}
+html.season .intro.intro-h1{padding-top:20px}
+.intro.intro-h1 .intro-more{margin-bottom:0}
+.intro.intro-h1 + .wave{height:10px}
+/* 1月（1/8〜）は、しめ縄がなく花水木の枝が角から垂れるだけなので、上の帯とカルーセルの間を飾りのない日と同じに詰める（2026-12-25・G） */
+html.season-january .hero.hero-mn{padding-top:6px}
