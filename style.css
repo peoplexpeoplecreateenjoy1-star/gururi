@@ -1808,3 +1808,7 @@ html.season-january .hero.hero-mn{padding-top:6px}
 .al-shopnow{max-width:760px;margin:6px auto 14px;padding:14px 16px;border-radius:16px;background:#F6E6DA;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
 .al-shopnow p{margin:0;font-size:16px;font-weight:700;line-height:1.6;color:var(--ink)}
 .al-shopnow-btn{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--terra-dk);background:#fff;color:var(--terra-dk);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+/* 掲載について：締めの言葉（A4の資料と同じ・2026-12-26・G） */
+.jn-close{max-width:620px;margin:-8px auto 28px;font-size:16px;line-height:2;letter-spacing:.04em;color:#fff}
+html[lang="ja"] .jn-close{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:720px){.jn-close{font-size:15px;margin:-6px auto 24px}}
