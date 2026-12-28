@@ -1812,3 +1812,7 @@ html.season-january .hero.hero-mn{padding-top:6px}
 .jn-close{max-width:620px;margin:-8px auto 28px;font-size:16px;line-height:2;letter-spacing:.04em;color:#fff}
 html[lang="ja"] .jn-close{word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:720px){.jn-close{font-size:15px;margin:-6px auto 24px}}
+/* 掲載について：メンバープラスの見出しの下の小さな言葉と、会費の使いみち（2026-12-28・G） */
+.pl-sub{display:block;margin-top:4px;font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.9}
+.pl-use{max-width:640px;margin:14px auto 0;font-size:14.5px;line-height:1.85;color:var(--sub);text-align:center}
+html[lang="ja"] .pl-use{word-break:keep-all;overflow-wrap:anywhere}

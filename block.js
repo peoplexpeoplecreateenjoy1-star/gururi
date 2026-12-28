@@ -4,7 +4,7 @@
    - ページ：block.html だけで読む（ほかのページを重くしない）。ゲームを選ぶページ（games.html）から入る。
    - 出るお店・写真：スライドパズルと同じ（シートの列「パズル」「パズルの写真」、GURURI_SHOPS.puzzle('ブロックパズル')）。「ゲームに出さない」に「ブロックパズル」とあるお店は出さない（2026-12-23）。
      まずお店を同じ確率で選び、その中の写真から1枚。前と同じお店・写真は、なるべく続けて出さない。写真は真ん中を正方形に。
-     出るお店が1つもないときだけ、田辺が撮った地域の写真（GURURI_SHOPS.machi()・photos/machi/）。お店が1店でもあれば、お店の写真だけ。
+     出るお店が machiMixUnder 軒（config.js・ふつう3）より少ないあいだは、田辺が撮った地域の写真（GURURI_SHOPS.machi()・photos/machi/）も同じ重みで混ぜる（2026-12-28・G）。0軒ならまちの写真だけ。
    - 遊び方：ブロックは正しい場所にだけ、すっと収まる。違うときは、ふわっと手もとに戻り「ここではないみたい。手もとに戻しました。」。赤・バツ・音は使わない。
      ドラッグ（8px 動いたら始まる。ブロックは盤と同じ大きさになり、指で隠れないよう指の上に出る。離した場所が正しい場所から1マスの62%以内なら収まる）でも、
      「ブロックをタップ → 置く場所をタップ」（そのブロックが入るマスのどれを押してもよい）でも。キーボード：ブロックを選んで、盤のマスを選ぶ（Enter／スペース）。回転はなし。
@@ -311,19 +311,25 @@
 
   // ===== はじめる =====
   var last = '', lastShop = '', machiTried = false, machiList = [];
-  function pool() {
+  // まちの写真を混ぜる（2026-12-28・G）：ゲームに出るお店が machiMixUnder 軒（config.js・ふつう3）より少ないあいだは、
+  //   「お店1軒」と「まちの写真」を同じ重みの候補にして選ぶ（2軒なら、お店A・お店B・まちが3分の1ずつ）。お店どうしは同じ確率。
+  //   0軒ならまちの写真だけ。まちが選ばれたら、まちの写真の中から1枚（前と同じ写真はなるべく続けない）。
+  function mixUnder() { var a = api(); return a && a.machiMixUnder ? a.machiMixUnder() : 3; }
+  function shopCount(l) { var s = {}, n = 0; l.forEach(function (o) { if (!s[o.orig]) { s[o.orig] = 1; n++; } }); return n; }
+  function pool() {   // お店の写真（[{ i, orig, name, meta, photo }]）
     var a = api(), out = [];
     if (a && a.puzzle) a.puzzle('ブロックパズル').forEach(function (o) { o.photos.forEach(function (p) { out.push({ i: o.i, orig: o.orig, name: o.name, meta: o.meta, photo: p }); }); });
-    if (!out.length) out = machiList.map(function (o) { var c = {}; for (var k in o) c[k] = o[k]; return c; });   // お店がないときだけ、まちの写真
     return out;
   }
-  function pick() {   // まずお店を同じ確率で選び、そのお店の写真から1枚（前と違うお店・写真を）
-    var l = pool(); if (!l.length) return null;
-    var by = {}, names = [];
-    l.forEach(function (o) { var k = o.machi ? o.photo : o.orig; if (!by[k]) { by[k] = []; names.push(k); } by[k].push(o); });
-    var ns = names.length > 1 ? names.filter(function (n) { return n !== lastShop; }) : names;
-    var ph = by[rnd(ns)], others = ph.filter(function (o) { return o.photo !== last; }), o = rnd(others.length ? others : ph);
-    last = o.photo; lastShop = o.machi ? o.photo : o.orig; return o;
+  function needMachi() { var n = shopCount(pool()); return n === 0 || n < mixUnder(); }
+  function pick() {   // まずお店（とまち）を同じ確率で選び、その中から写真を1枚（前と違うお店・写真を）
+    var l = pool(), n = shopCount(l), by = {}, names = [];
+    l.forEach(function (o) { if (!by[o.orig]) { by[o.orig] = []; names.push(o.orig); } by[o.orig].push(o); });
+    if (machiList.length && (n === 0 || n < mixUnder())) { by['\u0000machi'] = machiList.map(function (o) { var c = {}; for (var k in o) c[k] = o[k]; return c; }); names.push('\u0000machi'); }
+    if (!names.length) return null;
+    var ns = names.length > 1 ? names.filter(function (k) { return k !== lastShop; }) : names;
+    var key = rnd(ns), ph = by[key], others = ph.filter(function (o) { return o.photo !== last; }), o = rnd(others.length ? others : ph);
+    last = o.photo; lastShop = key; return o;
   }
   function nfd(src) { try { var d = decodeURIComponent(src), n = d.normalize('NFD'); return n === d ? null : n.split('/').map(encodeURIComponent).join('/'); } catch (e) { return null; } }
   function begin() {
@@ -336,8 +342,8 @@
   }
   function start() {
     clearLater();
+    if (!machiTried && api() && api().machi && needMachi()) { machiTried = true; api().machi().then(function (l) { machiList = l; start(); }); return; }   // まちの写真を使うときは、先に一覧を読む
     cur = pick();
-    if (!cur && !machiTried && api() && api().machi) { machiTried = true; api().machi().then(function (l) { machiList = l; start(); }); return; }
     if (!cur) { inner.classList.remove('is-result'); inner.innerHTML = '<h2 class="bk-ttl bk-ttl-c">' + esc(T('bk.name')) + '</h2><p class="pz-lead">' + esc(T('pz.none')) + '</p>'; return; }
     inner.classList.remove('is-result');
     inner.innerHTML = '<h2 class="bk-ttl bk-ttl-c">' + esc(T('bk.name')) + '</h2><p class="pz-lead">' + esc(T('pz.loading')) + '</p>';

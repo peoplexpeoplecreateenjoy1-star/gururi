@@ -13,7 +13,7 @@
    - 動き：ピースがふんわり沈んで戻る、ピースが淡い金色に光る（光はピースと一緒に動く）、ときどき（3〜5回に1回）「ぐ」の点々がポポン、
      正しい場所に入ったピースは光って星がふわっ。完成で金色の光と「完成！」、左下と右下から紙吹雪。動きを減らす設定の端末では出さない。
    - 完成のあと：お店のカードを見る／気になる・画像で保存・共有する（おみくじと同じ並び）／次のパズルへ。
-   - 出るお店が1つもないとき（2026-12-23・G）：田辺が撮った地域の写真（photos/machi/・GURURI_SHOPS.machi()）で遊ぶ。お店が1店でもあれば、お店の写真だけ。
+   - 出るお店が machiMixUnder 軒（config.js・ふつう3）より少ないあいだは混ぜる（2026-12-28・G。もとは1つもないときだけ・2026-12-23）：田辺が撮った地域の写真（photos/machi/・GURURI_SHOPS.machi()）も同じ重みで混ぜる。0軒ならまちの写真だけ。
      店名の場所に写真の名前、完成のあとは「お店をさがす ›」と、画像で保存・共有する（気になるは出さない）。GA4 の shop_name は「まちの写真」。
    - 端末に残すもの：localStorage「gururi_puzzle_today」に { d: 日付, n: きょう完成させた数 }（「きょう n枚目」の表示だけに使う）。 */
 (function () {
@@ -324,16 +324,22 @@
   // 写真の枚数が多いお店ほど出やすくならないように（前は写真1枚ずつが同じ確率だった）
   var lastShop = '';
   var machiTried = false, machiList = [];
+  // まちの写真を混ぜる（2026-12-28・G）：ゲームに出るお店が machiMixUnder 軒（config.js・ふつう3）より少ないあいだは、
+  //   「お店1軒」と「まちの写真」を同じ重みの候補にして選ぶ（2軒なら、お店A・お店B・まちが3分の1ずつ）。お店どうしは同じ確率。
+  //   0軒ならまちの写真だけ。まちが選ばれたら、まちの写真の中から1枚（前と同じ写真はなるべく続けない）。
+  function mixUnder() { var a = api(); return a && a.machiMixUnder ? a.machiMixUnder() : 3; }
+  function shopCount(l) { var s = {}, n = 0; l.forEach(function (o) { if (!s[o.orig]) { s[o.orig] = 1; n++; } }); return n; }
+  function needMachi() { var n = shopCount(pool()); return n === 0 || n < mixUnder(); }
   function pick() {
-    var l = pool(); if (!l.length) l = machiList.map(function (o) { var c = {}; for (var k in o) c[k] = o[k]; return c; });   // お店がないときだけ、まちの写真
-    if (!l.length) return null;
-    var by = {}, names = [];
+    var l = pool(), n = shopCount(l), by = {}, names = [];
     l.forEach(function (o) { if (!by[o.orig]) { by[o.orig] = []; names.push(o.orig); } by[o.orig].push(o); });
-    var ns = names.length > 1 ? names.filter(function (n) { return n !== lastShop; }) : names;
+    if (machiList.length && (n === 0 || n < mixUnder())) { by['\u0000machi'] = machiList.map(function (o) { var c = {}; for (var k in o) c[k] = o[k]; return c; }); names.push('\u0000machi'); }
+    if (!names.length) return null;
+    var ns = names.length > 1 ? names.filter(function (k) { return k !== lastShop; }) : names;
     var ph = by[ns[Math.floor(Math.random() * ns.length)]];
     var others = ph.filter(function (o) { return o.photo !== last; });
-    var from = others.length ? others : ph, o = from[Math.floor(Math.random() * from.length)];   // 前と違うお店・写真を、お店ごとに同じ確率で
-    last = o.photo; lastShop = o.orig; return o;
+    var from = others.length ? others : ph, o = from[Math.floor(Math.random() * from.length)];   // 前と違うお店（まち）・写真を、同じ確率で
+    last = o.photo; lastShop = o.machi ? '\u0000machi' : o.orig; return o;
   }
   function nfd(src) {   // Macから入れたフォルダ名（濁点が分かれた形）でも読めるように
     try { var d = decodeURIComponent(src), n = d.normalize('NFD'); return n === d ? null : n.split('/').map(encodeURIComponent).join('/'); } catch (e) { return null; }
@@ -344,12 +350,12 @@
   }
   function start() {
     clearLater(); clearTimeout(idleT);
-    cur = pick();
-    if (!cur && !machiTried && api() && api().machi) {   // 出るお店が1つもないとき：まちの写真で（2026-12-23・G。お店が1店でもあれば、お店の写真だけ）
+    if (!machiTried && api() && api().machi && needMachi()) {   // まちの写真を使うとき（お店が machiMixUnder 軒より少ない）は、先に一覧を読む（2026-12-28・G）
       machiTried = true;
       api().machi().then(function (l) { machiList = l; start(); });
       return;
     }
+    cur = pick();
     if (!cur) { inner.classList.remove('is-result'); inner.innerHTML = '<p class="omk-ttl">' + esc(T('pz.name')) + '</p><p class="pz-lead">' + esc(T('pz.none')) + '</p>'; return; }
     done = false; peeking = false;
     inner.classList.remove('is-result');

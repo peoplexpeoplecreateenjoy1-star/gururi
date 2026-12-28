@@ -1796,7 +1796,7 @@
             return { i: o.i, orig: s.name, name: nameTr || s.name, meta: [loc(s, 'kind') || W(s.genre), W(s.city)].filter(Boolean).join('・'), photos: list.slice(0, 5).map(photoSrc) };
           }).filter(function (o) { return o.photos.length; });
         },
-        // ゲームの「まちの写真」（2026-12-23・G）：ゲームに出るお店が1つもないときだけ、田辺が撮った地域の写真で遊ぶ
+        // ゲームの「まちの写真」（2026-12-23・G、12-28 に変更）：ゲームに出るお店が machiMixUnder 軒より少ないあいだは混ぜて出す（0軒ならまちの写真だけ）
         //   置き場所：photos/machi/ に写真と、一覧の machi.txt（1行に1枚：ファイル名 | 日本語の名前 | 英語 | 韓国語 | 中国語。# から始まる行は使わない）
         //   名前は、撮った場所など（店名の場所に出る）。英・韓・中が空なら日本語の名前。開いたときに1回だけ読む
         machi: function () {
@@ -1816,6 +1816,9 @@
             });
           });
         },
+        // まちの写真を混ぜる境目（2026-12-28・G）：ゲームに出るお店がこの数より少ないあいだは、まちの写真も同じ重みで混ぜる。
+        //   config.js の machiMixUnder で変えられる（ない・数でないときは 3）。0 にすると、お店が0軒のときだけ（12/23の決まり）
+        machiMixUnder: function () { var n = parseInt(CFG.machiMixUnder, 10); return isNaN(n) || n < 0 ? 3 : n; },
         isKini: function (name) { return kiniHas(name); },
         go: function (i) {   // 「お店がすすめるお店」と同じ動き：カードへ移動して光る
           if (!shops[i]) return;

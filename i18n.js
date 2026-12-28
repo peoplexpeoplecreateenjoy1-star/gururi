@@ -11,6 +11,11 @@
     { code: 'zh', html: 'zh-Hant', label: '繁體中文' }
   ];
 
+  // ぐるりの「いまの姿」の言い方（2026-12-28・G）：育ったら、ここだけ直せば「掲載について」などの文がそろって変わる
+  var GR_NOW = {
+    small: ["この地域で生まれた小さなメディア", "a small media born in this neighborhood", "이 지역에서 태어난 작은 미디어", "誕生於這個地區的小小媒體"],
+    growing: ["まだ育っている途中の", "still growing,", "아직 자라는 중인", "仍在成長中的"]
+  };
   var D = {
     // 寄り道おみくじ（omikuji.js・2026-12-06）
     'omk.name': ["おみくじ", "Omikuji", "오미쿠지", "御神籤"],   // 2026-12-23・G：「寄り道」は名前に出さない（おみくじを楽しんで、そこにお店の紹介が添う形）
@@ -120,6 +125,13 @@
     'title.join.plus': ["掲載について｜ぐるりメンバー（無料）・ぐるりメンバープラス｜ぐるり ひばりヶ丘", "For shops | GURURI Member (free) and GURURI Member Plus | GURURI Hibarigaoka", "가게 분들께 | 구루리 멤버(무료)·구루리 멤버 플러스 | 구루리 히바리가오카", "給店家｜GURURI 會員（免費）・GURURI 會員 Plus｜GURURI 雲雀丘"],
     'jn.kicker': ["掲載をお考えのお店の方へ", "For shops considering a listing", "등록을 생각하고 계신 가게분들께", "給考慮刊登的店家"],
     'jn.h1': ["地域の方に、<wbr>お店を知ってもらう<wbr>きっかけを。", "A way for your neighbors to discover your shop.", "이웃에게 가게를 알릴 수 있는 계기를.", "讓在地的人，有機會認識您的店。"],
+    // 1月1日からの書き出し（A4の資料 12-28 案Aと同じ考え・2026-12-28・G）。「小さなメディア」「まだ育っている途中」は上の GR_NOW で直す
+    'jn.lead.plus': [
+      "<span class=\"nw\">ぐるり ひばりヶ丘は、</span><span class=\"nw\">ひばりヶ丘のお店とまちの人をつなぐ、</span><span class=\"nw\">" + GR_NOW.small[0] + "です。</span><br><span class=\"nw\">掲載は、いまも、</span><span class=\"nw\">これからも無料です。</span><br><span class=\"nw\">" + GR_NOW.growing[0] + "ぐるりを</span><span class=\"nw\">一緒に育ててくださるお店のために、</span><span class=\"nw\">ぐるりメンバープラスを</span><span class=\"nw\">つくりました。</span>",
+      "GURURI Hibarigaoka is " + GR_NOW.small[1] + ", connecting the shops of Hibarigaoka with the people of the town. Listing is free, now and in the future.<br>For shops that would like to help GURURI — " + GR_NOW.growing[1] + " — grow together with us, we created GURURI Member Plus.",
+      "구루리 히바리가오카는 히바리가오카의 가게와 동네 사람들을 잇는, " + GR_NOW.small[2] + "입니다. 게재는 지금도, 앞으로도 무료입니다.<br>" + GR_NOW.growing[2] + " 구루리를 함께 키워 주시는 가게를 위해 구루리 멤버 플러스를 만들었습니다.",
+      "GURURI 雲雀丘是連結雲雀丘的店家與街坊鄰居、" + GR_NOW.small[3] + "。刊登現在免費，今後也免費。<br>為了願意和我們一起培育" + GR_NOW.growing[3] + "GURURI 的店家，我們推出了 GURURI 會員 Plus。"
+    ],
     'jn.lead': ["<span class=\"nw\">ぐるり ひばりヶ丘は、</span><wbr><span class=\"nw\">ひばりヶ丘とその周りの</span><span class=\"nw\">お店に寄り添う、</span><br><span class=\"nw\">地域密着・伴走型のメディアです。</span><br><span class=\"nw\">ウェブ・SNS・ポスターの3つで、</span><br><span class=\"nw\">お店の魅力を地域の方に届けます。</span>", "GURURI Hibarigaoka is a local media that stays close to the shops in and around Hibarigaoka and walks alongside them. Through our website, social media, and posters, we share what makes your shop special with people in the area.", "GURURI Hibarigaoka는 히바리가오카와 그 주변 가게에 다가가 함께 걸어가는 지역 밀착형 미디어입니다. 웹사이트, SNS, 포스터 세 가지로 가게의 매력을 지역 분들께 전합니다.", "GURURI Hibarigaoka 是貼近雲雀丘及周邊店家、與店家一起前進的在地媒體。透過網站、社群媒體與海報三種方式，把店家的魅力傳達給在地的人。"],
     'jn.flowlink': ["掲載までの流れを見る", "See how it works", "등록 절차 보기", "查看刊登流程"],
     'jn.w.h': ["こんなお悩みは<wbr>ありませんか", "Do any of these sound familiar?", "이런 고민은 없으신가요?", "您是否有這些煩惱？"],
@@ -260,7 +272,9 @@
     'mk.back': ["お店をさがす", "Find shops", "가게 찾기", "尋找店家"],
     'mk.note': ["並び順は、<wbr>開くたびに入れ替わります。<wbr>商品やご予約について、<wbr>くわしくはそれぞれのお店に<wbr>お問い合わせください。", "The order changes each time you open this page. For details on items or bookings, please contact each shop.", "순서는 열 때마다 바뀝니다. 상품이나 예약에 대한 자세한 내용은 각 가게에 문의해 주세요.", "每次開啟時，排列順序都會更換。商品或預約的詳細內容，請洽詢各店家。"],
     'jn.pl.h': ["ぐるりメンバーと、<wbr>ぐるりメンバープラス", "GURURI Member and GURURI Member Plus", "구루리 멤버와 구루리 멤버 플러스", "GURURI 會員與 GURURI 會員 Plus"],
-    'jn.pl.lead': ["ぐるりに載っているお店を、<wbr>「ぐるりメンバー」と<wbr>呼んでいます。<wbr>もう少し一緒に<wbr>取り組みたいお店には、<wbr>「ぐるりメンバープラス」が<wbr>あります。", "We call the shops listed on GURURI “GURURI Members.” For shops that would like to do a little more together, there is “GURURI Member Plus.”", "구루리에 실린 가게를 ‘구루리 멤버’라고 부릅니다. 조금 더 함께하고 싶은 가게를 위해 ‘구루리 멤버 플러스’가 있습니다.", "我們把刊登在 GURURI 的店家稱為「GURURI 會員」。想再多一起努力的店家，可以選擇「GURURI 會員 Plus」。"],
+    'jn.pl.lead': ["ぐるりに載っているお店を、<wbr>「ぐるりメンバー」（無料）と<wbr>呼んでいます。<wbr>ぐるりを一緒に<wbr>育ててくださるお店には、<wbr>「ぐるりメンバープラス」が<wbr>あります。<wbr>ゲームや<wbr>ぐるりマルシェなど、<wbr>お店が登場する場所も<wbr>増えます。", "We call the shops listed on GURURI “GURURI Members” (free). For shops that would like to help GURURI grow, there is “GURURI Member Plus” — with more places where your shop appears, such as the games and GURURI Marché.", "구루리에 실린 가게를 ‘구루리 멤버’(무료)라고 부릅니다. 구루리를 함께 키워 주시는 가게에는 ‘구루리 멤버 플러스’가 있습니다. 게임과 구루리 마르셰 등, 가게가 등장하는 곳도 늘어납니다.", "我們把刊登在 GURURI 的店家稱為「GURURI 會員」（免費）。願意和我們一起培育 GURURI 的店家，可以加入「GURURI 會員 Plus」，遊戲和 GURURI 市集等店家登場的地方也會增加。"],   // 2026-12-28・G：A4 案Aにそろえた
+    'jn.pl.use': ["いただいた会費は、<wbr>ポスター・フライヤー・SNS・<wbr>インフルエンサーや<wbr>マーケターとのコラボなど、<wbr>まちの方にお店を届ける販促と、<wbr>サイトの手入れに使います。", "Membership fees go toward promotion that brings your shop to people in town — posters, flyers, social media, and collaborations with influencers and marketers — and toward looking after the website.", "받은 회비는 포스터·전단·SNS·인플루언서와 마케터와의 협업 등 동네 분들께 가게를 알리는 홍보와 사이트 관리에 사용합니다.", "收到的會費，將用於海報、傳單、社群媒體，以及與網紅和行銷人員的合作等，把店家介紹給街坊的宣傳，以及網站的維護。"],
+    'jn.pl.plusSub': ["<span class=\"nw\">ぐるりを</span><span class=\"nw\">一緒に育てる</span>", "Grow GURURI together", "구루리를 함께 키우기", "一起培育 GURURI"],
     'jn.pl.item': ["内容", "What's included", "내용", "內容"],
     'jn.pl.free': ["<span class=\"nw\">ぐるり</span><wbr><span class=\"nw\">メンバー</span>", "GURURI Member", "구루리 멤버", "GURURI 會員"],
     'jn.pl.freeP': ["無料", "Free", "무료", "免費"],
@@ -270,7 +284,7 @@
     'jn.pl.no': ["なし", "Not included", "없음", "無"],
     'jn.pl.soon': ["1月中に", "From January", "1월 중", "1月內"],
     'jn.pl.r1': ["ウェブページへの掲載<small>（4つの言葉）</small>", "Your page on the website <small>(4 languages)</small>", "웹페이지 게재 <small>(4개 언어)</small>", "刊登於網站<small>（4種語言）</small>"],
-    'jn.pl.r2': ["Instagramでの<wbr>順番のご紹介<small>（サイトの「写真でさがす」にも並びます）</small>", "Introduction on Instagram, in turn <small>(also shown in “Find by photo” on this site)</small>", "Instagram에서 차례로 소개 <small>(사이트의 ‘사진으로 찾기’에도 실립니다)</small>", "在 Instagram 依序介紹<small>（也會出現在本站的「用照片找」）</small>"],   // 2026-12-23・G：弁護士相談のあと（1月1日から）
+    'jn.pl.r2': ["Instagramでの<wbr>順番にご紹介<small>（サイトの「写真でさがす」にも並びます）</small>", "Introduction on Instagram, in turn <small>(also shown in “Find by photo” on this site)</small>", "Instagram에서 차례로 소개 <small>(사이트의 ‘사진으로 찾기’에도 실립니다)</small>", "在 Instagram 依序介紹<small>（也會出現在本站的「用照片找」）</small>"],   // 2026-12-23・G：弁護士相談のあと（1月1日から）
     'jn.pl.r3': ["ポスター・<wbr>ぐるりクーポン", "Posters and GURURI coupons", "포스터·구루리 쿠폰", "海報・GURURI 優惠券"],
     'jn.pl.r4': ["お店がすすめるお店<small>（3軒まで）</small>", "Shops recommended by shops <small>(up to 3)</small>", "가게가 추천하는 가게 <small>(3곳까지)</small>", "店家推薦的店家<small>（最多3家）</small>"],
     'jn.pl.r5': ["仲間のご紹介", "Introducing fellow shops", "동료 가게 소개", "介紹夥伴店家"],   // 2026-12-23・G：弁護士相談のあと（1月1日から）
