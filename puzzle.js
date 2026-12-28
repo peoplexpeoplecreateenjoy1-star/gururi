@@ -13,7 +13,7 @@
    - 動き：ピースがふんわり沈んで戻る、ピースが淡い金色に光る（光はピースと一緒に動く）、ときどき（3〜5回に1回）「ぐ」の点々がポポン、
      正しい場所に入ったピースは光って星がふわっ。完成で金色の光と「完成！」、左下と右下から紙吹雪。動きを減らす設定の端末では出さない。
    - 完成のあと：お店のカードを見る／気になる・画像で保存・共有する（おみくじと同じ並び）／次のパズルへ。
-   - 出るお店が machiMixUnder 軒（config.js・ふつう3）より少ないあいだは混ぜる（2026-12-28・G。もとは1つもないときだけ・2026-12-23）：田辺が撮った地域の写真（photos/machi/・GURURI_SHOPS.machi()）も同じ重みで混ぜる。0軒ならまちの写真だけ。
+   - まちの写真（2026-12-29・G。12-23・12-28 から変更）：お店が何軒でも、いつも「お店1軒分」の重み（config.js の machiWeight・ふつう1）で混ぜる（photos/machi/machi.json・GURURI_SHOPS.machi()）。0軒ならまちの写真だけ。
      店名の場所に写真の名前、完成のあとは「お店をさがす ›」と、画像で保存・共有する（気になるは出さない）。GA4 の shop_name は「まちの写真」。
    - 端末に残すもの：localStorage「gururi_puzzle_today」に { d: 日付, n: きょう完成させた数 }（「きょう n枚目」の表示だけに使う）。 */
 (function () {
@@ -24,7 +24,10 @@
   // 2026-12-13 夜・G：まん中の窓ではなく、パズルのページ（puzzle.html）で開く
   var INLINE = document.body.getAttribute('data-page') === 'puzzle';
   var CALM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function ga(name, p) { try { if (typeof gtag === 'function') gtag('event', name, p || {}); } catch (e) {} }
+  function ga(name, p) {   // まちの写真のときは、どのスポットかも（spot_name・2026-12-29）。shop_name は「まちの写真」のまま
+    p = p || {}; if (p.shop_name === 'まちの写真' && cur && cur.machi && cur.spot && cur.spot.name) p.spot_name = cur.spot.name.ja;
+    try { if (typeof gtag === 'function') gtag('event', name, p); } catch (e) {}
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function jstDay() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
   function api() { return window.GURURI_SHOPS || null; }
@@ -138,7 +141,7 @@
   function resultHtml() {
     return '<div class="pz-res"><p class="pz-praise">' + T('pz.praise' + praiseNo) + '</p>' +
       (countN > 1 ? '<p class="pz-count">' + esc(T('pz.count', { n: countN })) + '</p>' : '') +
-      (cur.machi ? '<a class="omk-btn" href="index.html#shops" data-pz-shops>' + esc(T('mn.back')) + ' ›</a>' : '<button type="button" class="omk-btn" data-pz-go>' + esc(T('omk.card')) + '</button>') +   // まちの写真：お店がないので「お店をさがす」・気になるは出さない
+      (cur.machi ? (cur.spot ? '<button type="button" class="omk-btn" data-pz-spot>' + esc(T('spot.more')) + '</button>' : '<a class="omk-btn" href="index.html#shops" data-pz-shops>' + esc(T('mn.back')) + ' ›</a>') : '<button type="button" class="omk-btn" data-pz-go>' + esc(T('omk.card')) + '</button>') +   // まちの写真：お店がないので「お店をさがす」・気になるは出さない
       '<div class="gr-acts' + (cur.machi ? ' gr-acts-2' : '') + '">' + (cur.machi ? '' : '<button type="button" class="gr-act" data-kini="' + cur.i + '" data-pz-kini aria-pressed="' + (kiniOn() ? 'true' : 'false') + '">' + HEART + '<span>' + esc(T('omk.kini')) + '</span></button>') +
       '<button type="button" class="gr-act" data-pz-save>' + DL + '<span>' + esc(T('omk.save')) + '</span></button>' +
       '<button type="button" class="gr-act" data-pz-share>' + SHARE + '<span>' + esc(T('omk.share')) + '</span></button></div>' +
@@ -324,19 +327,23 @@
   // 写真の枚数が多いお店ほど出やすくならないように（前は写真1枚ずつが同じ確率だった）
   var lastShop = '';
   var machiTried = false, machiList = [];
-  // まちの写真を混ぜる（2026-12-28・G）：ゲームに出るお店が machiMixUnder 軒（config.js・ふつう3）より少ないあいだは、
-  //   「お店1軒」と「まちの写真」を同じ重みの候補にして選ぶ（2軒なら、お店A・お店B・まちが3分の1ずつ）。お店どうしは同じ確率。
-  //   0軒ならまちの写真だけ。まちが選ばれたら、まちの写真の中から1枚（前と同じ写真はなるべく続けない）。
-  function mixUnder() { var a = api(); return a && a.machiMixUnder ? a.machiMixUnder() : 3; }
+  // まちの写真（2026-12-29・G）：お店が何軒でも、いつも「お店1軒」と同じ重みの候補（machiWeight・config.js・ふつう1）。
+  //   2軒なら、お店A・お店B・まちが3分の1ずつ。10軒なら、まちは11分の1。お店どうしは同じ確率（写真の枚数やお金で変えない）。
+  //   0軒ならまちの写真だけ。まちが選ばれたら、まちの写真の中から1枚（前と同じ写真はなるべく続けない）。スポットが何枚でも、まちの重みは同じ。
+  function machiW() { var a = api(); return a && a.machiWeight ? a.machiWeight() : 1; }
   function shopCount(l) { var s = {}, n = 0; l.forEach(function (o) { if (!s[o.orig]) { s[o.orig] = 1; n++; } }); return n; }
-  function needMachi() { var n = shopCount(pool()); return n === 0 || n < mixUnder(); }
+  function needMachi() { return machiW() > 0 || shopCount(pool()) === 0; }
   function pick() {
     var l = pool(), n = shopCount(l), by = {}, names = [];
     l.forEach(function (o) { if (!by[o.orig]) { by[o.orig] = []; names.push(o.orig); } by[o.orig].push(o); });
-    if (machiList.length && (n === 0 || n < mixUnder())) { by['\u0000machi'] = machiList.map(function (o) { var c = {}; for (var k in o) c[k] = o[k]; return c; }); names.push('\u0000machi'); }
+    var mw = n === 0 ? 1 : machiW();
+    if (machiList.length && mw > 0) { by['\u0000machi'] = machiList.map(function (o) { var c = {}; for (var k in o) c[k] = o[k]; return c; }); names.push('\u0000machi'); }
     if (!names.length) return null;
     var ns = names.length > 1 ? names.filter(function (k) { return k !== lastShop; }) : names;
-    var ph = by[ns[Math.floor(Math.random() * ns.length)]];
+    var wt = function (k) { return k === '\u0000machi' ? mw : 1; }, sum = 0; ns.forEach(function (k) { sum += wt(k); });
+    var rr = Math.random() * sum, pickKey = ns[ns.length - 1];
+    for (var q = 0; q < ns.length; q++) { rr -= wt(ns[q]); if (rr < 0) { pickKey = ns[q]; break; } }
+    var ph = by[pickKey];
     var others = ph.filter(function (o) { return o.photo !== last; });
     var from = others.length ? others : ph, o = from[Math.floor(Math.random() * from.length)];   // 前と違うお店（まち）・写真を、同じ確率で
     last = o.photo; lastShop = o.machi ? '\u0000machi' : o.orig; return o;
@@ -350,7 +357,7 @@
   }
   function start() {
     clearLater(); clearTimeout(idleT);
-    if (!machiTried && api() && api().machi && needMachi()) {   // まちの写真を使うとき（お店が machiMixUnder 軒より少ない）は、先に一覧を読む（2026-12-28・G）
+    if (!machiTried && api() && api().machi && needMachi()) {   // まちの写真を使うときは、先に一覧を読む（2026-12-29・G：いつも）
       machiTried = true;
       api().machi().then(function (l) { machiList = l; start(); });
       return;
@@ -521,6 +528,7 @@
     if (t.closest('[data-pz-next]')) { ga('puzzle_next', { shop_name: gaName(cur) }); start(); return; }
     if (t.closest('[data-pz-save]')) { saveImage(); return; }
     if (t.closest('[data-pz-share]')) { shareIt(); return; }
+    if (t.closest('[data-pz-spot]')) { api().spotOpen(cur, 'puzzle'); return; }   // まちの写真：このスポットをくわしく（2026-12-29）
     if (t.closest('[data-pz-shops]')) { ga('puzzle_card', { shop_name: gaName(cur) }); return; }   // まちの写真の「お店をさがす」（リンクのまま移る）
     if (t.closest('[data-pz-kini]')) { ga('puzzle_kininaru', { shop_name: gaName(cur) }); return; }   // 気になるの切りかえは app.js の仕組みで
     if (t.closest('[data-pz-go]')) {
@@ -542,7 +550,7 @@
   document.addEventListener('gururi:lang', function () {   // 言語を切りかえたとき：盤はそのまま、ことばだけ描き直す
     if (box.hidden || !inner || !cur || !sq) return;
     if (cur.machi && api() && api().machi) {   // まちの写真：写真の名前を、選んだ言葉に
-      api().machi().then(function (l) { machiList = l; var m = l.filter(function (x) { return x.photo === cur.photo; })[0]; if (m) { cur.name = m.name; cur.orig = m.orig; } if (done) { if (inner.querySelector('.pz-res')) showResult(); } else showPlay(); });
+      api().machi().then(function (l) { machiList = l; var m = l.filter(function (x) { return x.photo === cur.photo; })[0]; if (m) { cur.name = m.name; cur.orig = m.orig; cur.meta = m.meta; cur.spot = m.spot; } if (done) { if (inner.querySelector('.pz-res')) showResult(); } else showPlay(); });
       return;
     }
     var a = pool().filter(function (x) { return x.photo === cur.photo; })[0]; if (a) { cur.name = a.name; cur.meta = a.meta; }

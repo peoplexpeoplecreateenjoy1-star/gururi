@@ -1796,29 +1796,73 @@
             return { i: o.i, orig: s.name, name: nameTr || s.name, meta: [loc(s, 'kind') || W(s.genre), W(s.city)].filter(Boolean).join('・'), photos: list.slice(0, 5).map(photoSrc) };
           }).filter(function (o) { return o.photos.length; });
         },
-        // ゲームの「まちの写真」（2026-12-23・G、12-28 に変更）：ゲームに出るお店が machiMixUnder 軒より少ないあいだは混ぜて出す（0軒ならまちの写真だけ）
-        //   置き場所：photos/machi/ に写真と、一覧の machi.txt（1行に1枚：ファイル名 | 日本語の名前 | 英語 | 韓国語 | 中国語。# から始まる行は使わない）
-        //   名前は、撮った場所など（店名の場所に出る）。英・韓・中が空なら日本語の名前。開いたときに1回だけ読む
+        // ゲームの「まちの写真」（2026-12-23・G、12-29 に変更）：お店が何軒でも、いつも「お店1軒分」の重みで出す（machiWeight）
+        //   一覧は photos/machi/machi.json（受付のスクリプト「まちの写真.gs」が、「公開してOK」にしたスポットだけを書き出す）。
+        //   { spots: [{ id, photo, name: {ja,en,ko,zh}, desc: {ja,en,ko,zh}, city, map, page }] }
+        //   machi.json がないときは、前の machi.txt（1行に1枚：ファイル名 | 日本語の名前 | 英語 | 韓国語 | 中国語）も読む。開いたときに1回だけ読む
         machi: function () {
-          if (!machiP) machiP = fetch('photos/machi/machi.txt?v=' + Math.floor(Date.now() / 3600e3), { cache: 'no-cache' })
-            .then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; })
-            .then(function (t) {
-              return String(t || '').replace(/^\uFEFF/, '').split(/\r?\n/).map(function (l) { return l.trim(); })
-                .filter(function (l) { return l && l.charAt(0) !== '#'; })
-                .map(function (l) { var c = l.split(/\s*[|｜]\s*/); return { file: c[0], names: [c[1] || '', c[2] || '', c[3] || '', c[4] || ''] }; })
-                .filter(function (o) { return o.file && /\.(jpe?g|png|webp)$/i.test(o.file); });
+          var v = Math.floor(Date.now() / 600e3);   // 10分ごとに読み直す（「止める」をすぐ反映するため）
+          if (!machiP) machiP = fetch('photos/machi/machi.json?v=' + v, { cache: 'no-cache' })
+            .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+            .then(function (j) {
+              if (j && j.spots) return j.spots.filter(function (o) { return o && o.photo && o.name && o.name.ja; });
+              return fetch('photos/machi/machi.txt?v=' + v, { cache: 'no-cache' })
+                .then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; })
+                .then(function (t) {
+                  return String(t || '').replace(/^\uFEFF/, '').split(/\r?\n/).map(function (l) { return l.trim(); })
+                    .filter(function (l) { return l && l.charAt(0) !== '#'; })
+                    .map(function (l) { var c = l.split(/\s*[|｜]\s*/); return { photo: c[0], name: { ja: c[1] || '', en: c[2] || '', ko: c[3] || '', zh: c[4] || '' } }; })
+                    .filter(function (o) { return o.photo && /\.(jpe?g|png|webp)$/i.test(o.photo); });
+                });
             });
           return machiP.then(function (list) {
-            var k = { ja: 0, en: 1, ko: 2, zh: 3 }[I18N.lang] || 0;
+            var lg = I18N.lang;
             return list.map(function (o) {
-              var nm = o.names[k] || o.names[0] || T('gm.machi');
-              return { i: -1, machi: true, orig: T('gm.machi'), name: nm, meta: '', photo: 'photos/machi/' + o.file.split('/').map(encodeURIComponent).join('/') };
+              var nm = (o.name && (o.name[lg] || o.name.ja)) || T('gm.machi');
+              return { i: -1, machi: true, orig: T('gm.machi'), name: nm, meta: o.city ? W(o.city) : '', spot: o,
+                photo: /^https?:\/\//.test(o.photo) ? o.photo : 'photos/machi/' + String(o.photo).split('/').map(encodeURIComponent).join('/') };
             });
           });
         },
-        // まちの写真を混ぜる境目（2026-12-28・G）：ゲームに出るお店がこの数より少ないあいだは、まちの写真も同じ重みで混ぜる。
-        //   config.js の machiMixUnder で変えられる（ない・数でないときは 3）。0 にすると、お店が0軒のときだけ（12/23の決まり）
-        machiMixUnder: function () { var n = parseInt(CFG.machiMixUnder, 10); return isNaN(n) || n < 0 ? 3 : n; },
+        // まちの写真の重み（2026-12-29・G）：お店1軒を1とした重み。config.js の machiWeight で変えられる（ないときは 1）。
+        //   0 にすると、ゲームに出るお店がないときだけ、まちの写真を出す
+        machiWeight: function () { var n = parseFloat(CFG.machiWeight); return isNaN(n) || n < 0 ? 1 : n; },
+        // 「このスポットをくわしく」（2026-12-29・G）：まちの写真のスポットの、小さな画面（お店のカードのような形）
+        //   o：machi() の1つ／game：GA4 に送るゲームの名前（'puzzle'・'block'）
+        spotOpen: function (o, game) {
+          if (!o || !o.spot) return;
+          var sp = o.spot, lg = I18N.lang, ja = (sp.name && sp.name.ja) || '';
+          var name = (sp.name && (sp.name[lg] || sp.name.ja)) || '', desc = (sp.desc && (sp.desc[lg] || sp.desc.ja)) || '';
+          function gaS(ev) { try { if (typeof gtag === 'function') gtag('event', ev, { spot_name: ja, game: game || '' }); } catch (e) {} }
+          function e(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+          function okUrl(u) { return /^https:\/\//i.test(String(u || '').trim()) ? String(u).trim() : ''; }
+          var map = okUrl(sp.map), page = okUrl(sp.page);
+          var old = document.querySelector('.spot-ov'); if (old) old.remove();
+          var back = document.activeElement;
+          var ov = document.createElement('div');
+          ov.className = 'spot-ov';
+          ov.innerHTML = '<div class="spot-card" role="dialog" aria-modal="true" aria-labelledby="spot-ttl" tabindex="-1">' +
+            '<button type="button" class="spot-x" data-spot-x aria-label="' + e(T('spot.close')) + '">×</button>' +
+            '<div class="spot-ph" style="background-image:url(\'' + e(o.photo) + '\')" role="img" aria-label="' + e(name) + '"></div>' +
+            '<div class="spot-body"><p class="spot-kicker">' + e(T('spot.kicker')) + (sp.city ? '<span>' + e(W(sp.city)) + '</span>' : '') + '</p>' +
+            '<h2 class="spot-ttl" id="spot-ttl">' + e(name) + '</h2>' +
+            (lg !== 'ja' && name !== ja ? '<p class="spot-orig" lang="ja">' + e(ja) + '</p>' : '') +
+            (desc ? '<p class="spot-desc">' + e(desc).replace(/\n/g, '<br>') + '</p>' : '') +
+            '<div class="spot-links">' +
+            (map ? '<a class="spot-link" href="' + e(map) + '" target="_blank" rel="noopener" data-spot-map>' + e(T('spot.map')) + ' ↗</a>' : '') +
+            (page ? '<a class="spot-link" href="' + e(page) + '" target="_blank" rel="noopener">' + e(T('spot.page')) + ' ↗</a>' : '') +
+            '</div><a class="omk-btn spot-shops" href="index.html#shops">' + e(T('mn.back')) + ' ›</a></div></div>';
+          function close() { ov.remove(); document.removeEventListener('keydown', key); try { if (back && back.focus) back.focus(); } catch (x) {} }
+          function key(ev) { if (ev.key === 'Escape') close(); }
+          ov.addEventListener('click', function (ev) {
+            if (ev.target === ov || ev.target.closest('[data-spot-x]')) { close(); return; }
+            if (ev.target.closest('[data-spot-map]')) gaS('machi_map');
+          });
+          document.addEventListener('keydown', key);
+          document.body.appendChild(ov);
+          ov.querySelector('.spot-card').focus();
+          gaS('machi_spot_open');
+        },
         isKini: function (name) { return kiniHas(name); },
         go: function (i) {   // 「お店がすすめるお店」と同じ動き：カードへ移動して光る
           if (!shops[i]) return;

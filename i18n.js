@@ -372,6 +372,12 @@
     'desc.block': ["ぐるりに載っているお店の写真で遊べる、ブロックパズル。ブロックをはめて、1枚の写真に。", "A block puzzle made with photos of shops listed on GURURI. Fit the blocks into one photo.", "구루리에 실린 가게 사진으로 즐기는 블록 퍼즐. 블록을 맞춰 사진 한 장으로.", "用 GURURI 刊登店家的照片來玩的方塊拼圖。拼上方塊，完成一張照片。"],
     'gms.block.d': ["ブロックをはめて、<wbr>1枚の写真に。", "Fit the blocks into one photo.", "블록을 맞춰 사진 한 장으로.", "拼上方塊，完成一張照片。"],
     'gm.machi': ["まちの写真", "Town photo", "동네 사진", "街景照片"],
+    // まちの写真のスポット（2026-12-29・G）：完成のあとの「このスポットをくわしく」と、その小さな画面
+    'spot.more': ["このスポットをくわしく", "More about this spot", "이 장소 자세히 보기", "進一步了解這個地點"],
+    'spot.kicker': ["まちのスポット", "Around town", "동네 명소", "街區景點"],
+    'spot.map': ["地図で見る", "View on map", "지도에서 보기", "在地圖上查看"],
+    'spot.page': ["くわしいページ", "Official page", "자세한 페이지", "詳細頁面"],
+    'spot.close': ["閉じる", "Close", "닫기", "關閉"],
     'nav.album': ["写真でさがす", "Find by photo", "사진으로 찾기", "用照片找"],
     'title.album': ["写真でさがす｜ぐるりでご紹介したお店を写真から｜ぐるり ひばりヶ丘", "Find by photo | Shops GURURI has introduced | GURURI Hibarigaoka", "사진으로 찾기 | 구루리가 소개한 가게를 사진으로 | 구루리 히바리가오카", "用照片找｜用照片尋找 GURURI 介紹過的店家｜GURURI 雲雀丘"],
     'desc.album': ["ぐるり ひばりヶ丘でご紹介した、ひばりヶ丘（西東京市・新座市）のお店を、写真からさがせるページ。新しい投稿が順に並び、ことば・月・お店・ジャンル・まちで絞りこめます。", "Find the shops around Hibarigaoka (Nishitokyo and Niiza) that GURURI has introduced, by photo. New posts are added as they come; search by word, month, shop, genre or area.", "구루리 히바리가오카가 소개한 히바리가오카(니시도쿄시·니자시) 가게를 사진으로 찾을 수 있는 페이지. 새 게시물이 차례로 올라오며, 단어·월·가게·장르·동네로 좁혀 볼 수 있습니다.", "用照片尋找 GURURI 雲雀丘介紹過的雲雀丘（西東京市・新座市）店家。新貼文會依序加入，可依關鍵字、月份、店家、類別、地區篩選。"],

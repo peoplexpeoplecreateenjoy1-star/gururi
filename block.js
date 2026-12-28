@@ -4,7 +4,7 @@
    - ページ：block.html だけで読む（ほかのページを重くしない）。ゲームを選ぶページ（games.html）から入る。
    - 出るお店・写真：スライドパズルと同じ（シートの列「パズル」「パズルの写真」、GURURI_SHOPS.puzzle('ブロックパズル')）。「ゲームに出さない」に「ブロックパズル」とあるお店は出さない（2026-12-23）。
      まずお店を同じ確率で選び、その中の写真から1枚。前と同じお店・写真は、なるべく続けて出さない。写真は真ん中を正方形に。
-     出るお店が machiMixUnder 軒（config.js・ふつう3）より少ないあいだは、田辺が撮った地域の写真（GURURI_SHOPS.machi()・photos/machi/）も同じ重みで混ぜる（2026-12-28・G）。0軒ならまちの写真だけ。
+     まちの写真（GURURI_SHOPS.machi()・photos/machi/machi.json）は、お店が何軒でも、いつも「お店1軒分」の重み（machiWeight）で混ぜる（2026-12-29・G）。0軒ならまちの写真だけ。
    - 遊び方：ブロックは正しい場所にだけ、すっと収まる。違うときは、ふわっと手もとに戻り「ここではないみたい。手もとに戻しました。」。赤・バツ・音は使わない。
      ドラッグ（8px 動いたら始まる。ブロックは盤と同じ大きさになり、指で隠れないよう指の上に出る。離した場所が正しい場所から1マスの62%以内なら収まる）でも、
      「ブロックをタップ → 置く場所をタップ」（そのブロックが入るマスのどれを押してもよい）でも。キーボード：ブロックを選んで、盤のマスを選ぶ（Enter／スペース）。回転はなし。
@@ -28,7 +28,10 @@
   if (!I18N || !host) return;
   function T(k, v) { return I18N.t(k, v); }
   var CALM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function ga(name, p) { try { if (typeof gtag === 'function') gtag('event', name, p || {}); } catch (e) {} }
+  function ga(name, p) {   // まちの写真のときは、どのスポットかも（spot_name・2026-12-29）。shop_name は「まちの写真」のまま
+    p = p || {}; if (p.shop_name === 'まちの写真' && cur && cur.machi && cur.spot && cur.spot.name) p.spot_name = cur.spot.name.ja;
+    try { if (typeof gtag === 'function') gtag('event', name, p); } catch (e) {}
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function jstDay() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
   function api() { return window.GURURI_SHOPS || null; }
@@ -298,7 +301,7 @@
   function resultHtml() {
     return '<div class="pz-res"><p class="pz-praise">' + T('pz.praise' + praiseNo) + '</p>' +
       (countN > 1 ? '<p class="pz-count">' + esc(T('pz.count', { n: countN })) + '</p>' : '') +
-      (cur.machi ? '<a class="omk-btn" href="index.html#shops" data-bk-shops>' + esc(T('mn.back')) + ' ›</a>' : '<button type="button" class="omk-btn" data-bk-go>' + esc(T('omk.card')) + '</button>') +
+      (cur.machi ? (cur.spot ? '<button type="button" class="omk-btn" data-bk-spot>' + esc(T('spot.more')) + '</button>' : '<a class="omk-btn" href="index.html#shops" data-bk-shops>' + esc(T('mn.back')) + ' ›</a>') : '<button type="button" class="omk-btn" data-bk-go>' + esc(T('omk.card')) + '</button>') +
       '<div class="gr-acts' + (cur.machi ? ' gr-acts-2' : '') + '">' + (cur.machi ? '' : '<button type="button" class="gr-act" data-kini="' + cur.i + '" data-bk-kini aria-pressed="' + (kiniOn() ? 'true' : 'false') + '">' + HEART + '<span>' + esc(T('omk.kini')) + '</span></button>') +
       '<button type="button" class="gr-act" data-bk-save>' + DL + '<span>' + esc(T('omk.save')) + '</span></button>' +
       '<button type="button" class="gr-act" data-bk-share>' + SHARE + '<span>' + esc(T('omk.share')) + '</span></button></div>' +
@@ -311,24 +314,28 @@
 
   // ===== はじめる =====
   var last = '', lastShop = '', machiTried = false, machiList = [];
-  // まちの写真を混ぜる（2026-12-28・G）：ゲームに出るお店が machiMixUnder 軒（config.js・ふつう3）より少ないあいだは、
-  //   「お店1軒」と「まちの写真」を同じ重みの候補にして選ぶ（2軒なら、お店A・お店B・まちが3分の1ずつ）。お店どうしは同じ確率。
-  //   0軒ならまちの写真だけ。まちが選ばれたら、まちの写真の中から1枚（前と同じ写真はなるべく続けない）。
-  function mixUnder() { var a = api(); return a && a.machiMixUnder ? a.machiMixUnder() : 3; }
+  // まちの写真（2026-12-29・G）：お店が何軒でも、いつも「お店1軒」と同じ重みの候補（machiWeight・config.js・ふつう1）。
+  //   2軒なら、お店A・お店B・まちが3分の1ずつ。10軒なら、まちは11分の1。お店どうしは同じ確率（写真の枚数やお金で変えない）。
+  //   0軒ならまちの写真だけ。まちが選ばれたら、まちの写真の中から1枚（前と同じ写真はなるべく続けない）。スポットが何枚でも、まちの重みは同じ。
+  function machiW() { var a = api(); return a && a.machiWeight ? a.machiWeight() : 1; }
   function shopCount(l) { var s = {}, n = 0; l.forEach(function (o) { if (!s[o.orig]) { s[o.orig] = 1; n++; } }); return n; }
   function pool() {   // お店の写真（[{ i, orig, name, meta, photo }]）
     var a = api(), out = [];
     if (a && a.puzzle) a.puzzle('ブロックパズル').forEach(function (o) { o.photos.forEach(function (p) { out.push({ i: o.i, orig: o.orig, name: o.name, meta: o.meta, photo: p }); }); });
     return out;
   }
-  function needMachi() { var n = shopCount(pool()); return n === 0 || n < mixUnder(); }
+  function needMachi() { return machiW() > 0 || shopCount(pool()) === 0; }
   function pick() {   // まずお店（とまち）を同じ確率で選び、その中から写真を1枚（前と違うお店・写真を）
     var l = pool(), n = shopCount(l), by = {}, names = [];
     l.forEach(function (o) { if (!by[o.orig]) { by[o.orig] = []; names.push(o.orig); } by[o.orig].push(o); });
-    if (machiList.length && (n === 0 || n < mixUnder())) { by['\u0000machi'] = machiList.map(function (o) { var c = {}; for (var k in o) c[k] = o[k]; return c; }); names.push('\u0000machi'); }
+    var mw = n === 0 ? 1 : machiW();
+    if (machiList.length && mw > 0) { by['\u0000machi'] = machiList.map(function (o) { var c = {}; for (var k in o) c[k] = o[k]; return c; }); names.push('\u0000machi'); }
     if (!names.length) return null;
     var ns = names.length > 1 ? names.filter(function (k) { return k !== lastShop; }) : names;
-    var key = rnd(ns), ph = by[key], others = ph.filter(function (o) { return o.photo !== last; }), o = rnd(others.length ? others : ph);
+    var wt = function (k) { return k === '\u0000machi' ? mw : 1; }, sum = 0; ns.forEach(function (k) { sum += wt(k); });
+    var rr = Math.random() * sum, pickKey = ns[ns.length - 1];
+    for (var q = 0; q < ns.length; q++) { rr -= wt(ns[q]); if (rr < 0) { pickKey = ns[q]; break; } }
+    var key = pickKey, ph = by[key], others = ph.filter(function (o) { return o.photo !== last; }), o = rnd(others.length ? others : ph);
     last = o.photo; lastShop = key; return o;
   }
   function nfd(src) { try { var d = decodeURIComponent(src), n = d.normalize('NFD'); return n === d ? null : n.split('/').map(encodeURIComponent).join('/'); } catch (e) { return null; } }
@@ -486,6 +493,7 @@
     if (t.closest('[data-bk-save]')) { saveImage(); return; }
     if (t.closest('[data-bk-share]')) { shareIt(); return; }
     if (t.closest('[data-bk-kini]')) { ga('block_kininaru', { shop_name: gaName(cur) }); return; }   // 気になるの切りかえは app.js の仕組みで（カードのハートと連動）
+    if (t.closest('[data-bk-spot]')) { api().spotOpen(cur, 'block'); return; }   // まちの写真：このスポットをくわしく（2026-12-29）
     if (t.closest('[data-bk-shops]')) { ga('block_card', { shop_name: gaName(cur) }); return; }
     if (t.closest('[data-bk-go]')) { ga('block_card', { shop_name: gaName(cur) }); api().go(cur.i); }
   });
@@ -495,7 +503,7 @@
   document.addEventListener('gururi:lang', function () {   // 言語を切りかえたとき：盤はそのまま、ことばだけ描き直す
     if (!cur || !url) return;
     var redraw = function () { var r = box.querySelector('.omk-box'); if (r) r.setAttribute('aria-label', T('bk.name')); if (over) { if (inner.querySelector('.pz-res')) showResult(); } else showPlay(); };
-    if (cur.machi && api() && api().machi) { api().machi().then(function (l) { machiList = l; var m = l.filter(function (x) { return x.photo === cur.photo; })[0]; if (m) { cur.name = m.name; cur.orig = m.orig; } redraw(); }); return; }
+    if (cur.machi && api() && api().machi) { api().machi().then(function (l) { machiList = l; var m = l.filter(function (x) { return x.photo === cur.photo; })[0]; if (m) { cur.name = m.name; cur.orig = m.orig; cur.meta = m.meta; cur.spot = m.spot; } redraw(); }); return; }
     var a = pool().filter(function (x) { return x.photo === cur.photo; })[0]; if (a) { cur.name = a.name; cur.meta = a.meta; }
     redraw();
   });
