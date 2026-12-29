@@ -4,7 +4,7 @@
    - 読み込み：ページには入れず、開くときに omikuji.js がはじめて読み込む（2026-12-08・軽く）。
    - 参加：シートの「パズル」の列に「参加」と書いたお店だけ。写真は「パズルの写真」の列（空欄か「カードと同じ」＝カードの写真、最大5枚）。
    - 1回ごとに、参加しているお店の写真の中からランダムに1枚（前と同じ写真は続けて出さない）。何回でも遊べる。
-   - 3×3（8枚と空きが1つ）。むずかしさは「やさしい」（完成まで6手）が基本、「ふつう」（14手）も選べる（選んだほうを覚える。2026-12-08・G）。
+   - 3×3（8枚と空きが1つ）。むずかしさは「やさしい」（完成まで4手）が基本、「ふつう」（8手）も選べる（選んだほうを覚える。2026-12-08・G。2026-12-29・G：6手→4手・14手→8手。数は LEVELS の1か所）。音あり／音なしは sound.js（はじめは音なし）。
      すべての形を一度数えておき、その手数の形から選ぶ（必ず解ける）。
    - 動かし方：タップでも、空きの方へのスワイプでも動く。はじめて開いたときだけ、動かし方を1回見せる（ピースが金色に光りながら空きの方へ少しすべって戻る。光はピースに付いているので遅れない）。
      10秒ほど手が止まったら、次に動かすとよいピースがそっと光る（ヒントのボタンを押さなくても）。2026-12-08・G
@@ -24,6 +24,7 @@
   // 2026-12-13 夜・G：まん中の窓ではなく、パズルのページ（puzzle.html）で開く
   var INLINE = document.body.getAttribute('data-page') === 'puzzle';
   var CALM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function snd(k, n) { var S = window.GURURI_SND; if (!S) return; if (k === 'btns') S.btns(); else S.play(k, n); }   // 音（sound.js。音なしなら何もしない）
   function ga(name, p) {   // まちの写真のときは、どのスポットかも（spot_name・2026-12-29）。shop_name は「まちの写真」のまま
     p = p || {}; if (p.shop_name === 'まちの写真' && cur && cur.machi && cur.spot && cur.spot.name) p.spot_name = cur.spot.name.ja;
     try { if (typeof gtag === 'function') gtag('event', name, p); } catch (e) {}
@@ -47,13 +48,13 @@
   var BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>';
 
   // ===== すべての形と、完成までの手数（はじめて開いたときに一度だけ数える。約18万通り。小さな配列で軽く）=====
-  var N = 3, B = 8, LEVELS = { easy: 6, normal: 14 }, DIST = null, BY = null, IDLE_MS = 10000;
+  var N = 3, B = 8, LEVELS = { easy: 4, normal: 8 }, DIST = null, BY = null, IDLE_MS = 10000;
   function level() { try { return localStorage.getItem('gururi_puzzle_level') === 'normal' ? 'normal' : 'easy'; } catch (e) { return 'easy'; } }
   function nbrs(e) { var r = Math.floor(e / N), c = e % N, a = []; if (r > 0) a.push(e - N); if (r < N - 1) a.push(e + N); if (c > 0) a.push(e - 1); if (c < N - 1) a.push(e + 1); return a; }
   function key(o) { return o.join(''); }
   // 2026-12-08・軽く：形を数字の並びの番号（0〜362879）にして、小さな配列で数える（前は文字列と Map で、スマホで固まりやすかった）
   function rankOf(a) { var r = 0; for (var i = 0; i < 9; i++) { var n = 0; for (var j = i + 1; j < 9; j++) if (a[j] < a[i]) n++; r = r * (9 - i) + n; } return r; }
-  // 数え方：近い形から順に数える。始める形（6手・14手）がそろったらすぐ盤を出し、残りは少しずつ裏で数える（画面が固まらないように）
+  // 数え方：近い形から順に数える。始める形（LEVELS の手数）がそろったらすぐ盤を出し、残りは少しずつ裏で数える（画面が固まらないように）
   var D = null, Q = null, qh = 0, qn = 0, AR = [0, 0, 0, 0, 0, 0, 0, 0, 0], bgT = 0;
   function step(untilDepth, budgetMs) {   // untilDepth：その手数の形まで見つかったら止める／budgetMs：その時間がたったら止める
     var t0 = Date.now(), a = AR, cnt = 0;
@@ -130,12 +131,12 @@
   function showPlay() {   // 遊んでいる画面（言語を切りかえたときも、盤はそのまま描き直す）
     inner.classList.remove('is-result');
     var lv = level();
-    inner.innerHTML = head() + '<p class="pz-lead">' + T('pz.lead') + '</p>' +
+    inner.innerHTML = '<button type="button" class="gm-snd" data-snd="mini" data-game="スライドパズル"></button>' + head() + '<p class="pz-lead">' + T('pz.lead') + '</p>' +   // 音あり／音なし（sound.js・2026-12-29）
       '<div class="pz-level" role="group" aria-label="' + esc(T('pz.level')) + '">' + ['easy', 'normal'].map(function (k) { return '<button type="button" data-pz-level="' + k + '" aria-pressed="' + (lv === k) + '">' + esc(T('pz.' + k)) + '</button>'; }).join('') + '</div>' + board() +
       '<div class="pz-tools"><button type="button" class="pz-tool" data-pz-peek aria-pressed="false">' + EYE + '<span>' + esc(T('pz.peek')) + '</span></button>' +
       '<button type="button" class="pz-tool" data-pz-hint>' + BULB + '<span>' + esc(T('pz.hint')) + '</span></button>' +
       '<button type="button" class="pz-tool pz-tool-s" data-pz-solve><span>' + esc(T('pz.solve')) + '</span></button></div>';
-    draw(); peeking = false; idle();
+    draw(); peeking = false; idle(); snd('btns');
   }
   var praiseNo = 1, countN = 1;
   function resultHtml() {
@@ -162,12 +163,12 @@
     var step = a.r === e.r ? (a.c < e.c ? 1 : -1) : (a.r < e.r ? N : -N), k = empty;
     while (k !== at) { var from = k - step; order[k] = order[from]; k = from; }
     var moved = []; for (var m = at + step; m !== empty + step; m += step) moved.push(order[m]);
-    order[at] = B; empty = at; place();
+    order[at] = B; empty = at; place(); snd('slide');
     tapFx(at + step, moved);
     order.forEach(function (piece, i) {   // 正しい場所に入ったピースは、ふわっと光る
       if (piece === B) return;
       var t = inner.querySelector('.pz-t[data-piece="' + piece + '"]'); if (!t) return;
-      if (piece === i) { if (!t.dataset.home) { t.dataset.home = '1'; t.classList.remove('is-home'); void t.offsetWidth; t.classList.add('is-home'); homePop(t); } }
+      if (piece === i) { if (!t.dataset.home) { t.dataset.home = '1'; if (piece === order[at + step] || moved.indexOf(piece) >= 0) snd('home'); t.classList.remove('is-home'); void t.offsetWidth; t.classList.add('is-home'); homePop(t); } }
       else delete t.dataset.home;
     });
     inner.querySelectorAll('.pz-t.is-hint').forEach(function (t) { t.classList.remove('is-hint'); });
@@ -313,7 +314,7 @@
     var tools = inner.querySelector('.pz-tools'), lead = inner.querySelector('.pz-lead');
     if (tools) tools.style.visibility = 'hidden';
     if (lead) lead.outerHTML = '<p class="pz-yay"><span>' + esc(T('pz.yay')) + '</span></p>';
-    later(function () { celebrate(box.querySelector('.omk-box')); }, 450);
+    later(function () { celebrate(box.querySelector('.omk-box')); snd('done'); }, 450);
     later(function () {
       if (tools) tools.remove();
       inner.classList.add('is-result');

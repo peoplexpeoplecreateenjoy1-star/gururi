@@ -28,6 +28,7 @@
   if (!I18N || !host) return;
   function T(k, v) { return I18N.t(k, v); }
   var CALM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function snd(k, n) { var S = window.GURURI_SND; if (!S) return; if (k === 'btns') S.btns(); else S.play(k, n); }   // 音（sound.js。音なしなら何もしない）
   function ga(name, p) {   // まちの写真のときは、どのスポットかも（spot_name・2026-12-29）。shop_name は「まちの写真」のまま
     p = p || {}; if (p.shop_name === 'まちの写真' && cur && cur.machi && cur.spot && cur.spot.name) p.spot_name = cur.spot.name.ja;
     try { if (typeof gtag === 'function') gtag('event', name, p); } catch (e) {}
@@ -136,14 +137,14 @@
   function showPlay() {
     inner.classList.remove('is-result');
     var lv = level();
-    inner.innerHTML = '<div class="bk-top"><h2 class="bk-ttl">' + esc(T('bk.name')) + '</h2>' +
+    inner.innerHTML = '<div class="bk-top"><h2 class="bk-ttl">' + esc(T('bk.name')) + '</h2>' + '<button type="button" class="gm-snd" data-snd="mini" data-game="ブロックパズル"></button>' +   // 音あり／音なし（sound.js・2026-12-29）
       '<div class="pz-level bk-level" role="group" aria-label="' + esc(T('pz.level')) + '">' + ['easy', 'normal'].map(function (k) { return '<button type="button" data-bk-level="' + k + '" aria-pressed="' + (lv === k) + '">' + esc(T('pz.' + k)) + '</button>'; }).join('') + '</div></div>' +
       head() + '<p class="bk-msg" aria-live="polite">' + esc(T(msgK)) + '</p>' + board(false) +
       '<div class="bk-tray' + (N === 5 ? ' n5' : '') + '">' + P.map(function (p, i) { return '<button type="button" class="bk-pc' + (p.inp ? ' is-in' : '') + (sel === i ? ' is-sel' : '') + '" data-p="' + i + '" aria-pressed="' + (sel === i) + '" aria-label="' + esc(T('bk.block', { n: i + 1 })) + '"' + (p.inp ? ' disabled' : '') + '></button>'; }).join('') + '</div>' +
       '<div class="pz-tools bk-tools"><button type="button" class="pz-tool" data-bk-peek aria-pressed="' + peek + '">' + (peek ? BACK + '<span>' + esc(T('pz.back')) + '</span>' : EYE + '<span>' + esc(T('bk.peek')) + '</span>') + '</button>' +
       '<button type="button" class="pz-tool" data-bk-hint>' + BULB + '<span>' + esc(T('pz.hint')) + '</span></button>' +
       '<button type="button" class="pz-tool pz-tool-s" data-bk-solve><span>' + esc(T('pz.solve')) + '</span></button></div>';
-    fillTray();
+    fillTray(); snd('btns');
   }
   function fillTray() {   // 手もとのブロックの大きさは、いちばん大きいブロックが入る大きさにそろえる
     var b0 = $('.bk-pc'); if (!b0) return;
@@ -178,7 +179,7 @@
   function land(i, f, from) {
     var p = P[i]; busy = true; pcEl(i).classList.add('is-lift');
     glide(f, from, home(p), 260, function () {
-      f.remove(); busy = false; p.inp = true; sel = -1; msgK = 'bk.fit';
+      f.remove(); busy = false; p.inp = true; sel = -1; msgK = 'bk.fit'; snd('drop', P.filter(function (q) { return q.inp; }).length - 1);
       var all = P.every(function (q) { return q.inp; });
       showPlay(); sparkle(p);
       if (navigator.vibrate) try { navigator.vibrate(5); } catch (e) {}
@@ -186,7 +187,7 @@
     });
   }
   function goBack(i, f, from) {
-    var p = P[i]; busy = true;
+    var p = P[i]; busy = true; snd('back');
     glide(f, from, trayPos(i, p), 420, function () { f.remove(); busy = false; var b = pcEl(i); if (b) b.classList.remove('is-lift'); select(-1); say('bk.back'); idle(); });
   }
   function sparkle(p) { if (CALM) return; var h = $('.bk-hl'); if (h) h.innerHTML = '<path class="bk-lit" d="' + p.d + '"/>'; }
@@ -236,7 +237,7 @@
     var p = P[drag.i];
     if (!drag.f) {
       if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
-      drag.f = flyer(p); pcEl(drag.i).classList.add('is-lift'); var h = $('.bk-hl'); if (h) h.innerHTML = '';
+      drag.f = flyer(p); snd('pick'); pcEl(drag.i).classList.add('is-lift'); var h = $('.bk-hl'); if (h) h.innerHTML = '';
     }
     if (e.cancelable) e.preventDefault();
     drag.px = e.clientX - p.w * cell() / 2; drag.py = e.clientY - p.h * cell() / 2 - (drag.touch ? p.h * cell() / 2 + 18 : 0);
@@ -297,6 +298,7 @@
     if (h && !CALM) h.innerHTML = P.map(function (p, i) { return '<path class="bk-lit" style="animation-delay:' + (i * 90) + 'ms" d="' + p.d + '"/>'; }).join('');
     later(function () { var f = $('.bk-full'); if (f) { f.style.transitionDuration = '.9s'; f.classList.add('is-on'); } }, CALM ? 0 : 700);
     later(function () { showResult(); celebrate(box.querySelector('.omk-box')); }, CALM ? 100 : 1900);
+    later(function () { snd('done'); }, CALM ? 100 : 350);
   }
   function resultHtml() {
     return '<div class="pz-res"><p class="pz-praise">' + T('pz.praise' + praiseNo) + '</p>' +
@@ -482,7 +484,7 @@
       var lv = b.getAttribute('data-bk-level'); if (lv === level()) return;
       putLS('gururi_block_level', lv); ga('block_level', { level: lv }); begin(); return;
     }
-    if ((b = t.closest('.bk-pc'))) { if (peek || over || b.disabled) return; var i = +b.getAttribute('data-p'); var h = $('.bk-hl'); if (h) h.innerHTML = ''; select(sel === i ? -1 : i); idle(); return; }
+    if ((b = t.closest('.bk-pc'))) { if (peek || over || b.disabled) return; var i = +b.getAttribute('data-p'); var h = $('.bk-hl'); if (h) h.innerHTML = ''; if (sel !== i) snd('pick'); select(sel === i ? -1 : i); idle(); return; }
     if (t.closest('[data-bk-peek]')) { setPeek(!peek); return; }
     if (t.closest('[data-bk-peekimg]')) { if (!over) setPeek(false); return; }
     if (t.closest('[data-bk-hint]')) { hint('button'); idle(); return; }

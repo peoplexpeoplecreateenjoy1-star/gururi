@@ -1,0 +1,71 @@
+/* ぐるりのゲームの音（2026-12-29・G決定）。4つのゲーム（くもりまど・写真のしまいもの・ブロックパズル・スライドパズル）で共通。
+   依頼書：claude/ぐるりサイト開発依頼_ゲーム_しまいものとくもりまどと音_v1.md／見本：アーティファクト「無心のゲームの試作」の sound.js（音はこれが正）
+   - 録音は使わず、その場で作る音（Web Audio。木の箱・小さな鈴のような音）。
+   - はじめは「音なし」。選んだほうを端末に覚え（localStorage「gururi_sound」が '1' なら音あり）、4つのゲームで同じに。
+   - 音なしのあいだは、音のしくみ（AudioContext）を作らない・動かさない（聴いている音楽のじゃまをしない）。
+     音ありのときは navigator.audioSession.type = 'ambient'（使える端末だけ）で、ほかの音楽と重ねて鳴らす。
+   - ボタン：data-snd を付けた button（data-snd="mini" はパズル用の小さな形：スピーカーの絵と「音あり／音なし」）。data-game にゲームの名前（GA4 用）。
+     押すと切りかわり、GA4 に game_sound（state：on／off・game）。
+   - 使い方：GURURI_SND.play('drop', n) など。GURURI_SND.btns() でボタンの見た目をそろえる（ゲームの画面を描き直したあとに呼ぶ）。 */
+window.GURURI_SND = (function () {
+  'use strict';
+  var on = false, ac = null, out = null, buf = null, lastRub = 0;
+  try { on = localStorage.getItem('gururi_sound') === '1'; } catch (e) {}
+  function T(k, d) { var I = window.GURURI_I18N; return I && I.t ? I.t(k) : d; }
+  function ready() {
+    if (!on) return false;
+    if (!ac) {
+      try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {}   // iPhone：ほかの音楽と重ねて鳴らす
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      ac = new AC(); out = ac.createGain(); out.gain.value = 0.9; out.connect(ac.destination);
+      buf = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.4), ac.sampleRate);
+      var d = buf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ac.state !== 'running') ac.resume();
+    return true;
+  }
+  function env(v, t, d, a) { a = a || 0.004; var g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + d); g.connect(out); return g; }
+  function noise(f0, f1, v, d, w) {
+    var t = ac.currentTime + (w || 0), s = ac.createBufferSource(), b = ac.createBiquadFilter();
+    s.buffer = buf; b.type = 'bandpass'; b.Q.value = 0.9; b.frequency.setValueAtTime(f0, t); b.frequency.exponentialRampToValueAtTime(f1, t + d);
+    s.connect(b); b.connect(env(v, t, d, d * 0.25)); s.start(t, Math.random() * 0.1, d + 0.02);
+  }
+  function wood(f, v, w) {
+    v = v == null ? 0.13 : v; var t = ac.currentTime + (w || 0), o = ac.createOscillator();
+    o.frequency.setValueAtTime(f * 1.4, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.045);
+    o.connect(env(v, t, 0.2)); o.start(t); o.stop(t + 0.22); noise(1100, 700, v * 0.55, 0.035, w);
+  }
+  function bell(f, v, w) {
+    v = v == null ? 0.06 : v; var t = ac.currentTime + (w || 0);
+    [[1, 1, 1.3], [2.76, 0.22, 0.5]].forEach(function (k) { var o = ac.createOscillator(); o.frequency.value = f * k[0]; o.connect(env(v * k[1], t, k[2], 0.008)); o.start(t); o.stop(t + k[2] + 0.02); });
+  }
+  var N = [262, 294, 330, 392, 440];
+  var K = {
+    slide: function () { noise(1500, 650, 0.07, 0.15); wood(310, 0.1, 0.11); },   // スライドパズル：動かす
+    home: function () { bell(784, 0.045, 0.16); },                                // スライドパズル：正しい場所
+    pick: function () { wood(440, 0.045); },                                     // ブロックパズル：持つ
+    drop: function (n) { wood(N[(n || 0) % 5], 0.15); },                          // はまる・しまう（少しずつ高く）
+    back: function () { wood(190, 0.09); },                                      // 違う場所・違う箱
+    lid: function () { bell(392, 0.06); bell(523, 0.055, 0.13); },                // ふたが閉まる・ふき終わる（鈴が2つ）
+    rub: function () { var t = (window.performance && performance.now()) || Date.now(); if (t - lastRub < 75) return; lastRub = t; noise(2200, 1700, 0.022, 0.11); },   // くもりまど：さらさら
+    done: function () { [523, 659, 784, 1047].forEach(function (f, i) { bell(f, 0.06, i * 0.15); }); }   // パズルの完成（鈴がゆっくり4つ）
+  };
+  var SPK = '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>';
+  function btns() {
+    document.querySelectorAll('[data-snd]').forEach(function (b) {
+      var mini = b.getAttribute('data-snd') === 'mini', lab = T(on ? 'snd.on' : 'snd.off', on ? '音あり' : '音なし');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', T(on ? 'snd.ariaOn' : 'snd.ariaOff', lab));
+      b.innerHTML = (mini ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + SPK + (on ? '<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.7 7.7 0 0 1 0 11"/>' : '<path d="M16 10l4.5 4.5M20.5 10L16 14.5"/>') + '</svg>' : '') + '<span>' + lab + '</span>';
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('[data-snd]'); if (!b) return;
+    on = !on; try { localStorage.setItem('gururi_sound', on ? '1' : '0'); } catch (x) {}
+    btns();
+    try { if (typeof gtag === 'function') gtag('event', 'game_sound', { state: on ? 'on' : 'off', game: b.getAttribute('data-game') || '' }); } catch (x) {}
+    if (on) { if (ready()) K.drop(2); } else if (ac) ac.suspend();
+  });
+  document.addEventListener('gururi:lang', btns);
+  return { play: function (k) { var a = Array.prototype.slice.call(arguments, 1); try { if (ready() && K[k]) K[k].apply(null, a); } catch (e) {} }, btns: btns, get on() { return on; } };
+})();

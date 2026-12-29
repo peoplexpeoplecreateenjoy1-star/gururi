@@ -122,7 +122,7 @@
     }
   }
 
-  if (page === 'index') gamesCard();   // ゲームのカードの絵（2026-12-23・G）
+  if (page === 'index') gamesCard();   // ゲームのカードの絵（2026-12-23・G。2026-12-29・G：くもった窓をなでる絵）
   if (['visit', 'news', 'idobata', 'index'].indexOf(page) < 0) return;   // index：ニュースのカード（2026-12-23）
 
   /* ───── トップのニュースのカード：いちばん新しいお知らせに合わせて、写真と文が変わる（2026-12-23・G） ─────
@@ -175,10 +175,13 @@
     })();
   }
 
-  /* トップ（お店をさがす）の「ゲーム」のカード（2026-12-23・G）：ゲームに参加しているお店の写真で、スライドパズルを遊んでいるところの絵を描く。
-     G 2026-12-23 17:03：スライドパズルだけを大きく（分かりやすく）。17:06：お店はしぼらない（どのお店も同じ確率に）。
-     開くたびに、参加しているお店から同じ確率で1つ（写真はそのお店のパズルの写真から1枚）。店名の札は出さない（17:11）。
-     お店がないとき・読めないときは、はじめの絵（assets/minna/games-wide.jpg）のまま */
+  /* トップ（お店をさがす）の「ゲーム」のカード（2026-12-29・G：絵は「くもった窓をなでる」。見本「ゲームの入口の見本」のA）
+     くもった写真に、指でなでた跡が左右に走り、下の写真が見えてくる。カードがカルーセルの真ん中に来たら始め、約3秒でなで終わり、晴れたまま止まる。
+     次に真ん中へ来たとき、もう一度。見えていないあいだは動かさない。動きを減らす設定の方には、なで終わった絵を止めて出す。
+     写真の選び方：開くたびに、くもりまどに参加しているお店から同じ確率で1軒、その中から1枚（GURURI_SHOPS.puzzle('くもりまど')）。
+     お店が0軒ならまちの写真。読めないときは、はじめの絵（assets/minna/games-wide.jpg）のまま。店名の札は出さない。
+     カードの中では、なでて遊べるようにはしない（カルーセルのスワイプとぶつかるため）。押すと、いまどおり games.html へ */
+  var WIPE_D = 'M70 120C230 64 380 78 578 108C470 172 250 160 76 222C240 226 420 196 580 244C430 300 250 290 130 304';
   function gamesCard() {
     var cards = Array.prototype.slice.call(document.querySelectorAll('.mn-c[data-mn="games"]'));
     if (!cards.length || !document.createElement('canvas').getContext) return;
@@ -186,46 +189,53 @@
     (function wait() {
       var api = window.GURURI_SHOPS;
       if (!(api && api.puzzle)) { if (++tries < 60) setTimeout(wait, 150); return; }
-      var shops = api.puzzle('スライドパズル'); if (!shops.length) return;   // 絵はスライドパズルなので、スライドパズルに出るお店から
-      var o = shops[Math.floor(Math.random() * shops.length)], src = o.photos[Math.floor(Math.random() * o.photos.length)];
-      var im = new Image();
-      im.onload = function () {
-        var fonts = Promise.resolve();
-        fonts.then(function () {
-          var url = ''; try { url = drawGames(im, o.name); } catch (e) { return; }
-          if (!url) return;
-          cards.forEach(function (c) { var img = c.querySelector('.mn-pic img'); if (img) { img.src = url; img.removeAttribute('srcset'); } });
-        });
+      var shops = api.puzzle('くもりまど');
+      var go = function (src) {
+        if (!src) return;
+        var im = new Image();
+        im.onload = function () { var fog = ''; try { fog = fogOf(im); } catch (e) { return; } if (fog) paint(cards, src, fog); };
+        im.src = src;
       };
-      im.src = src;
+      if (shops.length) { var o = shops[Math.floor(Math.random() * shops.length)]; return go(o.photos[Math.floor(Math.random() * o.photos.length)]); }
+      if (api.machi) api.machi().then(function (l) { if (l && l.length) go(l[Math.floor(Math.random() * l.length)].photo); });
     })();
   }
-  function drawGames(im, name) {
-    var W = 1280, H = 800, c = document.createElement('canvas'); c.width = W; c.height = H;
-    var x = c.getContext('2d'), F = '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif';
-    var m = Math.min(im.naturalWidth, im.naturalHeight), sx = (im.naturalWidth - m) / 2, sy = (im.naturalHeight - m) / 2;   // 写真の真ん中を正方形に
-    var rr = function (X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
-    var shadow = function (on) { x.shadowColor = on ? 'rgba(58,42,36,.24)' : 'transparent'; x.shadowBlur = on ? 34 : 0; x.shadowOffsetY = on ? 14 : 0; };
-    // 背景：その写真をぼかして淡く敷き、上に生成りをうっすら（写真の色が背景にも出る）
-    x.save(); x.filter = 'blur(28px)'; x.drawImage(im, sx, sy, m, m, -80, -280, W + 160, W + 160); x.restore();
-    x.fillStyle = 'rgba(247,242,234,.55)'; x.fillRect(0, 0, W, H);
-    // 真ん中に、スライドパズルの盤（3×3。2枚はまだ入れかわったまま、右下の空きへ1枚が金色のふちですべる途中）
-    var S = 600, g = 11, pad = 16, t = (S - pad * 2 - g * 2) / 3;
-    x.save(); x.translate(W / 2, H / 2 + 16); x.rotate(-.035); x.translate(-S / 2, -S / 2);
-    shadow(true); x.fillStyle = '#fff'; rr(0, 0, S, S, 46); x.fill(); shadow(false);
-    var at = function (k) { return pad + k * (t + g); };
-    var tile = function (p, slot, ox, lift) {
-      var cx = at(slot % 3) + (ox || 0), cy = at(Math.floor(slot / 3));
-      x.save(); if (lift) { shadow(true); x.fillStyle = '#fff'; rr(cx, cy, t, t, 18); x.fill(); shadow(false); }
-      rr(cx, cy, t, t, 18); x.clip(); x.drawImage(im, sx + m * (p % 3) / 3, sy + m * Math.floor(p / 3) / 3, m / 3, m / 3, cx, cy, t, t); x.restore();
-      if (lift) { x.save(); x.strokeStyle = '#F2B84B'; x.lineWidth = 7; rr(cx, cy, t, t, 18); x.stroke(); x.restore(); }
-    };
-    [0, 1, 2, 4, 3, 5, 6].forEach(function (p, slot) { tile(p, slot); });
-    x.save(); x.setLineDash([18, 13]); x.lineWidth = 6; x.strokeStyle = '#A8C99A'; rr(at(2) + 4, at(2) + 4, t - 8, t - 8, 18); x.stroke(); x.restore();   // 空き
-    tile(7, 7, t * .42, true);   // すべっている途中のピース
-    x.restore();
-    // 店名の札は出さない（G 2026-12-23 17:11：入口のカードは写真と盤だけで。店名はゲームの中で出る）
-    return c.toDataURL('image/jpeg', .86);
+  function fogOf(im) {   // くもった窓：写真を小さく描いてから広げ（ぼかし）、生成りをうっすら重ねて、しずくを散らす（640×400）
+    var W = 640, H = 400, c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d'), iw = im.naturalWidth, ih = im.naturalHeight, r = W / H, sw = iw, sh = ih;
+    if (iw / ih > r) sw = ih * r; else sh = iw / r;
+    var t = document.createElement('canvas'); t.width = 24; t.height = 15;
+    t.getContext('2d').drawImage(im, (iw - sw) / 2, (ih - sh) / 2, sw, sh, 0, 0, 24, 15);
+    x.imageSmoothingQuality = 'high'; x.drawImage(t, 0, 0, W, H);
+    x.fillStyle = 'rgba(243,240,235,.62)'; x.fillRect(0, 0, W, H);
+    for (var i = 0; i < 110; i++) {
+      var X = Math.random() * W, Y = Math.random() * H, R = 1 + Math.random() * 3.2;
+      x.fillStyle = 'rgba(255,255,255,.6)'; x.beginPath(); x.arc(X, Y, R, 0, 7); x.fill();
+      x.fillStyle = 'rgba(120,125,130,.2)'; x.beginPath(); x.arc(X, Y + R * .4, R * .8, 0, 3.14); x.fill();
+    }
+    return c.toDataURL('image/jpeg', .82);
+  }
+  var wipeUid = 0;
+  function paint(cards, src, fog) {
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var row = document.getElementById('mn-row');
+    cards.forEach(function (c) {   // 写しのカードも同じ絵に
+      var pic = c.querySelector('.mn-pic'), img = pic && pic.querySelector('img'); if (!img) return;
+      var id = 'mnw' + (++wipeUid);
+      var svg = '<svg class="mn-fog' + (still ? ' is-done' : '') + '" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
+        '<filter id="' + id + 'f" filterUnits="userSpaceOnUse" x="-60" y="-60" width="760" height="600"><feGaussianBlur stdDeviation="5"/></filter>' +
+        '<mask id="' + id + 'm" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="400"><rect width="640" height="400" fill="#fff"/><path class="mn-wipe" pathLength="100" d="' + WIPE_D + '" fill="none" stroke="#000" stroke-width="92" stroke-linecap="round" stroke-linejoin="round" filter="url(#' + id + 'f)"/></mask></defs>' +
+        '<image href="' + esc(src) + '" width="640" height="400" preserveAspectRatio="xMidYMid slice"/>' +
+        '<image href="' + fog + '" width="640" height="400" preserveAspectRatio="xMidYMid slice" mask="url(#' + id + 'm)"/></svg>';
+      img.insertAdjacentHTML('afterend', svg); img.style.visibility = 'hidden';
+    });
+    if (still) return;
+    var play = function (svg) { svg.classList.remove('is-wiping'); void svg.getBoundingClientRect(); svg.classList.add('is-wiping'); };
+    if (!('IntersectionObserver' in window)) { document.querySelectorAll('.mn-fog').forEach(play); return; }
+    var io = new IntersectionObserver(function (es) {   // 真ん中に来たら（カードの8割以上が見えたら）なで始める。外れたら、くもった絵に戻しておく
+      es.forEach(function (e) { var svg = e.target.querySelector('.mn-fog'); if (!svg) return; if (e.intersectionRatio >= .8) { if (!svg.classList.contains('is-wiping')) play(svg); } else if (e.intersectionRatio < .2) svg.classList.remove('is-wiping'); });
+    }, { root: row && row.scrollWidth > row.clientWidth + 4 ? row : null, threshold: [0, .2, .8] });
+    cards.forEach(function (c) { io.observe(c); });
   }
 
   /* ───── データ ───── */
