@@ -1,3 +1,61 @@
 {
- "spots": []
+ "spots": [
+  {
+   "id": "MC-20261229-192918-1",
+   "photo": "MC-20261229-192918-1.jpg",
+   "name": {
+    "ja": "ひばりヶ丘駅の南口・北口の駅前",
+    "en": "Around Hibarigaoka Station (South and North Exits)",
+    "ko": "히바리가오카역 남쪽 출구·북쪽 출구 앞",
+    "zh": "雲雀丘站南口・北口站前"
+   },
+   "desc": {
+    "ja": "西武池袋線の駅。1959年、近くにひばりが丘団地ができたのをきっかけに、田無町駅から今の名前に変わりました。北口には、地域に根づいた小さなお店が集まる商店街が広がっています。",
+    "en": "This is a station on the Seibu Ikebukuro Line. In 1959, the station changed its name from Tanashi-machi Station to its current name when the Hibarigaoka housing complex was built nearby. To the north of the station lies a shopping street filled with small, locally-rooted shops.",
+    "ko": "세이부 이케부쿠로선의 역입니다. 1959년, 근처에 히바리가오카 단지가 생긴 것을 계기로 다나시마치역에서 지금의 이름으로 바뀌었습니다. 북쪽 출구에는 지역에 뿌리내린 작은 가게들이 모인 상점가가 펼쳐져 있습니다.",
+    "zh": "這是西武池袋線上的一個車站。 1959年，由於附近的雲雀丘住宅區建成，車站名稱由田無町站改為現名。車站北側是一條遍佈小型本地特色店舖的商業街。"
+   },
+   "city": "西東京市",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%B2%E3%81%B0%E3%82%8A%E3%83%B6%E4%B8%98%E9%A7%85%E3%81%AE%E5%8D%97%E5%8F%A3%E3%83%BB%E5%8C%97%E5%8F%A3%E3%81%AE%E9%A7%85%E5%89%8D%20%E8%A5%BF%E6%9D%B1%E4%BA%AC%E5%B8%82",
+   "page": ""
+  },
+  {
+   "id": "MC-20261229-192918-2",
+   "photo": "MC-20261229-192918-2.jpg",
+   "name": {
+    "ja": "ひばりヶ丘駅の南口・北口の駅前",
+    "en": "Around Hibarigaoka Station (South and North Exits)",
+    "ko": "히바리가오카역 남쪽 출구·북쪽 출구 앞",
+    "zh": "雲雀丘站南口・北口站前"
+   },
+   "desc": {
+    "ja": "西武池袋線の駅。1959年、近くにひばりが丘団地ができたのをきっかけに、田無町駅から今の名前に変わりました。北口には、地域に根づいた小さなお店が集まる商店街が広がっています。",
+    "en": "This is a station on the Seibu Ikebukuro Line. In 1959, the station changed its name from Tanashi-machi Station to its current name when the Hibarigaoka housing complex was built nearby. To the north of the station lies a shopping street filled with small, locally-rooted shops.",
+    "ko": "세이부 이케부쿠로선의 역입니다. 1959년, 근처에 히바리가오카 단지가 생긴 것을 계기로 다나시마치역에서 지금의 이름으로 바뀌었습니다. 북쪽 출구에는 지역에 뿌리내린 작은 가게들이 모인 상점가가 펼쳐져 있습니다.",
+    "zh": "這是西武池袋線上的一個車站。 1959年，由於附近的雲雀丘住宅區建成，車站名稱由田無町站改為現名。車站北側是一條遍佈小型本地特色店舖的商業街。"
+   },
+   "city": "西東京市",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%B2%E3%81%B0%E3%82%8A%E3%83%B6%E4%B8%98%E9%A7%85%E3%81%AE%E5%8D%97%E5%8F%A3%E3%83%BB%E5%8C%97%E5%8F%A3%E3%81%AE%E9%A7%85%E5%89%8D%20%E8%A5%BF%E6%9D%B1%E4%BA%AC%E5%B8%82",
+   "page": ""
+  },
+  {
+   "id": "MC-20261229-192918-3",
+   "photo": "MC-20261229-192918-3.jpg",
+   "name": {
+    "ja": "ひばりヶ丘駅の南口・北口の駅前",
+    "en": "Around Hibarigaoka Station (South and North Exits)",
+    "ko": "히바리가오카역 남쪽 출구·북쪽 출구 앞",
+    "zh": "雲雀丘站南口・北口站前"
+   },
+   "desc": {
+    "ja": "西武池袋線の駅。1959年、近くにひばりが丘団地ができたのをきっかけに、田無町駅から今の名前に変わりました。北口には、地域に根づいた小さなお店が集まる商店街が広がっています。",
+    "en": "This is a station on the Seibu Ikebukuro Line. In 1959, the station changed its name from Tanashi-machi Station to its current name when the Hibarigaoka housing complex was built nearby. To the north of the station lies a shopping street filled with small, locally-rooted shops.",
+    "ko": "세이부 이케부쿠로선의 역입니다. 1959년, 근처에 히바리가오카 단지가 생긴 것을 계기로 다나시마치역에서 지금의 이름으로 바뀌었습니다. 북쪽 출구에는 지역에 뿌리내린 작은 가게들이 모인 상점가가 펼쳐져 있습니다.",
+    "zh": "這是西武池袋線上的一個車站。 1959年，由於附近的雲雀丘住宅區建成，車站名稱由田無町站改為現名。車站北側是一條遍佈小型本地特色店舖的商業街。"
+   },
+   "city": "西東京市",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%B2%E3%81%B0%E3%82%8A%E3%83%B6%E4%B8%98%E9%A7%85%E3%81%AE%E5%8D%97%E5%8F%A3%E3%83%BB%E5%8C%97%E5%8F%A3%E3%81%AE%E9%A7%85%E5%89%8D%20%E8%A5%BF%E6%9D%B1%E4%BA%AC%E5%B8%82",
+   "page": ""
+  }
+ ]
 }
