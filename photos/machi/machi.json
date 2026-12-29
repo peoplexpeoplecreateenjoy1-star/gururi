@@ -94,6 +94,63 @@
    "city": "西東京市",
    "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%B2%E3%81%B0%E3%82%8A%E3%83%B6%E4%B8%98%E9%A7%85%E3%81%AE%E5%8D%97%E5%8F%A3%E3%83%BB%E5%8C%97%E5%8F%A3%E3%81%AE%E9%A7%85%E5%89%8D%20%E8%A5%BF%E6%9D%B1%E4%BA%AC%E5%B8%82",
    "page": ""
+  },
+  {
+   "id": "MC-20261229-193119-1",
+   "photo": "MC-20261229-193119-1.jpg",
+   "name": {
+    "ja": "谷戸イチョウ公園",
+    "en": "Yato Ginkgo Park",
+    "ko": "야토 은행나무 공원",
+    "zh": "谷戶銀杏公園"
+   },
+   "desc": {
+    "ja": "西東京市谷戸町にある市立の公園。サクラやケヤキ、サツキやツツジが季節ごとに楽しめます。秋には、名前のとおりイチョウが色づきます。",
+    "en": "This is a municipal park located in Yatocho, Nishitokyo City. You can enjoy cherry blossoms, zelkova trees, azaleas, and rhododendrons in each season. In autumn, as the name suggests, the ginkgo trees change color.",
+    "ko": "니시도쿄시 야토초에 있는 시립 공원입니다. 벚나무와 느티나무, 영산홍과 철쭉을 계절마다 즐길 수 있습니다. 가을에는 이름처럼 은행나무가 물듭니다.",
+    "zh": "位於西東京市谷戶町的市立公園。四季可欣賞櫻花、櫸樹、皋月杜鵑與杜鵑花。秋天時，正如其名，銀杏會轉黃。"
+   },
+   "city": "西東京市",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E8%B0%B7%E6%88%B8%E3%82%A4%E3%83%81%E3%83%A7%E3%82%A6%E5%85%AC%E5%9C%92%20%E8%A5%BF%E6%9D%B1%E4%BA%AC%E5%B8%82",
+   "page": ""
+  },
+  {
+   "id": "MC-20261229-193119-2",
+   "photo": "MC-20261229-193119-2.jpg",
+   "name": {
+    "ja": "谷戸イチョウ公園",
+    "en": "Yato Ginkgo Park",
+    "ko": "야토 은행나무 공원",
+    "zh": "谷戶銀杏公園"
+   },
+   "desc": {
+    "ja": "西東京市谷戸町にある市立の公園。サクラやケヤキ、サツキやツツジが季節ごとに楽しめます。秋には、名前のとおりイチョウが色づきます。",
+    "en": "This is a municipal park located in Yatocho, Nishitokyo City. You can enjoy cherry blossoms, zelkova trees, azaleas, and rhododendrons in each season. In autumn, as the name suggests, the ginkgo trees change color.",
+    "ko": "니시도쿄시 야토초에 있는 시립 공원입니다. 벚나무와 느티나무, 영산홍과 철쭉을 계절마다 즐길 수 있습니다. 가을에는 이름처럼 은행나무가 물듭니다.",
+    "zh": "位於西東京市谷戶町的市立公園。四季可欣賞櫻花、櫸樹、皋月杜鵑與杜鵑花。秋天時，正如其名，銀杏會轉黃。"
+   },
+   "city": "西東京市",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E8%B0%B7%E6%88%B8%E3%82%A4%E3%83%81%E3%83%A7%E3%82%A6%E5%85%AC%E5%9C%92%20%E8%A5%BF%E6%9D%B1%E4%BA%AC%E5%B8%82",
+   "page": ""
+  },
+  {
+   "id": "MC-20261229-193119-3",
+   "photo": "MC-20261229-193119-3.jpg",
+   "name": {
+    "ja": "谷戸イチョウ公園",
+    "en": "Yato Ginkgo Park",
+    "ko": "야토 은행나무 공원",
+    "zh": "谷戶銀杏公園"
+   },
+   "desc": {
+    "ja": "西東京市谷戸町にある市立の公園。サクラやケヤキ、サツキやツツジが季節ごとに楽しめます。秋には、名前のとおりイチョウが色づきます。",
+    "en": "This is a municipal park located in Yatocho, Nishitokyo City. You can enjoy cherry blossoms, zelkova trees, azaleas, and rhododendrons in each season. In autumn, as the name suggests, the ginkgo trees change color.",
+    "ko": "니시도쿄시 야토초에 있는 시립 공원입니다. 벚나무와 느티나무, 영산홍과 철쭉을 계절마다 즐길 수 있습니다. 가을에는 이름처럼 은행나무가 물듭니다.",
+    "zh": "位於西東京市谷戶町的市立公園。四季可欣賞櫻花、櫸樹、皋月杜鵑與杜鵑花。秋天時，正如其名，銀杏會轉黃。"
+   },
+   "city": "西東京市",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E8%B0%B7%E6%88%B8%E3%82%A4%E3%83%81%E3%83%A7%E3%82%A6%E5%85%AC%E5%9C%92%20%E8%A5%BF%E6%9D%B1%E4%BA%AC%E5%B8%82",
+   "page": ""
   }
  ]
 }
