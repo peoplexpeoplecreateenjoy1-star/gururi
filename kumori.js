@@ -58,7 +58,7 @@
   host.innerHTML = ''; host.appendChild(box);
   box.innerHTML = '<div class="omk-box" role="region" aria-label="' + esc(T('km.name')) + '"><div class="omk-in"></div></div>';
   var inner = box.querySelector('.omk-in');
-  var cur = null, cv = null, cx = null, grid = null, clean = false, lastP = null, wp = null, img = null;
+  var cur = null, cv = null, cx = null, grid = null, clean = false, lastP = null, lastT = 0, wp = null, img = null;
   var GX = 16, GY = 20, W = 560, H = 700;
 
   function shell(body) {
@@ -104,12 +104,13 @@
         if (u >= 0 && v >= 0 && u < GX && v < GY && Math.hypot((u + 0.5) * 35 - X, (v + 0.5) * 35 - Y) < R * 0.8) grid[v * GX + u] = 1;
       }
     }
-    if (d > 3) snd('rub');
+    var now = e.timeStamp || Date.now(), dt = lastT ? Math.max(8, now - lastT) : 16; lastT = now;
+    if (d > 1.5) snd('rub', (d / k) / dt / 1.1);   // 指の速さ（画面の上で1ミリ秒に何px）で、さらさらの大きさが変わる
     lastP = [x, y];
     if (cleared() > GX * GY * 0.8) done('play');
   }
   function done(method) {   // 残りのくもりは、ゆっくり消えて、名前が静かに出る
-    if (clean) return; clean = true;
+    if (clean) return; clean = true; snd('rubEnd');
     cv.style.transition = CALM ? 'none' : 'opacity 1.4s'; cv.style.opacity = 0; cv.style.pointerEvents = 'none';
     snd('lid');
     ga('kumori_clear', { shop_name: gaName(cur), method: method });
@@ -128,7 +129,7 @@
   function bind() {
     cv.addEventListener('pointerdown', function (e) { if (clean) return; wp = e.pointerId; lastP = null; try { cv.setPointerCapture(wp); } catch (x) {} rub(e); e.preventDefault(); });
     cv.addEventListener('pointermove', function (e) { if (e.pointerId !== wp) return; (e.getCoalescedEvents ? e.getCoalescedEvents() : []).concat([e]).forEach(rub); });
-    var up = function () { wp = null; lastP = null; };
+    var up = function () { wp = null; lastP = null; lastT = 0; snd('rubEnd'); };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   }
 

@@ -9,7 +9,7 @@
    - 使い方：GURURI_SND.play('drop', n) など。GURURI_SND.btns() でボタンの見た目をそろえる（ゲームの画面を描き直したあとに呼ぶ）。 */
 window.GURURI_SND = (function () {
   'use strict';
-  var on = false, ac = null, out = null, buf = null, lastRub = 0;
+  var on = false, ac = null, out = null, buf = null;
   try { on = localStorage.getItem('gururi_sound') === '1'; } catch (e) {}
   function T(k, d) { var I = window.GURURI_I18N; return I && I.t ? I.t(k) : d; }
   function ready() {
@@ -39,6 +39,44 @@ window.GURURI_SND = (function () {
     v = v == null ? 0.06 : v; var t = ac.currentTime + (w || 0);
     [[1, 1, 1.3], [2.76, 0.22, 0.5]].forEach(function (k) { var o = ac.createOscillator(); o.frequency.value = f * k[0]; o.connect(env(v * k[1], t, k[2], 0.008)); o.start(t); o.stop(t + k[2] + 0.02); });
   }
+  /* くもりまどの「さらさら」（2026-12-30・G：見本の音は、短いザッという音が75ミリ秒ごとに重なり「ジジジ」と聞こえたため作り直し）。
+     ・やわらかい雑音（高い音を抑えた、布でガラスをなでるような音）を1本だけ流し続け、指が動く速さに合わせて、音の大きさをなめらかに上げ下げする。
+     ・同じ音のくり返しに聞こえないよう、雑音は2秒分作り、少しずつ音色をゆらす。指を止めると、すっと消える。 */
+  var rub = null, rubT = 0;
+  function rubBuf() {
+    var n = Math.floor(ac.sampleRate * 2), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;   // ピンクノイズ（高い音ほど小さい雑音）
+    for (var i = 0; i < n; i++) {
+      var w = Math.random() * 2 - 1;
+      b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852;
+      b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898;
+      d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11; b6 = w * 0.115926;
+    }
+    var f = Math.floor(ac.sampleRate * 0.05);   // つなぎ目で「プツッ」と鳴らないよう、はじめと終わりをなめらかに
+    for (var j = 0; j < f; j++) { var k = j / f; d[n - f + j] = d[n - f + j] * (1 - k) + d[j] * k; }
+    return b;
+  }
+  function rubOn(v) {
+    v = Math.max(0, Math.min(1, v == null ? 0.5 : v));
+    var t = ac.currentTime;
+    if (!rub) {
+      var s = ac.createBufferSource(), hp = ac.createBiquadFilter(), lp = ac.createBiquadFilter(), g = ac.createGain();
+      s.buffer = rubBuf(); s.loop = true; s.loopEnd = s.buffer.duration - 0.05;
+      hp.type = 'highpass'; hp.frequency.value = 380; hp.Q.value = 0.5;
+      lp.type = 'lowpass'; lp.frequency.value = 2200; lp.Q.value = 0.4;
+      g.gain.value = 0.0001; s.connect(hp); hp.connect(lp); lp.connect(g); g.connect(out);
+      s.start(t, Math.random() * 1.5);
+      rub = { s: s, lp: lp, g: g };
+    }
+    rub.g.gain.cancelScheduledValues(t); rub.g.gain.setTargetAtTime(0.04 + 0.1 * v, t, 0.035);
+    rub.lp.frequency.setTargetAtTime(1500 + 1400 * v, t, 0.06);   // 速くなでると、少し明るく
+    clearTimeout(rubT); rubT = setTimeout(rubOff, 110);
+  }
+  function rubOff() {
+    clearTimeout(rubT); if (!rub || !ac) return;
+    var r = rub, t = ac.currentTime; r.g.gain.cancelScheduledValues(t); r.g.gain.setTargetAtTime(0.0001, t, 0.07);
+    rubT = setTimeout(function () { if (rub === r) { try { r.s.stop(); } catch (e) {} rub = null; } }, 1500);   // しばらく動かなければ止める
+  }
   var N = [262, 294, 330, 392, 440];
   var K = {
     slide: function () { noise(1500, 650, 0.07, 0.15); wood(310, 0.1, 0.11); },   // スライドパズル：動かす
@@ -47,7 +85,8 @@ window.GURURI_SND = (function () {
     drop: function (n) { wood(N[(n || 0) % 5], 0.15); },                          // はまる・しまう（少しずつ高く）
     back: function () { wood(190, 0.09); },                                      // 違う場所・違う箱
     lid: function () { bell(392, 0.06); bell(523, 0.055, 0.13); },                // ふたが閉まる・ふき終わる（鈴が2つ）
-    rub: function () { var t = (window.performance && performance.now()) || Date.now(); if (t - lastRub < 75) return; lastRub = t; noise(2200, 1700, 0.022, 0.11); },   // くもりまど：さらさら
+    rub: function (v) { rubOn(v); },                                              // くもりまど：さらさら（指の速さに合わせて、つながった音）
+    rubEnd: function () { rubOff(); },                                           // くもりまど：指を離した
     done: function () { [523, 659, 784, 1047].forEach(function (f, i) { bell(f, 0.06, i * 0.15); }); }   // パズルの完成（鈴がゆっくり4つ）
   };
   var SPK = '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>';
@@ -64,7 +103,7 @@ window.GURURI_SND = (function () {
     on = !on; try { localStorage.setItem('gururi_sound', on ? '1' : '0'); } catch (x) {}
     btns();
     try { if (typeof gtag === 'function') gtag('event', 'game_sound', { state: on ? 'on' : 'off', game: b.getAttribute('data-game') || '' }); } catch (x) {}
-    if (on) { if (ready()) K.drop(2); } else if (ac) ac.suspend();
+    if (on) { if (ready()) K.drop(2); } else if (ac) { rubOff(); ac.suspend(); }
   });
   document.addEventListener('gururi:lang', btns);
   return { play: function (k) { var a = Array.prototype.slice.call(arguments, 1); try { if (ready() && K[k]) K[k].apply(null, a); } catch (e) {} }, btns: btns, get on() { return on; } };
