@@ -151,13 +151,35 @@
   var opened = false;
   function open() { if (opened || !api()) return; opened = true; box.hidden = false; start(); ga('kumori_open', {}); }
 
+  /* 2026-12-30・G「なでて晴らしたときだけ、お店のカードを見る・つぎの窓へが1回目のタップで反応しない」：
+     iPhone の Safari が、なでたあとの最初のタップの click を出さないことがあるので、指でのタップは、
+     同じボタンの上で指を置いて離したとき（touchend）に動かす。そのあとに click が来ても、2回は動かさない */
+  var tapDown = null, tapAt = 0;
+  var TAP_SEL = '[data-km-next],[data-km-go],[data-km-spot]';
+  inner.addEventListener('touchstart', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest(TAP_SEL) : null, t = e.touches[0];
+    tapDown = b && e.touches.length === 1 ? { b: b, x: t.clientX, y: t.clientY } : null;
+  }, { passive: true });
+  inner.addEventListener('touchend', function (e) {
+    var d = tapDown; tapDown = null; if (!d) return;
+    var t = e.changedTouches[0], el = document.elementFromPoint(t.clientX, t.clientY);
+    var b = el && el.closest ? el.closest(TAP_SEL) : null;
+    if (b !== d.b || Math.abs(t.clientX - d.x) > 12 || Math.abs(t.clientY - d.y) > 12) return;   // 指がずれたとき（スクロールなど）は押さない
+    e.preventDefault();   // このあとの click は出さない（開いた窓の外側に当たって、すぐ閉じないように）
+    tapAt = Date.now(); act(b);
+  }, { passive: false });
+  inner.addEventListener('touchcancel', function () { tapDown = null; });
   inner.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    if (Date.now() - tapAt < 800) return;   // すぐ上の touchend で、もう動かした
+    act(t);
+  });
+  function act(t) {
     if (t.closest('[data-km-wipe]')) { done('button'); return; }
     if (t.closest('[data-km-next]')) { ga('kumori_next', { shop_name: gaName(cur) }); start(); return; }
     if (t.closest('[data-km-spot]')) { ga('kumori_card', { shop_name: gaName(cur) }); api().spotOpen(cur, 'kumori'); return; }
     if (t.closest('[data-km-go]')) { ga('kumori_card', { shop_name: gaName(cur) }); if (api().cardOpen) api().cardOpen(cur.i, 'game', cur.photo); else api().go(cur.i); }   // 2026-12-30・G：お店のカードは、その場に窓で
-  });
+  }
   document.addEventListener('gururi:lang', function () {
     var r = box.querySelector('.omk-box'); if (r) r.setAttribute('aria-label', T('km.name'));
     if (!cur || !img) return;
