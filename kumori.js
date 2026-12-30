@@ -58,7 +58,7 @@
   host.innerHTML = ''; host.appendChild(box);
   box.innerHTML = '<div class="omk-box" role="region" aria-label="' + esc(T('km.name')) + '"><div class="omk-in"></div></div>';
   var inner = box.querySelector('.omk-in');
-  var cur = null, cv = null, cx = null, grid = null, clean = false, lastP = null, lastT = 0, wp = null, img = null;
+  var cur = null, cv = null, cx = null, grid = null, clean = false, lastP = null, lastT = 0, wp = null, img = null, pendingOff = false;
   var GX = 16, GY = 20, W = 560, H = 700;
 
   function shell(body) {
@@ -88,7 +88,7 @@
       cx.fillStyle = 'rgba(255,255,255,.6)'; cx.beginPath(); cx.arc(x, y, rr, 0, 7); cx.fill();
       cx.fillStyle = 'rgba(120,125,130,.22)'; cx.beginPath(); cx.arc(x, y + rr * 0.4, rr * 0.8, 0, 3.14); cx.fill();
     }
-    cv.style.opacity = 1; cv.style.pointerEvents = 'auto';
+    cv.style.opacity = 1; cv.style.pointerEvents = 'auto'; pendingOff = false;
   }
   function cleared() { return Object.keys(grid).length; }
   function rub(e) {
@@ -111,7 +111,12 @@
   }
   function done(method) {   // 残りのくもりは、ゆっくり消えて、名前が静かに出る
     if (clean) return; clean = true; snd('rubEnd');
-    cv.style.transition = CALM ? 'none' : 'opacity 1.4s'; cv.style.opacity = 0; cv.style.pointerEvents = 'none';
+    // 2026-12-30・G「お店のカードを見るが、1回目のタップで反応しないことが多い」：なでている指が触れたまま晴れると、
+    //   窓（canvas）が指をつかんだまま（pointer capture）指を受けなくなり、指が離れたことが届かないまま、
+    //   iPhone の Safari が次の1回のタップを、その続きとして扱うことがある。窓が指を受けるのをやめるのは、指が離れてからにする
+    //   （離れるまでは、なでても何も起きない：clean で止まる）
+    cv.style.transition = CALM ? 'none' : 'opacity 1.4s'; cv.style.opacity = 0;
+    if (wp === null) cv.style.pointerEvents = 'none'; else pendingOff = true;
     snd('lid');
     ga('kumori_clear', { shop_name: gaName(cur), method: method });
     var wipeW = inner.querySelector('.km-wipe-w'); if (wipeW) wipeW.hidden = true;
@@ -129,8 +134,8 @@
   function bind() {
     cv.addEventListener('pointerdown', function (e) { if (clean) return; wp = e.pointerId; lastP = null; try { cv.setPointerCapture(wp); } catch (x) {} rub(e); e.preventDefault(); });
     cv.addEventListener('pointermove', function (e) { if (e.pointerId !== wp) return; (e.getCoalescedEvents ? e.getCoalescedEvents() : []).concat([e]).forEach(rub); });
-    var up = function () { wp = null; lastP = null; lastT = 0; snd('rubEnd'); };
-    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    var up = function () { wp = null; lastP = null; lastT = 0; snd('rubEnd'); if (pendingOff) { pendingOff = false; cv.style.pointerEvents = 'none'; } };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', function () { if (wp !== null) up(); });
   }
 
   function start() {

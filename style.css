@@ -1935,3 +1935,5 @@ html.cw-lock .cp-overlay{z-index:2100}
 html.cw-lock .sh-overlay{z-index:2150}
 html.cw-lock .toast{z-index:2200}
 @media (max-width:420px){.cw-ov{padding:8px}.cw-card{max-height:calc(100dvh - 16px)}}
+/* ゲームのボタン：iPhone で、1回のタップですぐ押せるように（2026-12-30） */
+.km-acts button,.km-wipe,.omk-btn,.sm-restb,.gm-snd{touch-action:manipulation}
