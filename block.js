@@ -497,7 +497,7 @@
     if (t.closest('[data-bk-kini]')) { ga('block_kininaru', { shop_name: gaName(cur) }); return; }   // 気になるの切りかえは app.js の仕組みで（カードのハートと連動）
     if (t.closest('[data-bk-spot]')) { api().spotOpen(cur, 'block'); return; }   // まちの写真：このスポットをくわしく（2026-12-29）
     if (t.closest('[data-bk-shops]')) { ga('block_card', { shop_name: gaName(cur) }); return; }
-    if (t.closest('[data-bk-go]')) { ga('block_card', { shop_name: gaName(cur) }); api().go(cur.i); }
+    if (t.closest('[data-bk-go]')) { ga('block_card', { shop_name: gaName(cur) }); if (api().cardOpen) api().cardOpen(cur.i, 'game', cur.photo); else api().go(cur.i); }   // 2026-12-30・G：お店のカードは、その場に窓で
   });
   inner.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && sel >= 0) { select(-1); var b = pcEl(0); if (b) b.focus(); }

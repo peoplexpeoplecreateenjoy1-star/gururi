@@ -1918,3 +1918,20 @@ html[lang="ja"] .pl-use{word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:360px){.pz:not(.bk) .omk-in>.gm-snd~.omk-ttl{font-size:19px;padding-left:46px;padding-right:46px}}
 .sm-top .km-ttl{word-break:keep-all;overflow-wrap:anywhere}
 .km-lead,.sm-lead{word-break:keep-all;overflow-wrap:anywhere}
+
+/* お店のカードの窓（2026-12-30・G：ゲーム・おみくじの「お店のカードを見る」。「お店をさがす」と同じカードを、その場に窓で） */
+html.cw-lock,html.cw-lock body{overflow:hidden}
+.cw-ov{z-index:2050;padding:12px;align-items:center;overscroll-behavior:contain}
+.cw-card{position:relative;width:min(440px,100%);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#FFFEFB;border-radius:22px;box-shadow:0 12px 40px rgba(58,42,36,.28);outline:none}
+.cw-card .cw-x{position:sticky;top:10px;display:block;margin:10px 10px -54px auto;width:44px;height:44px;font-size:26px;z-index:5}
+.cw-body .card{border-radius:22px 22px 0 0;box-shadow:none}
+.cw-body .card.is-target{animation:none}
+.cw-foot{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 18px calc(18px + env(safe-area-inset-bottom));text-align:center}
+.cw-foot .cw-back{width:100%;max-width:320px;margin:0}
+.cw-prev{min-height:44px;border:0;background:none;color:var(--terra-dk);font:700 14px var(--maru);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0 8px}
+.cw-prev[hidden]{display:none}
+.cw-more{display:inline-flex;align-items:center;min-height:44px;color:var(--sub);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+html.cw-lock .cp-overlay{z-index:2100}
+html.cw-lock .sh-overlay{z-index:2150}
+html.cw-lock .toast{z-index:2200}
+@media (max-width:420px){.cw-ov{padding:8px}.cw-card{max-height:calc(100dvh - 16px)}}

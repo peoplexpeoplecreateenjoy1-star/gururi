@@ -196,6 +196,7 @@
     if (b) {
       var c = kept[+b.getAttribute('data-sm-k')]; ga('shimai_card', gaP(c));
       if (c.machi) { api().spotOpen({ machi: true, spot: c.spot, photo: c.src.photo }, 'shimai'); return; }
+      if (api().cardOpen) { api().cardOpen(c.i, 'game', c.photos[0]); return; }   // 2026-12-30・G：窓で開き、閉じると「ひと休み」の一覧に戻る
       restEl.hidden = true; api().go(c.i); return;
     }
     if (e.target === restEl || e.target.closest('[data-sm-back]')) restEl.hidden = true;

@@ -807,6 +807,7 @@
     goRec(i, b, from);
   });
   window.addEventListener('popstate', function (e) {
+    if (cw || cwSkipPop) return;   // お店のカードの窓を閉じたときの「戻る」では、一覧を動かさない（2026-12-30）
     var st = e.state || {};
     if (st.gururiView) return restoreView(st.gururiView);
     if (st.gururiRec) { var nk = recKey(st.gururiRec); for (var k = 0; k < shops.length; k++) if (recKey(shops[k].name) === nk) return goRec(k); }
@@ -1005,6 +1006,12 @@
     if (first) { first.setAttribute('tabindex', '-1'); first.focus({ preventScroll: true }); }
   });
   // あるお店のカードを、一覧に出す（まだ「もっと見る」の先にあるときは、そこまで広げる）
+  // 目当てのお店の写真を先に読む（2026-12-30：?shop= のリンクで来た方の写真が、6秒以上出ないことがあったため。
+  //   一覧の写真は loading="lazy" なので、目当ての1枚目は lazy をやめて、いちばん先に読む）
+  function eagerPhoto(el) {
+    var ims = el.querySelectorAll('.card-pic .slide');
+    ims.forEach(function (im, j) { im.removeAttribute('loading'); if (j === 0) im.setAttribute('fetchpriority', 'high'); });
+  }
   function revealShop(i) {
     var el = grid.querySelector('[data-shop-i="' + i + '"]');
     while (!el && shownCount < shops.length && batches < 50) { batches++; render(); el = grid.querySelector('[data-shop-i="' + i + '"]'); }
@@ -1303,7 +1310,10 @@
   function setupSliders() {
     sliders.forEach(function (sl) { clearTimeout(sl.timer); if (sl.io) sl.io.disconnect(); });
     sliders = [];
-    grid.querySelectorAll('.card-pic.is-slider').forEach(function (box, idx) {
+    grid.querySelectorAll('.card-pic.is-slider').forEach(function (box, idx) { sliders.push(makeSlider(box, idx)); });
+  }
+  // 写真の切り替え1つ分（2026-12-30：ゲームの中で開くお店のカードの窓でも使うため、1枚のカードの分を切り出した）
+  function makeSlider(box, idx) {
       var imgs = box.querySelectorAll('.slide');
       var dots = box.querySelectorAll('.ph-dots i');
       var sl = { i: 0, timer: null, visible: false, io: null, held: 0 };
@@ -1345,8 +1355,8 @@
         }, { threshold: 0.4 });
         sl.io.observe(box);
       } else { sl.visible = true; schedule(FIRST + (idx % 3) * 400); }
-      sliders.push(sl);
-    });
+      sl.show = show;
+      return sl;
   }
   document.addEventListener('visibilitychange', function () {
     sliders.forEach(function (sl) { if (document.hidden) clearTimeout(sl.timer); else sl.schedule(INTERVAL); });
@@ -1566,6 +1576,113 @@
     var sb = e.target.closest('[data-share]'); if (sb) shareShop(shops[Number(sb.getAttribute('data-share'))]);
   });
 
+  /* ── お店のカードを窓で開く（2026-12-30・G） ──
+     依頼書：claude/ぐるりサイト開発依頼_ゲームの中でお店のカードを窓で開く_v1.md
+     ・ゲーム（くもりまど・写真のしまいもの・ブロックパズル・スライドパズル）とおみくじの「お店のカードを見る」で、ページを移らずに、
+       「お店をさがす」と同じカード（card(s)）を、その場に窓で出す。×・「ゲームにもどる」・窓の外・Esc・スマホの「戻る」で閉じて、押す前の画面に戻る。
+     ・写真：窓の1枚目は、いまゲームで見ていた写真（もう読みこんである）。ほかの写真も、窓を開いたときに読む（lazy をやめる）。
+     ・窓の中：クーポン・送るは窓の上に重ねて開く。「お店がすすめるお店」は窓の中身を入れかえ、「‹ 〇〇にもどる」で1つ前のお店へ。
+       写真でさがす・求人・外のリンクは新しいタブ（ゲームが消えないように）。
+     ・スマホの「戻る」：開くときに履歴を1つ足し、×で閉じたときは、その分を戻して余分な履歴を残さない */
+  var cw = null, cwSkipPop = false;
+  function cwPhotoIdx(s, photo) {
+    if (!photo) return 0;
+    var want = String(photo).split('?')[0], list = s.photos.map(function (p) { return String(photoSrc(p)).split('?')[0]; });
+    var k = list.indexOf(want);
+    if (k < 0) { var tail = decodeURIComponent(want).split('/').pop(); list.forEach(function (x, j) { if (k < 0 && decodeURIComponent(x).split('/').pop() === tail) k = j; }); }
+    return k < 0 ? 0 : k;
+  }
+  function cwLabels() {
+    if (!cw) return;
+    var bk = cw.ov.querySelector('.cw-back'); bk.textContent = T(cw.from === 'omikuji' ? 'cw.backOmk' : 'cw.backGame');
+    cw.ov.querySelector('.cw-more').textContent = T('cw.more') + ' ›';
+    cw.ov.querySelector('.cw-x').setAttribute('aria-label', T('cw.close'));
+    var pv = cw.ov.querySelector('.cw-prev'), prev = cw.stack.length > 1 ? shops[cw.stack[cw.stack.length - 2]] : null;
+    pv.hidden = !prev; if (prev) pv.textContent = '‹ ' + T('cw.prev', { name: String(nameIn(prev)).replace(/\s*\n\s*/g, ' ') });
+  }
+  function cwFill(i, photo) {
+    var s = shops[i]; if (!s || !cw) return;
+    if (cw.sl) { clearTimeout(cw.sl.timer); if (cw.sl.io) cw.sl.io.disconnect(); cw.sl = null; }
+    var body = cw.ov.querySelector('.cw-body');
+    body.innerHTML = card(s);
+    var art = body.querySelector('.card'), k = cwPhotoIdx(s, photo);
+    art.querySelectorAll('.card-pic .slide').forEach(function (im, j) {
+      im.removeAttribute('loading');
+      if (j === k) { im.setAttribute('fetchpriority', 'high'); im.removeAttribute('aria-hidden'); } else { im.setAttribute('fetchpriority', 'low'); im.setAttribute('aria-hidden', 'true'); }
+      im.classList.toggle('is-on', j === k);
+    });
+    art.querySelectorAll('.card-pic .ph-dots i').forEach(function (d, j) { d.classList.toggle('is-on', j === k); });
+    art.querySelectorAll('.al-from a').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
+    var box = art.querySelector('.card-pic.is-slider');
+    if (box) { cw.sl = makeSlider(box, 0); cw.sl.i = k; }
+    var dlg = cw.ov.querySelector('.cw-card'); dlg.setAttribute('aria-label', nameIn(s)); dlg.scrollTop = 0;
+    cwLabels();
+    setupTextMore(body);
+  }
+  function cwOpen(i, from, photo) {
+    if (!shops[i]) return;
+    if (cw) cwClose(true);
+    var ov = document.createElement('div');
+    ov.className = 'spot-ov cw-ov';
+    ov.innerHTML = '<div class="cw-card" role="dialog" aria-modal="true" tabindex="-1">' +
+      '<button type="button" class="spot-x cw-x" data-cw-x>×</button>' +
+      '<div class="cw-body"></div>' +
+      '<div class="cw-foot"><button type="button" class="cw-prev" data-cw-prev hidden></button>' +
+      '<button type="button" class="omk-btn cw-back" data-cw-x></button>' +
+      '<a class="cw-more" href="index.html#shops" data-cw-more></a></div></div>';
+    cw = { ov: ov, stack: [i], from: from || 'game', back: document.activeElement, pushed: false, sl: null };
+    document.body.appendChild(ov);
+    document.documentElement.classList.add('cw-lock');
+    cwFill(i, photo);
+    ov.addEventListener('click', cwClick); ov.addEventListener('auxclick', shopLinkTrack);
+    window.addEventListener('keydown', cwKey, true);
+    try { history.pushState({ gcard: shops[i].name }, ''); cw.pushed = true; } catch (e) {}
+    try { ov.querySelector('.cw-card').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function cwClose(fromPop, then) {
+    if (!cw) return;
+    var c = cw; cw = null;
+    if (c.sl) { clearTimeout(c.sl.timer); if (c.sl.io) c.sl.io.disconnect(); }
+    c.ov.remove();
+    window.removeEventListener('keydown', cwKey, true);
+    document.documentElement.classList.remove('cw-lock');
+    if (!fromPop && c.pushed && history.state && history.state.gcard) {
+      cwSkipPop = true;
+      if (then) cwThen = then;
+      try { history.back(); } catch (e) { cwSkipPop = false; }
+    } else if (then) then();
+    try { if (c.back && c.back.focus && document.contains(c.back)) c.back.focus({ preventScroll: true }); } catch (e) {}
+  }
+  var cwThen = null;
+  function cwClick(e) {
+    var t = e.target;
+    if (t === cw.ov || (t.closest && t.closest('[data-cw-x]'))) { cwClose(false); return; }
+    shopLinkTrack(e);
+    var more = t.closest('[data-cw-more]');
+    if (more) { e.preventDefault(); cwClose(false, function () { location.href = 'index.html#shops'; }); return; }
+    if (t.closest('[data-cw-prev]')) { cw.stack.pop(); cwFill(cw.stack[cw.stack.length - 1]); return; }
+    var rb = t.closest('[data-rec]');
+    if (rb) {
+      e.stopPropagation();   // 「お店をさがす」の一覧の中で移る動き（document の受け口）は使わない
+      var ti = Number(rb.getAttribute('data-rec')), fr = shops[Number(rb.getAttribute('data-rec-from'))];
+      if (!shops[ti]) return;
+      try { if (typeof gtag === 'function') gtag('event', 'rec_click', { from_shop: fr ? fr.name : '', to_shop: shops[ti].name, back: rb.classList.contains('rec-from') ? 1 : 0, in_window: 1 }); } catch (x) {}
+      cw.stack.push(ti); cwFill(ti); return;
+    }
+    var cb = t.closest('[data-coupon]'); if (cb) { openCoupon(Number(cb.getAttribute('data-coupon'))); return; }
+    var sb = t.closest('[data-share]'); if (sb) { shareShop(shops[Number(sb.getAttribute('data-share'))]); return; }
+  }
+  function cwKey(e) {
+    if (!cw || e.key !== 'Escape') return;
+    if ((cpBox && !cpBox.hidden) || (shBox && !shBox.hidden)) return;   // クーポン・送るの画面が上にあるときは、そちらを閉じる
+    e.stopImmediatePropagation(); e.preventDefault(); cwClose(false);
+  }
+  window.addEventListener('popstate', function (e) {
+    if (cwSkipPop) { cwSkipPop = false; var f = cwThen; cwThen = null; if (f) setTimeout(f, 0); return; }
+    if (cw && !(e.state && e.state.gcard)) cwClose(true);
+  });
+  document.addEventListener('gururi:lang', function () { if (cw) cwFill(cw.stack[cw.stack.length - 1]); });
+
   /* ── お店を送る ──
      スマホでは、LINE・メッセージ・メールなどを選べる画面（端末の共有画面）を出す。
      その画面がない端末（パソコンなど）では、リンクをコピーして「貼り付けて送れます」と知らせる。
@@ -1661,10 +1778,11 @@
     if (qIn && qIn.value) { qIn.value = ''; state.q = ''; if (qX) qX.hidden = true; }
     render();
     var el = revealShop(i); if (!el) return;
+    eagerPhoto(el);
     var tw = el.querySelector && el.querySelector('.text-wrap'); if (tw) openText(tw, true);   // 送るリンクで来た方には、紹介文を全部見せる
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setTimeout(function () {
-      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      // 2026-12-30：すっと移る（なめらかに送ると、途中のお店の写真まで読みにいき、目当ての写真が6秒以上出ないことがあったため）
+      el.scrollIntoView({ behavior: 'auto', block: 'start' });
       el.classList.add('is-target');
       setTimeout(function () { el.classList.remove('is-target'); }, 4000);
     }, 300);
@@ -1863,6 +1981,9 @@
           ov.querySelector('.spot-card').focus();
           gaS('machi_spot_open');
         },
+        // お店のカードを窓で開く（2026-12-30・G：ゲームとおみくじの「お店のカードを見る」。依頼書 claude/ぐるりサイト開発依頼_ゲームの中でお店のカードを窓で開く_v1.md）
+        //   i：お店の番号／from：'game'（ゲーム）・'omikuji'（おみくじ）。閉じるボタンの言葉と GA4 の from に使う／photo：いま見ていた写真（1枚目にする）
+        cardOpen: function (i, from, photo) { cwOpen(i, from, photo); },
         isKini: function (name) { return kiniHas(name); },
         go: function (i) {   // 「お店がすすめるお店」と同じ動き：カードへ移動して光る
           if (!shops[i]) return;
@@ -1875,6 +1996,7 @@
             render();
           }
           el = revealShop(i); if (!el) return;
+          eagerPhoto(el);
           var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
           el.classList.add('is-target');

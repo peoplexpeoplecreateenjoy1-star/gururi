@@ -151,7 +151,7 @@
     if (t.closest('[data-km-wipe]')) { done('button'); return; }
     if (t.closest('[data-km-next]')) { ga('kumori_next', { shop_name: gaName(cur) }); start(); return; }
     if (t.closest('[data-km-spot]')) { ga('kumori_card', { shop_name: gaName(cur) }); api().spotOpen(cur, 'kumori'); return; }
-    if (t.closest('[data-km-go]')) { ga('kumori_card', { shop_name: gaName(cur) }); api().go(cur.i); }
+    if (t.closest('[data-km-go]')) { ga('kumori_card', { shop_name: gaName(cur) }); if (api().cardOpen) api().cardOpen(cur.i, 'game', cur.photo); else api().go(cur.i); }   // 2026-12-30・G：お店のカードは、その場に窓で
   });
   document.addEventListener('gururi:lang', function () {
     var r = box.querySelector('.omk-box'); if (r) r.setAttribute('aria-label', T('km.name'));

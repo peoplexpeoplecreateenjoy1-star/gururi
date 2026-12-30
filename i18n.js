@@ -32,7 +32,13 @@
     'omk.lbl': ["出たのは", "You drew", "나온 가게는", "抽到的是"],
     'omk.lblAgain': ["きょう出たのは", "Today you drew", "오늘 나온 가게는", "今天抽到的是"],
     'omk.msg': ["このお店が出ました。", "This shop came up for you.", "이 가게가 나왔습니다.", "抽到了這家店。"],
-    'omk.card': ["お店のカードを見る ›", "See the shop card ›", "가게 카드 보기 ›", "查看店家卡片 ›"],
+    'omk.card': ["お店のカードを見る", "See the shop card", "가게 카드 보기", "查看店家卡片"],   // 2026-12-30・G：ページを移らず窓で開くので「›」を外した
+    // お店のカードの窓（2026-12-30・G：ゲーム・おみくじの中で開く）
+    'cw.backGame': ["ゲームにもどる", "Back to the game", "게임으로 돌아가기", "回到遊戲"],
+    'cw.backOmk': ["おみくじにもどる", "Back to Omikuji", "오미쿠지로 돌아가기", "回到御神籤"],
+    'cw.more': ["ほかのお店もさがす", "Find other shops", "다른 가게도 찾기", "尋找其他店家"],
+    'cw.close': ["閉じる", "Close", "닫기", "關閉"],
+    'cw.prev': ["{name} にもどる", "Back to {name}", "{name} 카드로 돌아가기", "回到 {name}"],
     'omk.kini': ["気になる", "Save", "찜", "收藏"],
     'omk.save': ["画像で保存", "Save image", "이미지로 저장", "存成圖片"],
     'omk.next': ["次は明日ひけます。", "You can draw again tomorrow.", "내일 다시 뽑을 수 있습니다.", "明天可以再抽。"],

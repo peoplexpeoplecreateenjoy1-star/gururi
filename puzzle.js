@@ -533,8 +533,9 @@
     if (t.closest('[data-pz-shops]')) { ga('puzzle_card', { shop_name: gaName(cur) }); return; }   // まちの写真の「お店をさがす」（リンクのまま移る）
     if (t.closest('[data-pz-kini]')) { ga('puzzle_kininaru', { shop_name: gaName(cur) }); return; }   // 気になるの切りかえは app.js の仕組みで
     if (t.closest('[data-pz-go]')) {
-      var i = cur.i; ga('puzzle_card', { shop_name: gaName(cur) }); close();
-      setTimeout(function () { api().go(i); }, INLINE ? 0 : 260);
+      var i = cur.i; ga('puzzle_card', { shop_name: gaName(cur) });
+      if (api().cardOpen) { api().cardOpen(i, 'game', cur.photo); return; }   // 2026-12-30・G：お店のカードは、その場に窓で（閉じると、完成した写真のまま）
+      close(); setTimeout(function () { api().go(i); }, INLINE ? 0 : 260);
     }
   });
   document.addEventListener('keydown', function (e) {

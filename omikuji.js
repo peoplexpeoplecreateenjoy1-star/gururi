@@ -414,8 +414,9 @@
     if (t.closest('[data-omk-share]') && cur) { shareImage(cur); return; }
     if (t.closest('[data-omk-kini]') && cur) { ga('omikuji_kininaru', { shop_name: cur.orig }); return; }   // 気になるの切りかえは app.js の仕組みで
     if (t.closest('[data-omk-go]') && cur) {
-      var i = cur.i; ga('omikuji_card', { shop_name: cur.orig }); close();
-      setTimeout(function () { api().go(i); }, INLINE ? 0 : 260);
+      var i = cur.i; ga('omikuji_card', { shop_name: cur.orig });
+      if (api().cardOpen) { api().cardOpen(i, 'omikuji', cur.photo); return; }   // 2026-12-30・G：お店のカードは、その場に窓で（閉じると、ひいたおみくじの結果のまま）
+      close(); setTimeout(function () { api().go(i); }, INLINE ? 0 : 260);
     }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
@@ -435,7 +436,7 @@
 // スライドパズルは、開くときにはじめて読み込む（2026-12-08・G「重くなるのは避けたい」）。
 // ページを開くたびに puzzle.js を読まなくてよいように。puzzle.js を直したら、ここの版の数字も上げる。
 (function () {
-  var SRC = 'puzzle.js?v=20261230a';
+  var SRC = 'puzzle.js?v=20261230c';
   var onIndex = document.body.getAttribute('data-page') === 'index';
   var HERE = document.body.getAttribute('data-page') === 'puzzle';   // 2026-12-13 夜：パズルのページ（puzzle.html）
   var loading = null;
