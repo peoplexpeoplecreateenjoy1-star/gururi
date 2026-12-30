@@ -122,7 +122,7 @@
     }
   }
 
-  if (page === 'index') gamesCard();   // ゲームのカードの絵（2026-12-23・G。2026-12-29・G：くもった窓をなでる絵）
+  if (page === 'index') gamesCard();   // ゲームのカードの絵と文（2026-12-23・G。12-29：くもった窓をなでる絵。12-30：7つのゲームからランダムに）
   if (['visit', 'news', 'idobata', 'index'].indexOf(page) < 0) return;   // index：ニュースのカード（2026-12-23）
 
   /* ───── トップのニュースのカード：いちばん新しいお知らせに合わせて、写真と文が変わる（2026-12-23・G） ─────
@@ -175,16 +175,99 @@
     })();
   }
 
-  /* トップ（お店をさがす）の「ゲーム」のカード（2026-12-29・G：絵は「くもった窓をなでる」。見本「ゲームの入口の見本」のA）
-     くもった写真に、指でなでた跡が左右に走り、下の写真が見えてくる。カードがカルーセルの真ん中に来たら始め、約3秒でなで終わり、晴れたまま止まる。
-     次に真ん中へ来たとき、もう一度。見えていないあいだは動かさない。動きを減らす設定の方には、なで終わった絵を止めて出す。
-     写真の選び方：開くたびに、くもりまどに参加しているお店から同じ確率で1軒、その中から1枚（GURURI_SHOPS.puzzle('くもりまど')）。
-     お店が0軒ならまちの写真。読めないときは、はじめの絵（assets/minna/games-wide.jpg）のまま。店名の札は出さない。
-     カードの中では、なでて遊べるようにはしない（カルーセルのスワイプとぶつかるため）。押すと、いまどおり games.html へ */
+  /* トップ（お店をさがす）の「ゲーム」のカード
+     2026-12-30・G（依頼書 claude/ぐるりサイト開発依頼_ゲームのカードを7つのゲームからランダムに_v1.md）：
+     ・載っているゲームの絵から、開くたびにランダムに1つ（同じ確率。前に出たゲームは続けない：端末に1つだけ覚える gururi_gcard）。
+     ・スマホのカルーセルでは、1周してカードが画面の外にいるあいだに次のゲームへ（ひとまわりするまで同じものは出さない）。見えているあいだは替えない。
+       パソコン（横並び）・動きを減らす設定では、開いたときの1つのまま。写しのカードも同じ絵と文に。
+     ・絵：くもりまどは動く絵（お店の写真をなでる。下の paint）。ほかは止まった絵（assets/games/games-〇〇-wide.jpg・田辺のまちの写真）。
+       読むのは、いま出す1枚と次の1枚だけ。読めてから、絵と文を一緒に替える。読めないときは、くもりまど（控えの絵 games-wide.jpg）。
+     ・文：1行目は出ているゲームに合わせ（mn.g.〇〇）、2行目は共通（mn.g.p2）。1文は1行に。入りきらない幅では、字の間をつめ、それでも入らなければ折り返す。
+       どのゲームでもカードの高さが変わらないよう、すべてのゲームの1行目を重ねて置き、出ている1つだけを見せる。
+     ・これからゲームが増えたら、GAME_CARDS に1行足す（live: false のゲームは出さない） */
+  var GAME_CARDS, gc;   // gamesCard() がこの行より前に呼ばれるので、中身は gcInit() で入れる
+  function gcInit() {
+  GAME_CARDS = [
+    { id: 'kumori', img: '' , live: true },   // 動く絵
+    { id: 'poko', img: 'assets/games/games-poko-wide.jpg', live: true },
+    { id: 'akari', img: 'assets/games/games-akari-wide.jpg', live: true },
+    { id: 'shimai', img: 'assets/games/games-shimai-wide.jpg', live: true },
+    { id: 'kuru', img: 'assets/games/games-kuru-wide.jpg', live: true },
+    { id: 'block', img: 'assets/games/games-block-wide.jpg', live: true },
+    { id: 'slide', img: 'assets/games/games-slide-wide.jpg', live: true }
+  ];
+  gc = { cards: [], cur: '', next: '', bag: [], fogReady: false, loaded: {} };
+  }
   var WIPE_D = 'M70 120C230 64 380 78 578 108C470 172 250 160 76 222C240 226 420 196 580 244C430 300 250 290 130 304';
+  function gcLive() { return GAME_CARDS.filter(function (g) { return g.live; }); }
+  function gcById(id) { return GAME_CARDS.filter(function (g) { return g.id === id; })[0]; }
+  function gcFirst() {
+    var live = gcLive(), last = '';
+    try { last = localStorage.getItem('gururi_gcard') || ''; } catch (e) {}
+    var pool = live.length > 1 ? live.filter(function (g) { return g.id !== last; }) : live;
+    var g = pool[Math.floor(Math.random() * pool.length)] || GAME_CARDS[0];
+    try { localStorage.setItem('gururi_gcard', g.id); } catch (e) {}
+    return g.id;
+  }
+  function gcNextId() {   // ひとまわりするまで同じものは出さない
+    if (!gc.bag.length) {
+      var ids = gcLive().map(function (g) { return g.id; }).filter(function (id) { return id !== gc.cur; });
+      for (var i = ids.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = ids[i]; ids[i] = ids[j]; ids[j] = t; }
+      gc.bag = ids;
+    }
+    return gc.bag.shift() || gc.cur;
+  }
+  function gcPreload(id, cb) {
+    var g = gcById(id);
+    if (!g || !g.img) { if (cb) cb(true); return; }
+    if (gc.loaded[id]) { if (cb) cb(gc.loaded[id] === 1); return; }
+    var im = new Image();
+    im.onload = function () { gc.loaded[id] = 1; if (cb) cb(true); };
+    im.onerror = function () { gc.loaded[id] = 2; if (cb) cb(false); };
+    im.src = g.img;
+  }
+  function gcText(c) {   // 1行目は、すべてのゲームを重ねて置き、出ている1つだけを見せる（高さが変わらないように）
+    var p = c.querySelector('.mn-p'); if (!p) return;
+    p.removeAttribute('data-i18n');
+    p.classList.add('mn-gp');
+    p.innerHTML = '<span class="mn-g1">' + gcLive().map(function (g) { return '<span class="mn-gl" data-g="' + g.id + '">' + esc(T('mn.g.' + g.id)) + '</span>'; }).join('') + '</span>' +
+      '<span class="mn-g2"><span class="mn-gl">' + esc(T('mn.g.p2')) + '</span></span>';
+  }
+  function gcFit() {   // 1文が1行に入りきらないときは、字の間をつめる。それでも入らなければ折り返す
+    gc.cards.forEach(function (c) {
+      c.querySelectorAll('.mn-gl').forEach(function (l) {
+        l.classList.remove('is-tight', 'is-wrap');
+        if (l.scrollWidth > l.clientWidth + 1) { l.classList.add('is-tight'); if (l.scrollWidth > l.clientWidth + 1) { l.classList.remove('is-tight'); l.classList.add('is-wrap'); } }
+      });
+    });
+  }
+  function gcShow(id) {   // 絵と文を一緒に替える
+    var g = gcById(id); if (!g) return;
+    gc.cur = id;
+    gc.cards.forEach(function (c) {
+      var pic = c.querySelector('.mn-pic'), img = pic && pic.querySelector('img'), fog = pic && pic.querySelector('.mn-fog');
+      if (img) {
+        if (id === 'kumori') { img.src = 'assets/minna/games-wide.jpg'; img.style.visibility = gc.fogReady ? 'hidden' : ''; }
+        else { img.src = g.img; img.style.visibility = ''; }
+      }
+      if (fog) { fog.style.display = id === 'kumori' ? '' : 'none'; if (id !== 'kumori') fog.classList.remove('is-wiping'); }
+      c.setAttribute('data-game', id);
+      c.querySelectorAll('.mn-g1 .mn-gl').forEach(function (l) { l.classList.toggle('is-on', l.getAttribute('data-g') === id); });
+    });
+  }
   function gamesCard() {
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.mn-c[data-mn="games"]'));
-    if (!cards.length || !document.createElement('canvas').getContext) return;
+    gcInit();
+    gc.cards = Array.prototype.slice.call(document.querySelectorAll('.mn-c[data-mn="games"]'));
+    if (!gc.cards.length) return;
+    gc.cards.forEach(gcText);
+    var first = gcFirst();
+    gcPreload(first, function (ok) { gcShow(ok ? first : 'kumori'); gcFit(); });
+    window.addEventListener('resize', function () { clearTimeout(gc.rt); gc.rt = setTimeout(gcFit, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(gcFit);
+    document.addEventListener('gururi:lang', function () { gc.cards.forEach(gcText); gcShow(gc.cur || first); gcFit(); });
+    gcRotate();
+    // くもりまどの動く絵：お店の写真を1枚読み、くもらせておく（くもりまどが出ていないあいだは隠しておく）
+    if (!document.createElement('canvas').getContext) return;
     var tries = 0;
     (function wait() {
       var api = window.GURURI_SHOPS;
@@ -193,12 +276,32 @@
       var go = function (src) {
         if (!src) return;
         var im = new Image();
-        im.onload = function () { var fog = ''; try { fog = fogOf(im); } catch (e) { return; } if (fog) paint(cards, src, fog); };
+        im.onload = function () { var fog = ''; try { fog = fogOf(im); } catch (e) { return; } if (fog) paint(gc.cards, src, fog); };
         im.src = src;
       };
       if (shops.length) { var o = shops[Math.floor(Math.random() * shops.length)]; return go(o.photos[Math.floor(Math.random() * o.photos.length)]); }
       if (api.machi) api.machi().then(function (l) { if (l && l.length) go(l[Math.floor(Math.random() * l.length)].photo); });
     })();
+  }
+  // スマホのカルーセル：ゲームのカードが（写しも含めて）すべて画面の外にいるあいだに、次のゲームへ替える
+  function gcRotate() {
+    var row = document.getElementById('mn-row');
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!row || still || !('IntersectionObserver' in window) || gcLive().length < 2) return;
+    var seen = {}, wasSeen = false;
+    var prep = function () { gc.next = gcNextId(); gcPreload(gc.next); };
+    prep();
+    var io = new IntersectionObserver(function (es) {
+      if (!(row.scrollWidth > row.clientWidth + 4)) return;   // パソコン（横並び）では替えない
+      es.forEach(function (e) { seen[gc.cards.indexOf(e.target)] = e.intersectionRatio > 0; });
+      var any = Object.keys(seen).some(function (k) { return seen[k]; });
+      if (any) { wasSeen = true; return; }
+      if (!wasSeen) return;
+      wasSeen = false;
+      var nx = gc.next;
+      gcPreload(nx, function (ok) { if (ok && nx !== gc.cur) { gcShow(nx); try { localStorage.setItem('gururi_gcard', nx); } catch (er) {} } prep(); });
+    }, { root: row, threshold: [0] });
+    gc.cards.forEach(function (c) { io.observe(c); });
   }
   function fogOf(im) {   // くもった窓：写真を小さく描いてから広げ（ぼかし）、生成りをうっすら重ねて、しずくを散らす（640×400）
     var W = 640, H = 400, c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -227,13 +330,14 @@
         '<mask id="' + id + 'm" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="400"><rect width="640" height="400" fill="#fff"/><path class="mn-wipe" pathLength="100" d="' + WIPE_D + '" fill="none" stroke="#000" stroke-width="92" stroke-linecap="round" stroke-linejoin="round" filter="url(#' + id + 'f)"/></mask></defs>' +
         '<image href="' + esc(src) + '" width="640" height="400" preserveAspectRatio="xMidYMid slice"/>' +
         '<image href="' + fog + '" width="640" height="400" preserveAspectRatio="xMidYMid slice" mask="url(#' + id + 'm)"/></svg>';
-      img.insertAdjacentHTML('afterend', svg); img.style.visibility = 'hidden';
+      img.insertAdjacentHTML('afterend', svg);
     });
+    gc.fogReady = true; if (gc.cur) gcShow(gc.cur);   // 2026-12-30：くもりまどが出ているときだけ見せる
     if (still) return;
     var play = function (svg) { svg.classList.remove('is-wiping'); void svg.getBoundingClientRect(); svg.classList.add('is-wiping'); };
     if (!('IntersectionObserver' in window)) { document.querySelectorAll('.mn-fog').forEach(play); return; }
     var io = new IntersectionObserver(function (es) {   // 真ん中に来たら（カードの8割以上が見えたら）なで始める。外れたら、くもった絵に戻しておく
-      es.forEach(function (e) { var svg = e.target.querySelector('.mn-fog'); if (!svg) return; if (e.intersectionRatio >= .8) { if (!svg.classList.contains('is-wiping')) play(svg); } else if (e.intersectionRatio < .2) svg.classList.remove('is-wiping'); });
+      es.forEach(function (e) { var svg = e.target.querySelector('.mn-fog'); if (!svg || gc.cur !== 'kumori') return; if (e.intersectionRatio >= .8) { if (!svg.classList.contains('is-wiping')) play(svg); } else if (e.intersectionRatio < .2) svg.classList.remove('is-wiping'); });
     }, { root: row && row.scrollWidth > row.clientWidth + 4 ? row : null, threshold: [0, .2, .8] });
     cards.forEach(function (c) { io.observe(c); });
   }

@@ -1913,6 +1913,16 @@ html[lang="ja"] .pl-use{word-break:keep-all;overflow-wrap:anywhere}
 /* ゲームのカードの文（2026-12-29・G）：ことばの切れ目で折り返し、1文字だけ次の行に残らないように */
 .mn-c[data-mn="games"] .mn-p{word-break:keep-all;overflow-wrap:anywhere}
 .mn-c[data-mn="games"] .mn-p wbr{display:inline}
+/* ゲームのカードの文（2026-12-30・G）：1文を1行に。1行目はすべてのゲームの文を重ねて置き、出ている1つだけを見せる（高さが変わらない） */
+.mn-c[data-mn="games"] .mn-p.mn-gp{display:block;overflow-wrap:normal}
+.mn-gp .mn-g1,.mn-gp .mn-g2{display:grid}
+.mn-gp .mn-g1>.mn-gl{grid-area:1/1;visibility:hidden}
+.mn-gp .mn-g1>.mn-gl.is-on{visibility:visible}
+.mn-gp .mn-gl{display:block;white-space:nowrap;overflow:hidden;min-width:0}
+.mn-gp .mn-gl.is-tight{letter-spacing:-.4px}
+.mn-gp .mn-gl.is-wrap{white-space:normal;overflow:visible;word-break:keep-all;line-break:strict}
+@media (max-width:400px){.mn-c[data-mn="games"] .mn-p.mn-gp{font-size:14.5px;letter-spacing:.2px}}
+@media (max-width:340px){.mn-c[data-mn="games"] .mn-p.mn-gp{font-size:14px;letter-spacing:0}.mn-c[data-mn="games"] .mn-t{padding-left:14px;padding-right:14px}}
 /* スライドパズル：音のボタンと題がぶつからないよう、題の左右に同じだけ空ける（真ん中のまま） */
 .pz:not(.bk) .omk-in>.gm-snd~.omk-ttl{padding-left:50px;padding-right:50px;min-height:48px;display:flex;align-items:center;justify-content:center}
 @media (max-width:360px){.pz:not(.bk) .omk-in>.gm-snd~.omk-ttl{font-size:19px;padding-left:46px;padding-right:46px}}

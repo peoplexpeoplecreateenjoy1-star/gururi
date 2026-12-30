@@ -478,7 +478,16 @@
     'nav.news': ["ニュース", "News", "뉴스", "最新消息"],
     'nav.ido': ["井戸端会議", "Neighborhood chat", "동네 수다 모임", "鄰里閒聊會"],
     'mn.visit.p': ["ぐるりで知って寄ったお店の、<wbr>ひとことをお寄せください。<wbr>ぐるりとお店の力になります。", "Tell us a few words about a shop you visited after finding it on GURURI. It helps GURURI and the shop.", "구루리에서 알고 들른 가게에 대한 한마디를 보내 주세요. 구루리와 가게에 힘이 됩니다.", "請寫下一句話，分享您在 GURURI 得知後去過的店家。這會成為 GURURI 與店家的力量。"],
-    'mn.games.p': ["なでると、<wbr>写真が<wbr>見えてきます。<br>ひと息<wbr>つきたいときに、<wbr>どうぞ。", "Wipe the glass to reveal&nbsp;a&nbsp;photo.<br>A little break, whenever&nbsp;you&nbsp;like.", "문지르면 사진이 보여요.<br>잠시 쉬고 싶을 때 즐겨 보세요.", "輕輕一擦，<wbr>照片就會出現。<br>想歇一會兒時，<wbr>歡迎來玩。"],   // 2026-12-29・G：カードの絵が「くもった窓」になったので（2文。文の切れ目で改行）
+    // お店をさがすのゲームのカード（2026-12-30・G）：出ているゲームに合わせた1行目と、共通の2行目。1文は1行に（言葉の途中で折らない）
+    'mn.g.kumori': ["なでると写真が見えてきます。", "Wipe the glass to find a photo.", "문지르면 사진이 보여요.", "輕輕一擦，照片就會出現。"],
+    'mn.g.poko': ["つぶすと写真が出てきます。", "Pop the bubbles to find a photo.", "톡톡 터뜨리면 사진이 나와요.", "戳破泡泡，照片就會出現。"],
+    'mn.g.akari': ["窓をさわると灯りがつきます。", "Touch a window to light it.", "창을 누르면 불이 켜져요.", "點一下窗戶就會亮起。"],
+    'mn.g.shimai': ["写真をその場所の箱へ。", "Put each photo in its box.", "사진을 그 장소의 상자에.", "把照片收進它的盒子。"],
+    'mn.g.kuru': ["くるくる回して1枚の写真に。", "Turn the pieces into a photo.", "빙글빙글 돌려 사진 한 장으로.", "轉一轉，拼成一張照片。"],
+    'mn.g.block': ["ブロックをはめて写真に。", "Fit the blocks into a photo.", "블록을 맞춰 사진 한 장으로.", "拼上方塊，完成照片。"],
+    'mn.g.slide': ["ピースをすべらせて写真に。", "Slide the pieces into a photo.", "조각을 밀어 사진 한 장으로.", "滑動拼圖片，拼成照片。"],
+    'mn.g.p2': ["ひと息つきたいときにどうぞ。", "A little break, whenever you like.", "잠시 쉬고 싶을 때 즐겨 보세요.", "想歇一會兒時，歡迎來玩。"],
+    'mn.games.p': ["なでると写真が見えてきます。<br>ひと息つきたいときにどうぞ。", "Wipe the glass to find a photo.<br>A little break, whenever you like.", "문지르면 사진이 보여요.<br>잠시 쉬고 싶을 때 즐겨 보세요.", "輕輕一擦，照片就會出現。<br>想歇一會兒時，歡迎來玩。"],
     'mn.news.p': ["ぐるりのお知らせと、<wbr>Instagramの新しい投稿を<wbr>お届けします。", "GURURI news and our latest Instagram posts.", "구루리 소식과 Instagram 새 게시물을 전해 드립니다.", "為您帶來 GURURI 的消息與 Instagram 最新貼文。"],   // 2026-12-19・G：インスタの投稿も入るので
     'mn.ido.p': ["オンライン・お申し込みなし。<wbr>のぞくだけでも、どうぞ。", "Online, no sign-up. You're welcome to just listen in.", "온라인·신청 불필요. 구경만 하셔도 괜찮아요.", "線上・免報名。只是來看看也很歡迎。"],
     // 行ってきました（visit.html）
