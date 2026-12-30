@@ -2024,3 +2024,25 @@ html.cw-lock .toast{z-index:2200}
 @media (max-width:360px){.ak-sg b{font-size:14px}.ak-hs{width:calc(100% - 44px)}}
 @media (max-height:680px){.ak-st{top:62px}}
 .ak-sg b.sm{font-size:13px;line-height:1.15}.ak-sg b.xs{font-size:11.5px;line-height:1.1}
+/* まちあかり「1階ずつ、近くで」（2026-12-30 夜・G決定。見本「まちあかり 窓を大きくする見本」の B が正）
+   3階建て・1つの階に大きい窓2つ。1つの階の高さは場面の64%（--f）。はじめは1階に近づき、階がつくと上へのぼり、最後に引いて全体 */
+.ak .omk-box{overflow:hidden}
+/* 高さ：見本は400px。サイトでは上に見出しやメニューがあるので、iPhone の Safari（下の帯あり）でも案内まで見えるよう、画面が低いときは340pxまで低くする */
+.ak-town{height:clamp(340px,calc(100svh - 330px),400px);margin:4px -18px 0;border-radius:0}
+.ak-st,.ak-st.go,.ak-st.come{position:absolute;inset:0;display:block}
+.ak-st.go{transform:translateX(-110%)}
+.ak-tw{position:absolute;left:0;right:0;bottom:0;transform-origin:50% 100%;transition:transform .85s cubic-bezier(.45,.05,.25,1)}
+.ak-hs,.ak-tw .ak-hs{width:calc(100% - 16px);max-width:none;height:auto;margin:0 auto;display:block}
+.ak-rf{height:44px;margin:0 -6px}.ak-hs.gable .ak-rf{height:74px}.ak-hs.flat .ak-rf{height:22px}
+.ak-ch{top:-24px;height:60px;width:34px;right:70px}.ak-hs.flat .ak-ch{height:30px;top:-12px}
+.ak-wl{display:block;padding:0}
+.ak-fl{height:var(--f);padding:14px 11px 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.ak-fl::before{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:color-mix(in srgb,var(--w),#3A2A24 26%)}
+.ak-wd{grid-column:auto;border-width:5px;border-radius:11px}
+.ak-c{background-position:center 45%}.ak-c svg{height:86%}
+.ak-wd[data-src] .ak-c::after{display:none}
+.ak-lp{width:24px;height:24px;right:5px;bottom:5px;background:rgba(255,253,246,.9)}.ak-lp svg{width:14px;height:14px}
+.ak-sg{height:72px}.ak-sg b{min-height:44px;font-size:18px}
+.ak-sg b.sm{font-size:14.5px;line-height:1.15}.ak-sg b.xs{font-size:12.5px;line-height:1.1}
+@media (max-width:360px){.ak-hs,.ak-tw .ak-hs{width:calc(100% - 16px)}.ak-sg b{font-size:16px}}
+@media (max-height:680px){.ak-st{top:0}}

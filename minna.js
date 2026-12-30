@@ -190,7 +190,7 @@
   GAME_CARDS = [
     { id: 'kumori', img: '' , live: true },   // 動く絵
     { id: 'poko', img: 'assets/games/games-poko-wide.jpg', live: true },
-    { id: 'akari', img: 'assets/games/games-akari-wide.jpg', live: true },
+    { id: 'akari', img: 'assets/games/games-akari-wide.jpg?v=20261231c', live: true },
     { id: 'shimai', img: 'assets/games/games-shimai-wide.jpg', live: true },
     { id: 'kuru', img: 'assets/games/games-kuru-wide.jpg', live: true },
     { id: 'block', img: 'assets/games/games-block-wide.jpg', live: true },
