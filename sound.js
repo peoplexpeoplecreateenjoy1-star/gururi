@@ -1,4 +1,4 @@
-/* ぐるりのゲームの音（2026-12-29・G決定）。4つのゲーム（くもりまど・写真のしまいもの・ブロックパズル・スライドパズル）で共通。
+/* ぐるりのゲームの音（2026-12-29・G決定）。7つのゲーム（くもりまど・ぽこぽこ写真・まちあかり・写真のしまいもの・くるくる写真・ブロックパズル・スライドパズル）で共通。
    依頼書：claude/ぐるりサイト開発依頼_ゲーム_しまいものとくもりまどと音_v1.md／見本：アーティファクト「無心のゲームの試作」の sound.js（音はこれが正）
    - 録音は使わず、その場で作る音（Web Audio。木の箱・小さな鈴のような音）。
    - はじめは「音なし」。選んだほうを端末に覚え（localStorage「gururi_sound」が '1' なら音あり）、4つのゲームで同じに。
@@ -87,7 +87,14 @@ window.GURURI_SND = (function () {
     lid: function () { bell(392, 0.06); bell(523, 0.055, 0.13); },                // ふたが閉まる・ふき終わる（鈴が2つ）
     rub: function (v) { rubOn(v); },                                              // くもりまど：さらさら（指の速さに合わせて、つながった音）
     rubEnd: function () { rubOff(); },                                           // くもりまど：指を離した
-    done: function () { [523, 659, 784, 1047].forEach(function (f, i) { bell(f, 0.06, i * 0.15); }); }   // パズルの完成（鈴がゆっくり4つ）
+    done: function () { [523, 659, 784, 1047].forEach(function (f, i) { bell(f, 0.06, i * 0.15); }); },   // パズルの完成（鈴がゆっくり4つ）
+    // 2026-12-30・G：まちあかり・ぽこぽこ写真・くるくる写真の音（見本「気持ちいいゲームの試作」の sound.js から。「さらさら」はサイトの作り直したもののまま）
+    pop: function () { var f = 520 + Math.random() * 320, t = ac.currentTime, o = ac.createOscillator(); o.frequency.setValueAtTime(f * 1.9, t); o.frequency.exponentialRampToValueAtTime(f * 0.55, t + 0.05); o.connect(env(0.16, t, 0.075, 0.002)); o.start(t); o.stop(t + 0.09); noise(2100, 1200, 0.05, 0.03); },   // ぽこぽこ写真：つぶす
+    fuwa: function () { noise(500, 1500, 0.05, 0.5); },                           // ぽこぽこ写真：シートが外れる
+    light: function (n) { var P = [392, 440, 523, 587, 659, 784, 880, 1047]; wood(230, 0.05); bell(P[(n || 0) % 8], 0.05, 0.02); },   // まちあかり：灯り（少しずつ高く）
+    rare: function () { [1047, 1319, 1568, 2093].forEach(function (f, i) { bell(f, 0.035, i * 0.09); }); },   // まちあかり：まれに出る絵
+    turn: function () { noise(1200, 800, 0.035, 0.07); wood(260, 0.05); },        // くるくる写真：回る
+    kachi: function (n) { var f = N[(n || 0) % 5]; wood(f * 1.5, 0.12); bell(f * 2, 0.03, 0.03); }   // くるくる写真：合う
   };
   var SPK = '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>';
   function btns() {
