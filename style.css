@@ -2058,3 +2058,6 @@ html.cw-lock .toast{z-index:2200}
 .ft nav{row-gap:0}
 .ft nav a{display:inline-flex;align-items:center;min-height:44px}
 .pl-links{row-gap:0}.pl-links a,.jp2-b p.jp2-links a{display:inline-flex;align-items:center;min-height:44px}
+
+/* 2027-01-01・G：ぐるり求人の見出しは「ぐるり求人」と（メンバープラス＋オプション 月1,100円）で折る */
+h3 small.h-sub{display:block;margin-top:4px;font-size:.62em;line-height:1.6}

@@ -10,6 +10,13 @@
     var url = CFG[a.getAttribute('data-link')];
     if (url) a.href = url;
   });
+  // 2027-01-01・G：あとから出る部分（1月1日からの「お申し込みとお支払い」など）のリンクにも、押したときに入れる
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[data-link]');
+    if (!a) return;
+    var url = CFG[a.getAttribute('data-link')];
+    if (url && a.getAttribute('href') !== url) a.href = url;
+  }, true);
 
   /* ───── 右上の三本線のメニュー（2026-11-26・G依頼） ─────
      どのページでも、言語の選択のとなりに出す。押すと右からメニューが出る（トップ・お店をさがす・クーポン・
