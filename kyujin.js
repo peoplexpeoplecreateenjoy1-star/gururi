@@ -96,6 +96,9 @@
     .then(function (j) {
       var act = window.GURURI_KYUJIN ? window.GURURI_KYUJIN.active : function (x) { return (x && x.jobs) || []; };
       jobs = act(j);
+      // 2026-12-31（SEOの点検）：求人が1件でも載ったら noindex を外す（ぐるりマルシェと同じ。kyujin.html の noindex の行も消し、sitemap.xml に足すこと）
+      var rb = document.querySelector('meta[name="robots"][data-until-kyujin]');
+      if (rb && jobs.length) { rb.parentNode.removeChild(rb); try { console.info('[ぐるり求人] 求人が載ったので noindex を外しました。kyujin.html の noindex の行を消し、sitemap.xml に足してください。'); } catch (e) {} }
       draw(); focusShop();
       jsonLd();
       if (!viewed) { viewed = true; try { if (typeof gtag === 'function') gtag('event', 'kyujin_view', { job_count: jobs.length }); } catch (e) {} }

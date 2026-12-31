@@ -261,8 +261,12 @@
     if (best < 0) return;
     var t = inner.querySelector('.pz-t[data-at="' + best + '"]'); if (!t) return;
     t.classList.remove('is-hint'); void t.offsetWidth; t.classList.add('is-hint');
+    // 2026-12-31（UI・UXの点検 12/28：ヒント2333回／始めた27回）：手を止めているあいだの自動のヒントは、何度でも出るので
+    // GA4 には1つのパズルにつき1回だけ送る（押したヒントは毎回送る）
+    if (how === 'auto') { if (autoHintFor === cur) return; autoHintFor = cur; }
     ga('puzzle_hint', { shop_name: gaName(cur), method: how === 'auto' ? 'auto' : 'button' });
   }
+  var autoHintFor = null;
   function setPeek(on) {
     peeking = on;
     inner.querySelectorAll('.pz-t.is-hint').forEach(function (t) { t.classList.remove('is-hint'); });
@@ -363,7 +367,7 @@
       api().machi().then(function (l) { machiList = l; start(); });
       return;
     }
-    cur = pick();
+    cur = pick(); autoHintFor = null;
     if (!cur) { inner.classList.remove('is-result'); inner.innerHTML = '<p class="omk-ttl">' + esc(T('pz.name')) + '</p><p class="pz-lead">' + esc(T('pz.none')) + '</p>'; return; }
     done = false; peeking = false;
     inner.classList.remove('is-result');

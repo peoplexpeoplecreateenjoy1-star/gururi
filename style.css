@@ -2046,3 +2046,15 @@ html.cw-lock .toast{z-index:2200}
 .ak-sg b.sm{font-size:14.5px;line-height:1.15}.ak-sg b.xs{font-size:12.5px;line-height:1.1}
 @media (max-width:360px){.ak-hs,.ak-tw .ak-hs{width:calc(100% - 16px)}.ak-sg b{font-size:16px}}
 @media (max-height:680px){.ak-st{top:0}}
+
+/* 2026-12-31（UI・UXの点検 12/28 を受けて） */
+/* ニュースのカード：Instagram の写真（文字入りの4:5）は上を見せる。見出しは、最後の1文字だけが次の行に落ちないように */
+.mn-c.is-news-ig .mn-pic img{object-position:center top}
+.mn-c .mn-p .mn-h{text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
+/* 押す場所を44pxに：言語・「お店をさがす ›」「ゲームをえらぶ ›」・ページ下のリンク・料金表の下のリンク */
+.lang-select{padding-top:13px;padding-bottom:13px}
+.mnp-back a,.gm-choose a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+.mnp-back{margin-top:16px}.gm-choose + .mnp-back{margin-top:0}
+.ft nav{row-gap:0}
+.ft nav a{display:inline-flex;align-items:center;min-height:44px}
+.pl-links{row-gap:0}.pl-links a,.jp2-b p.jp2-links a{display:inline-flex;align-items:center;min-height:44px}

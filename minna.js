@@ -148,7 +148,7 @@
     var apply = function (src) {
       cards.forEach(function (c) {
         var img = c.querySelector('.mn-pic img');
-        if (src && img && img.getAttribute('src') !== src) { img.src = src; img.removeAttribute('srcset'); c.classList.add('is-news-photo'); }
+        if (src && img && img.getAttribute('src') !== src) { img.src = src; img.removeAttribute('srcset'); c.classList.add('is-news-photo'); c.classList.toggle('is-news-ig', isIg); }   // 2026-12-31（UI・UXの点検）：Instagram の写真は上を見せる
         var pic = c.querySelector('.mn-pic');
         var note = c.querySelector('.mn-note');
         if (isNote && pic) {
