@@ -15,6 +15,8 @@
       トップ（index.html）でお店のデータを読んだときに数を覚え（localStorage）、ほかのページはそれを見て出す。
       覚えていないとき・半日たったときだけ、ほかのページでも静かに読み直す
   ・config.js の marche を "show" にすると0店でも出す、"hide" にすると出さない（ふだんは "auto"）
+  ・2027-01-01 G：マルシェ用の写真（5枚まで）。公開用の「マルシェの写真」の列。空か「カードと同じ」のときは、カードの写真（5枚まで）。
+      屋台の写真は横に流れる（ゆっくり・見えているときだけ・触っているあいだは止まる・動きを減らす設定では流れない）。矢印と点でも見られる
   ・GA4：marche_click（shop_name・link_type＝button1／button2・link_url）、marche_card（shop_name）
 */
 (function () {
@@ -74,11 +76,15 @@
     }).map(function (r) {
       var photos = col(r, '写真').split(/[\n,、，]+/).map(function (p) { return p.trim(); }).filter(Boolean);
       var top = col(r, 'トップの写真').split(/[\n,、，]+/).map(function (p) { return p.trim(); }).filter(Boolean);
+      var mk = col(r, 'マルシェの写真');
+      var mkList = (!mk || /^カードと同じ/.test(mk)) ? [] : mk.split(/[\n,、，]+/).map(function (p) { return p.trim(); }).filter(Boolean);
+      var pics = (mkList.length ? mkList : (top[0] && photos.indexOf(top[0]) > 0 ? [top[0]].concat(photos.filter(function (p) { return p !== top[0]; })) : photos)).slice(0, 5);
       return {
         name: col(r, '店名'), genre: col(r, 'ジャンル'), kind: col(r, '種類'), city: col(r, '市'),
         btns: btns(r, col),
         text: col(r, 'マルシェのひとこと'),
         photo: (top[0] || photos[0]) ? photoSrc(top[0] || photos[0]) : '',
+        pics: pics.map(photoSrc),
         tr: ['en', 'ko', 'zh'].reduce(function (o, lg) {
           o[lg] = { name: col(r, '店名_' + lg), kind: col(r, '種類_' + lg), text: col(r, 'マルシェのひとこと_' + lg),
             b1: col(r, 'マルシェのボタン1の名前_' + lg), b2: col(r, 'マルシェのボタン2の名前_' + lg) };
@@ -155,20 +161,78 @@
     return '<article class="mk-stall mk-awn-' + AWN[i % AWN.length] + '" data-mk-name="' + esc(s.name) + '">'
       + '<div class="mk-awning" aria-hidden="true"></div>'
       + '<div class="mk-sign"><h2 class="mk-name">' + esc(nm) + orig + '</h2>' + (meta ? '<p class="mk-meta">' + esc(meta) + '</p>' : '') + '</div>'
-      + '<div class="mk-pic">' + (s.photo ? '<img src="' + esc(s.photo) + '" alt="" loading="lazy" decoding="async">' : '') + '</div>'
+      + pic(s, nm)
       + '<div class="mk-body">'
       + (text ? '<p class="mk-text">' + esc(text) + '</p>' : '')
       + '<div class="mk-btns">' + btns + '</div>'
       + '<a class="mk-card-link" href="index.html?shop=' + encodeURIComponent(s.name) + '" data-mk-card>' + esc(T('mk.toCard')) + '</a>'
       + '</div></article>';
   }
+  // 屋台の写真（1枚なら止まったまま。2枚から横に流れる）
+  function pic(s, nm) {
+    var ps = s.pics && s.pics.length ? s.pics : (s.photo ? [s.photo] : []);
+    if (ps.length < 2) return '<div class="mk-pic">' + (ps[0] ? '<img src="' + esc(ps[0]) + '" alt="" loading="lazy" decoding="async">' : '') + '</div>';
+    var arrow = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>'; };
+    return '<div class="mk-pic mk-sl" data-mk-sl tabindex="-1">'
+      + '<div class="mk-track">' + ps.map(function (p, k) {
+        return '<img src="' + esc(p) + '" alt="' + esc(nm + ' (' + (k + 1) + '/' + ps.length + ')') + '"' + (k ? ' aria-hidden="true"' : '') + ' loading="lazy" decoding="async">';
+      }).join('') + '</div>'
+      + '<button type="button" class="mk-nav mk-prev" data-mk-nav="-1" aria-label="' + esc(T('photo.prev')) + '">' + arrow(-1) + '</button>'
+      + '<button type="button" class="mk-nav mk-next" data-mk-nav="1" aria-label="' + esc(T('photo.next')) + '">' + arrow(1) + '</button>'
+      + '<span class="mk-dots" aria-hidden="true">' + ps.map(function (p, k) { return '<i' + (k ? '' : ' class="is-on"') + '></i>'; }).join('') + '</span></div>';
+  }
+  // 横に流れる動き：6秒ごと。見えているときだけ。触る・カーソルを乗せる・キーで選ぶあいだは止まる。動きを減らす設定では流れない
+  var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sliders = [], io = null, tick = null;
+  function slGo(sl, k, user) {
+    var n = sl.imgs.length; sl.i = (k + n) % n;
+    sl.track.style.transform = 'translateX(' + (-100 * sl.i) + '%)';
+    sl.imgs.forEach(function (im, j) { if (j === sl.i) im.removeAttribute('aria-hidden'); else im.setAttribute('aria-hidden', 'true'); if (Math.abs(j - sl.i) <= 1) im.loading = 'eager'; });
+    sl.dots.forEach(function (d, j) { d.classList.toggle('is-on', j === sl.i); });
+    if (user) sl.rest = Date.now() + 12000;   // 自分で動かしたら、しばらく流さない
+  }
+  function setupSliders() {
+    if (io) io.disconnect();
+    sliders = [].slice.call(list.querySelectorAll('[data-mk-sl]')).map(function (el) {
+      var sl = { el: el, track: el.querySelector('.mk-track'), imgs: [].slice.call(el.querySelectorAll('.mk-track img')), dots: [].slice.call(el.querySelectorAll('.mk-dots i')), i: 0, on: false, hold: false, rest: 0 };
+      el.addEventListener('pointerenter', function () { sl.hold = true; });
+      el.addEventListener('pointerleave', function () { sl.hold = false; });
+      el.addEventListener('focusin', function () { sl.hold = true; });
+      el.addEventListener('focusout', function () { sl.hold = false; });
+      var x0 = null;
+      el.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; sl.hold = true; }, { passive: true });
+      el.addEventListener('touchend', function (e) {
+        sl.hold = false; if (x0 == null) return;
+        var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 36) slGo(sl, sl.i + (dx < 0 ? 1 : -1), true);
+      }, { passive: true });
+      return sl;
+    });
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (es) { es.forEach(function (en) { sliders.forEach(function (sl) { if (sl.el === en.target) sl.on = en.isIntersecting; }); }); }, { threshold: 0.6 });
+      sliders.forEach(function (sl) { io.observe(sl.el); });
+    } else sliders.forEach(function (sl) { sl.on = true; });
+    clearInterval(tick);
+    if (!REDUCE && sliders.length) tick = setInterval(function () {
+      if (document.hidden) return;
+      var now = Date.now();
+      sliders.forEach(function (sl) { if (sl.on && !sl.hold && now > sl.rest) slGo(sl, sl.i + 1, false); });
+    }, 6000);
+  }
   function render() {
     list.innerHTML = shops.map(card).join('');
     empty.hidden = !!shops.length;
+    setupSliders();
   }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 
   list.addEventListener('click', function (e) {
+    var nb = e.target.closest('[data-mk-nav]');
+    if (nb) {
+      var box0 = nb.closest('[data-mk-sl]'), sl = sliders.filter(function (x) { return x.el === box0; })[0];
+      if (sl) { slGo(sl, sl.i + Number(nb.getAttribute('data-mk-nav')), true); var st = nb.closest('[data-mk-name]'); ga('marche_photo', { shop_name: st ? st.getAttribute('data-mk-name') : '' }); }
+      return;
+    }
     var a = e.target.closest('a'); if (!a) return;
     var box = a.closest('[data-mk-name]'), name = box ? box.getAttribute('data-mk-name') : '';
     if (a.hasAttribute('data-mk-go')) ga('marche_click', { shop_name: name, link_type: 'button' + a.getAttribute('data-mk-go'), link_url: a.href });
