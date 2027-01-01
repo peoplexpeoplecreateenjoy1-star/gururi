@@ -1592,6 +1592,13 @@
        写真でさがす・求人・外のリンクは新しいタブ（ゲームが消えないように）。
      ・スマホの「戻る」：開くときに履歴を1つ足し、×で閉じたときは、その分を戻して余分な履歴を残さない */
   var cw = null, cwSkipPop = false;
+  // ゲーム用の写真：シートの「パズルの写真」のうち、カードの写真にない写真（「カードと同じ」やカードの写真を選んだお店は、なし）
+  function gameOnlyPhotos(s) {
+    var raw = String(s.puzzlePhotos || '').trim();
+    if (!raw || /^カードと同じ/.test(raw)) return [];
+    var card = s.photos.map(function (p) { return photoSrc(p).split('?')[0]; });
+    return raw.split(/[\n,、，]+/).map(function (p) { return p.trim(); }).filter(function (p) { return p && card.indexOf(photoSrc(p).split('?')[0]) < 0; }).slice(0, 5);
+  }
   function cwPhotoIdx(s, photo) {
     if (!photo) return 0;
     var want = String(photo).split('?')[0], list = s.photos.map(function (p) { return String(photoSrc(p)).split('?')[0]; });
@@ -1611,8 +1618,16 @@
     var s = shops[i]; if (!s || !cw) return;
     if (cw.sl) { clearTimeout(cw.sl.timer); if (cw.sl.io) cw.sl.io.disconnect(); cw.sl = null; }
     var body = cw.ov.querySelector('.cw-body');
-    body.innerHTML = card(s);
-    var art = body.querySelector('.card'), k = cwPhotoIdx(s, photo);
+    // ゲームから開いたときは、はじめにゲーム用の写真（押した写真が先頭）、横へすべらせるとカードの写真（2027-01-01・G）
+    var gp = (cw.from === 'game' && i === cw.stack[0]) ? gameOnlyPhotos(s) : [], orig = s.photos;
+    if (gp.length) {
+      var want = photo ? String(photo).split('?')[0] : '', at = 0;
+      gp.forEach(function (p, j) { if (want && photoSrc(p).split('?')[0] === want) at = j; });
+      s.photos = gp.slice(at).concat(gp.slice(0, at)).concat(orig);
+    }
+    try { body.innerHTML = card(s); } finally { s.photos = orig; }
+    var art = body.querySelector('.card'), k = gp.length ? 0 : cwPhotoIdx(s, photo);
+    if (gp.length) art.querySelectorAll('.card-pic .ph-dots i').forEach(function (d, j) { if (j < gp.length) d.classList.add('is-gm'); });
     art.querySelectorAll('.card-pic .slide').forEach(function (im, j) {
       im.removeAttribute('loading');
       if (j === k) { im.setAttribute('fetchpriority', 'high'); im.removeAttribute('aria-hidden'); } else { im.setAttribute('fetchpriority', 'low'); im.setAttribute('aria-hidden', 'true'); }

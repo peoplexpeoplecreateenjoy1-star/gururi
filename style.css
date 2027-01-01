@@ -2061,3 +2061,6 @@ html.cw-lock .toast{z-index:2200}
 
 /* 2027-01-01・G：ぐるり求人の見出しは「ぐるり求人」と（メンバープラス＋オプション 月1,100円）で折る */
 h3 small.h-sub{display:block;margin-top:4px;font-size:.62em;line-height:1.6}
+/* ゲームから開いたカードの、ゲーム用の写真の点（2027-01-01・G：はじめにゲーム用の写真、すべらせるとカードの写真） */
+.ph-dots i.is-gm{background:rgba(242,196,107,.7)}
+.ph-dots i.is-gm.is-on{background:#F2C46B}
