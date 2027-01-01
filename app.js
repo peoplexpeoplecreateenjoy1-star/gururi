@@ -768,7 +768,8 @@
   // おすすめのお店を開く・閉じる（2026-12-25）
   document.addEventListener('click', function (e) {
     var sb = e.target.closest && e.target.closest('.rec-sum'); if (!sb) return;
-    var body = document.getElementById(sb.getAttribute('aria-controls')); if (!body) return;
+    // 2027-01-01・G：ゲームのカードの窓では、同じお店のカードがページにもあり、同じ id が2つになる。押したカードの中の開く部分を使う
+    var body = (sb.parentNode && sb.parentNode.querySelector('.rec-body')) || document.getElementById(sb.getAttribute('aria-controls')); if (!body) return;
     var open = sb.getAttribute('aria-expanded') !== 'true';
     sb.setAttribute('aria-expanded', open ? 'true' : 'false'); body.hidden = !open;
     var t = sb.querySelector('.rec-more-t'); if (t) t.textContent = t.getAttribute(open ? 'data-close' : 'data-open');
