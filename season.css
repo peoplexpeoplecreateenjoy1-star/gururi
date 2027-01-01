@@ -267,15 +267,15 @@ html.season-w.season-nenmatsu:not([lang="ja"]) .ft .ft-in::before{content:"See y
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 76'%3E%3Cg%3E%3Cpath d='M30 76V30l5-8 5 8v46M42 76V36l5-8 5 8v40M54 76V40l5-8 5 8v36' fill='%236E9E54' stroke='%234E7A3C' stroke-width='1.2'/%3E%3Cpath d='M22 76c0-14 8-20 25-22 17 2 25 8 25 22z' fill='%23D8B565' stroke='%23B38B45' stroke-width='1.2'/%3E%3Cpath d='M22 66h50' stroke='%23B38B45' stroke-width='2'/%3E%3Cpath d='M18 50c6-6 14-6 18 0M76 50c-6-6-14-6-18 0' stroke='%232F6B4A' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M150 76l4-10h36l4 10z' fill='%23C8362E'/%3E%3Cellipse cx='172' cy='62' rx='22' ry='8' fill='%23FFFFFF' stroke='%23D9CBBE'/%3E%3Cellipse cx='172' cy='52' rx='15' ry='6' fill='%23FFFFFF' stroke='%23D9CBBE'/%3E%3Ccircle cx='172' cy='42' r='6' fill='%23F2A33A'/%3E%3Cpath d='M172 36v-4l4-2' stroke='%232F6B4A' stroke-width='1.6' fill='none'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M250 76V30l5-8 5 8v46' fill='%236E9E54' stroke='%234E7A3C' stroke-width='1.2'/%3E%3Cpath d='M240 76c0-10 6-14 15-15 9 1 15 5 15 15z' fill='%23D8B565' stroke='%23B38B45' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E"),
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C200 6 400 8 600 18s400 8 600-4V40H0z' fill='%23F2DDD0'/%3E%3C/svg%3E")}
 
-/* お正月：寄り道おみくじを「初みくじ」に（中身・確率は変えない。見た目だけ） */
-.season-w.season-shogatsu .omk-box{border-top:8px solid transparent;border-image:repeating-linear-gradient(90deg,var(--w-red) 0 16px,#fff 16px 32px) 8;box-shadow:0 0 0 2px var(--w-gold) inset,0 20px 50px rgba(0,0,0,.25)}
-.season-w.season-shogatsu .omk-ttl::before{content:"初みくじ";display:block;width:max-content;margin:0 auto 6px;padding:3px 14px;border-radius:999px;background:var(--w-red);color:#fff;font-size:12.5px;letter-spacing:.2em}
-html.season-w.season-shogatsu:not([lang="ja"]) .omk-ttl::before{content:"New Year's fortune"}
-.season-w.season-shogatsu .omk-stage{position:relative}
-.season-w.season-shogatsu .omk-stage::after{content:"";position:absolute;left:50%;top:6px;width:60px;height:44px;margin-left:24px;
+/* お正月：寄り道おみくじを「初みくじ」に（中身・確率は変えない。見た目だけ）。ゲーム（.pz）は同じ部品を使うので外す（2027-01-01） */
+.season-w.season-shogatsu .omk:not(.pz) .omk-box{border-top:8px solid transparent;border-image:repeating-linear-gradient(90deg,var(--w-red) 0 16px,#fff 16px 32px) 8;box-shadow:0 0 0 2px var(--w-gold) inset,0 20px 50px rgba(0,0,0,.25)}
+.season-w.season-shogatsu .omk:not(.pz) .omk-ttl::before{content:"初みくじ";display:block;width:max-content;margin:0 auto 6px;padding:3px 14px;border-radius:999px;background:var(--w-red);color:#fff;font-size:12.5px;letter-spacing:.2em}
+html.season-w.season-shogatsu:not([lang="ja"]) .omk:not(.pz) .omk-ttl::before{content:"New Year's fortune"}
+.season-w.season-shogatsu .omk:not(.pz) .omk-stage{position:relative}
+.season-w.season-shogatsu .omk:not(.pz) .omk-stage::after{content:"";position:absolute;left:50%;top:6px;width:60px;height:44px;margin-left:24px;
   background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cg fill='%23F4B9C6' stroke='%23E58AA0' stroke-width='.8'%3E%3Ccircle cx='14' cy='8' r='5'/%3E%3Ccircle cx='21' cy='13' r='5'/%3E%3Ccircle cx='18' cy='21' r='5'/%3E%3Ccircle cx='10' cy='21' r='5'/%3E%3Ccircle cx='7' cy='13' r='5'/%3E%3C/g%3E%3Ccircle cx='14' cy='15' r='2.8' fill='%23D9A93B'/%3E%3Cpath d='M34 26c8-8 18-8 24 0-6 8-16 8-24 0z' stroke='%23C8362E' stroke-width='2.6' fill='none'/%3E%3Cpath d='M34 26c-2 8-2 12 2 16M34 26c6 8 12 10 18 10' stroke='%23C8362E' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
-.season-w.season-shogatsu .omk-btn{background:var(--w-red);box-shadow:0 3px 0 #8E2420}
-.season-w.season-shogatsu .omk-paper{border-color:#E7C9A0;box-shadow:inset 0 6px 0 var(--w-red)}
+.season-w.season-shogatsu .omk:not(.pz) .omk-btn{background:var(--w-red);box-shadow:0 3px 0 #8E2420}
+.season-w.season-shogatsu .omk:not(.pz) .omk-paper{border-color:#E7C9A0;box-shadow:inset 0 6px 0 var(--w-red)}
 
 /* スマホ */
 @media (max-width:760px){
